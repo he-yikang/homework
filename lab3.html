@@ -150,6 +150,9 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 @media print{.mood-atlas{break-inside:avoid}}
 /* ===== 盲评擂台 ===== */
 .blind-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.blind-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.blind-bar .btn{width:auto;margin-top:0;flex:0 0 auto}
+.blind-bar .blind-hint{font-size:11px;color:#6f6f90}
 .blind-score{font-size:12px;color:var(--gold)}
 .blind-hint{font-size:11px;color:#6f6f90}
 .blind-arena{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -195,6 +198,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 .coll-modal-body .cm-poem.en{font-family:Georgia,serif;font-size:14px;letter-spacing:0;text-align:left}
 .coll-modal-body .cm-info{font-family:system-ui,sans-serif;font-size:11px;color:#6f6f90;margin-top:14px;line-height:1.8;border-top:1px solid var(--border);padding-top:10px}
 .coll-modal-body .cm-ops{margin-top:12px;display:flex;gap:7px}
+.coll-modal-body .cm-ops .btn{width:auto;margin-top:0;flex:0 0 auto}
 @media(max-width:760px){.coll-modal-body{grid-template-columns:1fr}}
 @media print{
   #collection .coll-toolbar,#collection #collPreface,#favPoem,.coll-card .del,.coll-modal,.coll-empty{display:none!important}
