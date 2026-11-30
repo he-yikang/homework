@@ -83,7 +83,7 @@
 - [🧪 实验室 1 · 幻方与质数互动实验室](#lab1)
 - [🧪 实验室 2 · 实时神经网络训练台](#lab2)
 - [🧭 扩展模块 · 创新交互](#enhance)
-- [📖 课程教材与 35 章对照](#course)
+- [📖 课程教材与 36 章对照](#course)
 - [🧪 实验室 3 · 星算诗台](#lab3)
 
 ---
@@ -355,13 +355,13 @@ AI 把整套流程快速搭了出来，但缺库、API 变动、dtype 这类“�
 
 <a id="course"></a>
 
-## 📖 课程教材与 35 章对照 · 课程坐标系
+## 📖 课程教材与 36 章对照 · 课程坐标系
 
 [在 GitHub Pages 上打开交互式章节地图 →](https://he-yikang.github.io/homework/atlas.html#course) · [↗ 打开课程讲义原站（Lecture V9）](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/)
 
 **课程**：人工智能概论　|　**教材**：《人工智能通识》 王东、马少平 著，清华大学出版社，2025 年 1 月，ISBN 9787302680147　|　**课程讲义**：Lecture V9 · 视觉理解与生成扩展版（授课教师 朱梦尧 教授）
 
-本站此前是四件并列的作业作品；这一节把课程教材的章节体系接进来，给每一章标出「本站哪里能动手」，让作业从孤立作品变成挂在课程脉络上的实践。灰色章表示属于课程概述 / 历史部分，本站没有对应实验，只提供讲义原文入口——不做牵强附会。讲义升级到 V9 后新增第 21—36 章（视觉理解与生成扩展篇），本站暂无对应实验，同样只提供讲义原文入口。
+本站此前是四件并列的作业作品；这一节把课程教材的章节体系接进来，给每一章标出「本站哪里能动手」，让作业从孤立作品变成挂在课程脉络上的实践。灰色章表示属于课程概述 / 历史部分，本站没有对应实验，只提供讲义原文入口——不做牵强附会。讲义升级到 V9 后新增第 21—36 章（视觉理解与生成扩展篇），其中第 30 章「人工智能诗人」对应本站作业 3，其余章节（含第 24 章「AI 绘画大师」）本站暂无对应实验，同样只提供讲义原文入口。
 
 | 章 | 章节 | 本站对应实践 | 讲义原文 |
 |:--|:--|:--|:--|
@@ -388,6 +388,7 @@ AI 把整套流程快速搭了出来，但缺库、API 变动、dtype 这类“�
 | 21 | 人脸识别 | 第三篇 · 人工智能应用，本站暂无对应实验 | [↗ 第 21 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-21) |
 | 22 | 车牌识别 | 第三篇 · 人工智能应用，本站暂无对应实验 | [↗ 第 22 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-22) |
 | 23 | AI美颜 | 第三篇 · 人工智能应用，本站暂无对应实验 | [↗ 第 23 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-23) |
+| 24 | AI绘画大师 | 第三篇 · 人工智能应用，本站暂无对应实验 | [↗ 第 24 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-24) |
 | 25 | AI鉴伪 | 第三篇 · 人工智能应用，本站暂无对应实验 | [↗ 第 25 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-25) |
 | 26 | 语音识别 | 第三篇 · 人工智能应用，本站暂无对应实验 | [↗ 第 26 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-26) |
 | 27 | 声纹识别 | 第三篇 · 人工智能应用，本站暂无对应实验 | [↗ 第 27 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-27) |
@@ -401,6 +402,6 @@ AI 把整套流程快速搭了出来，但缺库、API 变动、dtype 这类“�
 | 35 | 搜索引擎 | 第三篇 · 人工智能应用，本站暂无对应实验 | [↗ 第 35 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-35) |
 | 36 | 商品推荐 | 第三篇 · 人工智能应用，本站暂无对应实验 | [↗ 第 36 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-36) |
 
-> 第 18 章那一行是**本站的可视化延伸**，不是教材内容，因此「讲义原文」列指向课程讲义第 18 章，站内链接指向 3D 决策空间；第 21—36 章属第三篇「人工智能应用 · 视觉理解与生成扩展篇」，章节名取自讲义原站，第 30 章对应作业 3，其余章节本站暂无对应实验。
+> 第 18 章那一行是**本站的可视化延伸**，不是教材内容，因此「讲义原文」列指向课程讲义第 18 章，站内链接指向 3D 决策空间；第 21—36 章属第三篇「人工智能应用 · 视觉理解与生成扩展篇」，章节名取自讲义原站，第 24、30 章对应作业 3，其余章节本站暂无对应实验。
 
 **README ↔ 网站双向关联**：[交互式章节地图](https://he-yikang.github.io/homework/atlas.html#course) 支持搜索、按篇章筛选、只看有实验的章节、展开查看双链、勾选「已读」记录进度（存本机），并把教材章节标注在[知识地图](https://he-yikang.github.io/homework/atlas.html#map)的概念节点上；五页 `Ctrl/⌘ + K` 站内搜索、左下角 **✦ 扩展能力** 面板与自动导览也都收录了课程坐标系入口。课程讲义原文全部留在原站，本站只做链接与对照，不搬运教材内容。
