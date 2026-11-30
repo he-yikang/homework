@@ -30,7 +30,7 @@ body{font-family:system-ui,'Microsoft YaHei',sans-serif;background:radial-gradie
 .panel h2::before{content:'';width:3px;height:15px;border-radius:3px;background:linear-gradient(var(--purple),var(--gold))}
 .ctl{margin-bottom:11px}
 .ctl label{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:5px}
-input.txt,select{width:100%;background:#101018;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;outline:none;font-family:inherit}
+input.txt,textarea.txt,select{width:100%;background:#101018;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;outline:none;font-family:inherit}
 input.txt:focus,select:focus{border-color:var(--purple)}
 select optgroup{background:#1c1c28;color:#e8c07d;font-weight:700}
 select option{background:#101018;color:#e8e8f0;font-weight:400}
@@ -171,17 +171,17 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 /* ===== 我的诗集 ===== */
 .coll-toolbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .coll-toolbar .btn{width:auto;margin-top:0;flex:0 0 auto}
-.coll-toolbar .txt{flex:0 1 auto}
+.coll-toolbar .txt{flex:0 0 auto}
 .coll-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px;margin-top:12px}
 .coll-card{position:relative;background:linear-gradient(160deg,#1c1c28,#14141c);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s}
 .coll-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.45)}
-.coll-card .cov{aspect-ratio:4/3;background:#0b0b12;overflow:hidden;position:relative}
-.coll-card .cov img{width:100%;height:100%;object-fit:cover;display:block}
-.coll-card .cov .no{position:absolute;top:6px;left:7px;background:rgba(10,10,15,.74);color:var(--gold);font-size:10px;border-radius:6px;padding:2px 7px;letter-spacing:.5px}
+.coll-card .cardtop{display:flex;align-items:center;gap:8px;padding:8px 38px 8px 11px;background:linear-gradient(180deg,rgba(168,85,247,.11),rgba(168,85,247,0));border-bottom:1px solid var(--border)}
+.coll-card .cardtop .no{color:var(--gold);font-size:10.5px;letter-spacing:.6px;white-space:nowrap}
+.coll-card .cardtop .tag{font-size:10px;color:var(--teal);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .coll-card .meta{padding:9px 10px 11px}
 .coll-card .meta b{font-size:13px;color:var(--text);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .coll-card .meta .tags{font-size:10px;color:var(--teal);display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.coll-card .meta .frag{font-size:11px;color:#9a8b64;display:block;margin-top:6px;line-height:1.55;height:34px;overflow:hidden;font-family:'KaiTi','STKaiti','SimSun',serif}
+.coll-card .meta .frag{font-size:11.5px;color:#b09a6a;display:block;margin-top:7px;line-height:1.6;height:58px;overflow:hidden;font-family:'KaiTi','STKaiti','SimSun',serif}
 .coll-card .del{position:absolute;top:6px;right:7px;background:rgba(10,10,15,.74);border:1px solid rgba(239,138,138,.5);color:#ef8a8a;border-radius:6px;width:24px;height:22px;line-height:1;font-size:13px;cursor:pointer;z-index:2}
 .coll-empty{text-align:center;color:#6f6f90;font-size:13px;padding:38px 16px;border:1px dashed var(--border);border-radius:12px;margin-top:12px}
 .coll-modal{position:fixed;inset:0;background:rgba(5,5,10,.82);backdrop-filter:blur(6px);z-index:180;display:none;align-items:flex-start;justify-content:center;padding:8vh 16px 40px;overflow:auto}
@@ -386,7 +386,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
     <h2>⑩ 我的诗集 <span style="font-size:11px;color:var(--gold);font-weight:400" id="collCount">— 共 1 本 · 0 首</span></h2>
     <p class="tip" style="margin:0 0 12px">可以创建<strong style="color:#e8e8f0">多本诗集</strong>（如「秋夜集」「七言集」），作品按当前选中的诗集收藏。数据保存在这台设备上。每本诗集可独立命名、写序言、导出打印或备份。</p>
     <div class="coll-toolbar no-print">
-      <label style="font-size:12px;color:var(--dim);display:flex;align-items:center;gap:6px">当前诗集
+      <label style="font-size:12px;color:var(--dim);display:inline-flex;align-items:center;gap:6px;white-space:nowrap">当前诗集
         <select id="collSel" style="min-width:160px;max-width:240px" aria-label="选择诗集"></select>
       </label>
       <button class="btn sm" id="collNew" style="border-color:rgba(45,212,191,.5);color:var(--teal)">＋ 新建诗集</button>
@@ -1402,11 +1402,11 @@ function renderColl(){
   empty.style.display='none';
   grid.innerHTML=L.items.map(function(it,i){
     return '<div class="coll-card" data-id="'+it.id+'" role="button" tabindex="0" aria-label="查看《'+esc(it.title)+'》">'
-      +'<div class="cov"><span class="no">第 '+(i+1)+' 首</span></div>'
+      +'<div class="cardtop"><span class="no">第 '+(i+1)+' 首</span><span class="tag">'+esc(it.formName)+(it.ai?' · ✦AI':'')+'</span></div>'
       +'<button class="del" data-del="'+it.id+'" title="移出诗集" aria-label="移出诗集">✕</button>'
       +'<div class="meta"><b>《'+esc(it.title)+'》</b>'
-      +'<span class="tags">'+esc(it.formName)+(it.ai?' · ✦AI':'')+'</span>'
-      +'<span class="frag">'+it.lines.slice(0,3).map(esc).join('<br>')+(it.lines.length>3?'<br>…':'')+'</span></div></div>';
+      +'<span class="tags">'+esc(it.moodName||'—')+(it.theme?' · '+esc(it.theme):'')+'</span>'
+      +'<span class="frag">'+it.lines.slice(0,3).map(esc).join('<br>')+(it.lines.length>3?' …':'')+'</span></div></div>';
   }).join('');
 }
 function collFind(id){var r=null;curLib().items.forEach(function(x){if(x.id===id)r=x;});return r;}
@@ -1443,7 +1443,6 @@ function collBookHTML(){
     +'.cover .author,.cover .preface{font-family:"KaiTi",serif;color:#c4a4f8;font-size:18px;margin-top:20px;line-height:1.9}'
     +'.cover .sub{color:#6f6f90;font-size:12px;margin-top:14px}'
     +'.pg{max-width:760px;margin:0 auto;min-height:100vh;display:grid;grid-template-columns:1fr;gap:34px;align-items:center;padding:48px 32px;border-bottom:1px solid #26263a}'
-    +'.pg .art img{width:100%;border-radius:12px;border:1px solid #26263a;display:block}'
     +'.pg .no{font-size:11px;color:#6f6f90;letter-spacing:3px;margin-bottom:10px}'
     +'.pg h2{font-family:"KaiTi",serif;font-size:28px;color:#e8c07d;margin:0 0 18px}'
     +'.pg .poem{font-family:"KaiTi","STKaiti","SimSun",serif;font-size:19px;line-height:2.05;letter-spacing:2px;color:#f0e8d0}'
