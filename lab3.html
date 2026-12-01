@@ -207,6 +207,50 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
   .coll-card{break-inside:avoid;border:1px solid #ccc;background:#fff}
   .coll-card .meta b,.coll-card .meta .frag{color:#111}
 }
+
+
+
+
+
+/* ENH:EVAL-STYLE-BEGIN */
+/* ===== 诗歌评估系统 · 星算评审台 ===== */
+.eval-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 14px}
+.eval-tab{background:#101018;border:1px solid var(--border);color:var(--dim);border-radius:9px;padding:7px 13px;font-size:12px;cursor:pointer;transition:.18s}
+.eval-tab:hover{border-color:var(--purple);color:#fff}
+.eval-tab.on{background:linear-gradient(135deg,rgba(168,85,247,.32),rgba(232,192,125,.25));border-color:var(--purple);color:#fff}
+.eval-pane[hidden]{display:none}
+.eval-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));gap:11px;margin-top:10px}
+.eval-card{border:1px solid var(--border);border-radius:12px;padding:12px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:9px;min-width:0}
+.ec-head{font-size:11px;color:#c4a4f8;letter-spacing:1px;display:flex;justify-content:space-between;align-items:center}
+.ec-head .ec-gold{font-size:10px;color:var(--gold)}
+.ec-poem{font-family:'KaiTi','STKaiti','SimSun',serif;font-size:14px;line-height:1.85;color:#e8e8f0;white-space:pre-wrap;flex:1;word-break:break-all}
+.ec-rank{font-size:11px;color:var(--dim);display:flex;align-items:center;gap:7px}
+.ec-rank select{width:auto;min-width:92px;padding:5px 8px;font-size:12px}
+.eval-result{margin-top:12px;display:grid;gap:8px}
+.eval-verdict{border:1px solid rgba(45,212,191,.45);background:rgba(45,212,191,.06);border-radius:10px;padding:11px 13px;font-size:13px;color:#2dd4bf}
+.eval-verdict.warn{border-color:rgba(232,192,125,.45);background:rgba(232,192,125,.06);color:var(--gold)}
+.eval-metrics{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.eval-metrics b{color:var(--teal);font-size:15px;font-weight:700}
+.eval-table-wrap{overflow-x:auto;margin-top:10px}
+.eval-table{width:100%;border-collapse:collapse;font-size:11px;min-width:660px}
+.eval-table th,.eval-table td{border:1px solid var(--border);padding:7px 6px;text-align:center}
+.eval-table th{color:var(--gold);font-weight:600;background:rgba(232,192,125,.05)}
+.eval-table td.poem-cell{text-align:left;font-family:'KaiTi','STKaiti',serif;font-size:12px;color:#d8d8ea;max-width:190px;line-height:1.6}
+.eval-table select{width:56px;padding:4px 3px;font-size:11px}
+.eval-tree-list{display:grid;gap:7px;margin-top:10px}
+.eval-tree-row{display:flex;gap:9px;align-items:flex-start;font-size:11px;color:#b9b9d4;border-left:2px solid rgba(168,85,247,.5);padding:5px 10px;background:rgba(255,255,255,.015)}
+.eval-tree-row .depth{flex:0 0 34px;color:var(--gold);font-weight:700}
+.eval-tree-row .merit-tag{flex:0 0 56px;color:#c4a4f8}
+.eval-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:9px;margin-top:9px}
+.eval-stat{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.02)}
+.eval-stat .es-n{font-size:20px;color:var(--teal);font-weight:700}
+.eval-stat .es-l{font-size:11px;color:#8a8aa8;margin-top:2px}
+.eval-note{font-size:11px;color:#8a8aa8;line-height:1.75;margin-top:8px}
+.eval-bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.eval-bar .btn{width:auto;margin-top:0;flex:0 0 auto}
+.eval-sub{font-size:12px;color:var(--gold);margin:14px 0 4px;font-weight:600}
+@media print{.eval-tabs,.eval-bar{display:none!important}.eval-card,.eval-table-wrap{break-inside:avoid}}
+/* ENH:EVAL-STYLE-END */
 /* 诗作展示 */
 </style><meta property="og:type" content="website">
 <meta property="og:title" content="实验室 3 · 星算诗台">
@@ -227,7 +271,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
   <a href="homework3.html">作业 3</a>
   <a href="lab3.html" class="active">实验室 3</a>
   <span class="spacer"></span>
-  <a href="#studio">创作台</a><a href="#how">原理</a><a href="#collection" style="color:#e8c07d">📖 我的诗集</a>
+  <a href="#studio">创作台</a><a href="#how">原理</a><a href="#evalStudio">评审台</a><a href="#collection" style="color:#e8c07d">📖 我的诗集</a>
   <a href="https://github.com/he-yikang/homework" target="_blank" rel="noopener" style="color:#2dd4bf;border:1px solid rgba(45,212,191,.4);background:rgba(45,212,191,.10)">↗ GitHub 仓库</a>
 </nav>
 <div class="wrap" id="main-content">
@@ -385,9 +429,58 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
     <div class="notice" style="margin-top:12px">讲义特别提醒：自动指标只能筛查具体问题，判断仍要留给自己——本站因此不只给分数，而是列一份<b style="color:#c4a4f8">可逐项核对的清单</b>。（<a href="homework3.html#principle" style="color:#2dd4bf">作业 3 · 工作原理</a>）</div>
   </section>
 
+<!-- ENH:EVAL-HTML-BEGIN -->
+  <!-- 诗歌评估系统：EMNLP 2026 Poetry-Tree + ACL 2025 BIPro -->
+  <section class="panel" id="evalStudio" style="max-width:1440px">
+    <h2>⑩ 诗歌评估系统 · 星算评审台 <span style="font-size:11px;color:var(--gold);font-weight:400">对照 EMNLP 2026 · ACL 2025</span></h2>
+    <p class="tip" style="margin:0 0 10px">讲义第 30 章说「押韵容易，写出意味难」，评估要把形式与表达分开看。两篇论文把这件事做成了可检验的系统：<b style="color:#c4a4f8">Poetry-Tree</b>（EMNLP 2026）每次只删掉一种文学优点、做极小改动，于是「父节点必然优于子节点」成为公理，排序可以用 Spearman ρ 客观打分；<b style="color:#c4a4f8">BIPro</b>（ACL 2025）用格式 / 信息量 / 切题 / 意境四维人工评审，证明「生成 → 检查 → 改写」比一次成型更好。这里把两条评估路线做成可操作的教学演示。</p>
+    <div class="eval-tabs no-print" id="evalTabs">
+      <button class="eval-tab on" data-eval-tab="tree">A · 梯度树盲排</button>
+      <button class="eval-tab" data-eval-tab="batch">B · 批量专家评审</button>
+      <button class="eval-tab" data-eval-tab="meta">C · 评估器自检</button>
+    </div>
+
+    <div class="eval-pane" id="evalPaneTree">
+      <p class="tip" style="margin:0">以第 ④ 区生成的诗为根节点，每一步<b style="color:#c4a4f8">只删一种优点</b>（八维任选）、只改极少字，得到 5 首质量由高到低的诗；顺序打乱后请你重排，系统用 ρ 和准确率检验你的眼光。注意：本站用真实词库 + 确定性规则构造降级，不是论文里的 LLM 降级；押韵维度以真实语料句尾字库作近似，<b>不是平水韵 106 部判定</b>。</p>
+      <div class="eval-bar no-print">
+        <button class="btn sm primary" id="evalNewTree">🌳 生成一组梯度诗</button>
+        <button class="btn sm" id="evalSubmitTree">✓ 提交我的排序</button>
+        <span class="blind-hint">根节点取第 ④ 区当前作品，无作品时自动生成</span>
+      </div>
+      <div class="eval-grid" id="evalTreeCards"><span style="color:#6f6f90;font-size:12px">点「生成一组梯度诗」开始。</span></div>
+      <div class="eval-result" id="evalTreeResult" aria-live="polite"></div>
+    </div>
+
+    <div class="eval-pane" id="evalPaneBatch" hidden>
+      <p class="tip" style="margin:0">论文的关键发现：<b style="color:#c4a4f8">批量比较远优于逐首打分</b>（GLM-4.6 在都加专家视角时：批量 81.64% vs 逐首 47.52%，论文数据），专家视角只在比较时真正起作用。这里把多首作品放在同一屏，用八维量表逐项打分并整体排序；若这一组来自梯度树，还能把你的排序与公理真值对照。</p>
+      <div class="eval-bar no-print">
+        <button class="btn sm primary" id="evalNewBatch">📚 开一场批量评审</button>
+        <button class="btn sm" id="evalSubmitBatch">✓ 提交评审</button>
+        <button class="btn sm" id="evalAI" style="border-color:rgba(232,192,125,.5);color:var(--gold)">✦ AI 专家点评</button>
+      </div>
+      <div class="eval-grid" id="evalBatchCards"><span style="color:#6f6f90;font-size:12px">点「开一场批量评审」，作品会并排出现（顺序随机）。</span></div>
+      <div class="eval-table-wrap" id="evalScoreWrap" hidden></div>
+      <div class="eval-result" id="evalBatchResult" aria-live="polite"></div>
+      <p class="eval-note">AI 点评走页面既有的公开 API，只是角色设定 + 八维量表；论文用的是 5 条真实专家评点做示范，本站没有这份语料，不能等同。论文还提醒：单独打分时加专家人设反而可能变差，比较式评审才稳。</p>
+    </div>
+
+    <div class="eval-pane" id="evalPaneMeta" hidden>
+      <p class="tip" style="margin:0">评估方法本身也要被检验：这一栏把你的本机成绩与论文报告的基线并排放置，并说明八维中哪些更依赖专家判断。<b style="color:#c4a4f8">论文数字是原文报告值，不是本站实测</b>；本站成绩只存在这台设备上。</p>
+      <div class="eval-sub">你的本机成绩</div>
+      <div class="eval-stat-grid" id="evalMyStats"></div>
+      <div class="eval-sub">八维难度（论文 Table 4 实测 score，越高表示专家型评估越能稳定识别该维度的优劣）</div>
+      <div class="eval-table-wrap"><table class="eval-table" id="evalMeritTable"></table></div>
+      <div class="eval-sub">评估器基线（论文 Table 1 / Table 2 数据）</div>
+      <div class="eval-table-wrap"><table class="eval-table" id="evalBaseTable"></table></div>
+      <div class="eval-sub">人工评审四维（论文 BIPro，1–5 / 1–10 分）</div>
+      <div class="eval-table-wrap"><table class="eval-table" id="evalBiProTable"></table></div>
+      <div class="notice" style="margin-top:14px">把这些数字连起来看：短诗信息密度高、降级更隐蔽，所以更难评；押韵这类表层维度反而是专家最不看重的区分点，意境、修辞、留白才需要真正的审美判断。这正是讲义「形式可核对、意境需人读」的量化版本。评审发现的问题可直接送回第 ⑨ 区做「自检 → 改写」，构成 BIPro 式的闭环。</div>
+    </div>
+  </section>
+<!-- ENH:EVAL-HTML-END -->
   <!-- 我的诗集 -->
   <section class="panel" id="collection" style="max-width:1440px">
-    <h2>⑩ 我的诗集 <span style="font-size:11px;color:var(--gold);font-weight:400" id="collCount">— 共 1 本 · 0 首</span></h2>
+    <h2>⑪ 我的诗集 <span style="font-size:11px;color:var(--gold);font-weight:400" id="collCount">— 共 1 本 · 0 首</span></h2>
     <p class="tip" style="margin:0 0 12px">可以创建<strong style="color:#e8e8f0">多本诗集</strong>（如「秋夜集」「七言集」），作品按当前选中的诗集收藏。数据保存在这台设备上。每本诗集可独立命名、写序言、导出打印或备份。</p>
     <div class="coll-toolbar no-print">
       <label style="font-size:12px;color:var(--dim);display:inline-flex;align-items:center;gap:6px;white-space:nowrap">当前诗集
@@ -1612,6 +1705,381 @@ function installSeasonGuard(){
 }
 installSeasonGuard();
 /* ENH:SEASON-END */
+/* ENH:EVAL-JS-BEGIN */
+/* ===== 诗歌评估系统（EMNLP 2026 / ACL 2025 教学实现） ===== */
+var EVAL_KEY='hw_lab3_eval_v1';
+var EVAL_MERITS=[
+  {id:'rhyme',n:'押韵',en:'Rhythm',score:-0.2598},
+  {id:'emotion',n:'情感',en:'Emotion',score:-0.0264},
+  {id:'imagery',n:'意象',en:'Imagery',score:0.0084},
+  {id:'structure',n:'结构',en:'Structure',score:0.0178},
+  {id:'diction',n:'字词',en:'Diction',score:0.1286},
+  {id:'implication',n:'留白',en:'Implication',score:0.1337},
+  {id:'rhetoric',n:'修辞',en:'Rhetoric',score:0.1980},
+  {id:'conception',n:'意境',en:'Artistic conception',score:0.2130}
+];
+var EVAL_STATE={tree:null,batch:null,aiBusy:false};
+function evalLoad(){try{return JSON.parse(localStorage.getItem(EVAL_KEY)||'{}')||{};}catch(e){return {};}}
+function evalSave(o){try{localStorage.setItem(EVAL_KEY,JSON.stringify(o));}catch(e){}}
+function evalClone(p){return {title:p.title,lines:p.lines.slice(),form:p.form,formName:p.formName,tag:p.tag,lang:p.lang,layout:p.layout,mood:p.mood,moodName:p.moodName};}
+function evalReplace(p,li,from,to){var q=evalClone(p),line=q.lines[li],i=line.indexOf(from);if(i<0)return null;q.lines[li]=line.slice(0,i)+to+line.slice(i+from.length);return q;}
+function evalShuffle(arr,r){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function evalSpearman(pred,gold){
+  var n=Math.min(pred.length,gold.length);if(n<2)return 0;
+  var d2=0;for(var i=0;i<n;i++){var d=(pred[i]-gold[i]);d2+=d*d;}
+  return 1-6*d2/(n*(n*n-1));
+}
+function evalEditRatio(a,b){
+  var x=a.lines.join(''),y=b.lines.join(''),n=Math.max(x.length,y.length),diff=0;
+  for(var i=0;i<n;i++)if(x.charAt(i)!==y.charAt(i))diff++;
+  return n?diff/n:1;
+}
+function evalValidEdit(parent,child){
+  if(!child||!child.lines||child.lines.length!==parent.lines.length)return false;
+  for(var i=0;i<parent.lines.length;i++)if(zhLen(parent.lines[i])!==zhLen(child.lines[i]))return false;
+  return evalEditRatio(parent,child)<=0.15;
+}
+/* 八种「删去一种优点」的确定性最小改动，素材全部来自站内真实词库 */
+function evalGenRhyme(p,c){
+  for(var i=1;i<p.lines.length;i+=2){
+    var line=p.lines[i],len=zhLen(line);if(len<3)continue;
+    var last=line.charAt(line.length-1),pool=(PL.rhyme&&PL.rhyme[String(len)])||'';
+    for(var j=0;j<pool.length;j++){
+      var ch=pool.charAt(j);
+      if(!/[一-龥]/.test(ch)||ch===last||p.lines.join('').indexOf(ch)>=0)continue;
+      var q=evalClone(p);q.lines[i]=line.slice(0,-1)+ch;
+      return {poem:q,merit:'rhyme',detail:'第'+(i+1)+'句句尾「'+last+'」改为真实语料句尾字「'+ch+'」，全篇呼应断开（教学近似，非平水韵判定）。'};
+    }
+  }
+  return null;
+}
+function evalGenEmotion(p,c){
+  var mine=(c.mood||p.mood||'jing'),others=[];
+  for(var m in MOOD)if(m!==mine)others.push(m);
+  var lists=['a','v','t'];
+  for(var L=0;L<lists.length;L++){
+    var own=MOOD[mine][lists[L]];
+    for(var i=0;i<own.length;i++){
+      for(var li=0;li<p.lines.length;li++){
+        if(p.lines[li].indexOf(own[i])<0)continue;
+        for(var oi=0;oi<others.length;oi++){
+          var arr=MOOD[others[oi]][lists[L]];
+          for(var j=0;j<arr.length;j++){
+            if(arr[j].length!==own[i].length||arr[j]===own[i])continue;
+            var q=evalReplace(p,li,own[i],arr[j]);
+            if(q)return {poem:q,merit:'emotion',detail:'第'+(li+1)+'句「'+own[i]+'」（'+MOOD[mine].n+'）改为「'+arr[j]+'」（'+MOOD[others[oi]].n+'），情绪串味。'};
+          }
+        }
+      }
+    }
+  }
+  // 兜底：原诗没有本情感的词时，把寻常双字词换成异情感词，同样造成情绪串味
+  for(var li2=0;li2<p.lines.length;li2++){
+    var line2=p.lines[li2];
+    for(var i2=0;i2<=line2.length-2;i2++){
+      var w2=line2.substr(i2,2);if(!/^[一-龥]{2}$/.test(w2))continue;
+      for(var oi2=0;oi2<others.length;oi2++){
+        var arr2=MOOD[others[oi2]].a;
+        for(var j2=0;j2<arr2.length;j2++){
+          if(arr2[j2].length!==2||arr2[j2]===w2)continue;
+          var q2=evalReplace(p,li2,w2,arr2[j2]);
+          if(q2)return {poem:q2,merit:'emotion',detail:'第'+(li2+1)+'句寻常词「'+w2+'」改为异情感词「'+arr2[j2]+'」（'+MOOD[others[oi2]].n+'），情绪串味。'};
+        }
+      }
+    }
+  }
+  return null;
+}
+function evalGenImagery(p,c){
+  var keys=c.keys||[];
+  for(var li=0;li<p.lines.length;li++){
+    for(var t=0;t<keys.length;t++){
+      var tws=IMG[keys[t]].w;
+      for(var b=0;b<tws.length;b++){
+        var tw=tws[b];if(tw.length<2||p.lines[li].indexOf(tw)<0)continue;
+        for(var k in IMG){
+          if(keys.indexOf(k)>=0)continue;
+          var ws=IMG[k].w;
+          for(var a=0;a<ws.length;a++){
+            var w=ws[a];if(w.length!==tw.length||w===tw)continue;
+            var q=evalReplace(p,li,tw,w);
+            if(q)return {poem:q,merit:'imagery',detail:'第'+(li+1)+'句主题意象「'+tw+'」换成取景外的「'+w+'」，意象断裂。'};
+          }
+        }
+      }
+    }
+  }
+  return null;
+}
+function evalGenStructure(p,c){
+  var p2=(PL.pool&&PL.pool['2'])||[],w2=PL.w2||[];
+  for(var li=0;li<p.lines.length;li++){
+    var line=p.lines[li];
+    for(var i=0;i<line.length-1;i++){
+      var a=line.charAt(i),b=line.charAt(i+1);
+      if(a===b||!/[一-龥]/.test(a)||!/[一-龥]/.test(b))continue;
+      var swap=b+a;
+      if(p2.indexOf(swap)>=0||w2.indexOf(swap)>=0)continue;
+      var q=evalClone(p);q.lines[li]=line.slice(0,i)+swap+line.slice(i+2);
+      return {poem:q,merit:'structure',detail:'第'+(li+1)+'句「'+a+b+'」误置为「'+swap+'」，句法顺序失顺。'};
+    }
+  }
+  return null;
+}
+function evalGenDiction(p,c){
+  for(var li=0;li<p.lines.length;li++){
+    var line=p.lines[li];
+    for(var i=0;i<line.length-1;i++){
+      var w=line.substr(i,2);if(!/^[一-龥]{2}$/.test(w))continue;
+      var bad=w.charAt(0)+w.charAt(0);
+      var q=evalClone(p);q.lines[li]=line.slice(0,i)+bad+line.slice(i+2);
+      return {poem:q,merit:'diction',detail:'第'+(li+1)+'句「'+w+'」改为凑字叠用「'+bad+'」，用词由实转虚。'};
+    }
+  }
+  return null;
+}
+function evalGenImplication(p,c){
+  var explicit=['伤心','断肠','可知','无奈','欲绝','愁绝','泪下','痛绝'];
+  for(var li=p.lines.length-1;li>=0;li--){
+    var line=p.lines[li];
+    for(var i=0;i<=line.length-2;i++){
+      var w=line.substr(i,2);if(!/^[一-龥]{2}$/.test(w))continue;
+      for(var j=0;j<explicit.length;j++){
+        var e=explicit[j];if(e===w)continue;
+        var q=evalReplace(p,li,w,e);
+        if(q)return {poem:q,merit:'implication',detail:'第'+(li+1)+'句「'+w+'」改为直白词「'+e+'」，情绪说破，失去留白。'};
+      }
+    }
+  }
+  return null;
+}
+function evalGenRhetoric(p,c){
+  for(var li=1;li<p.lines.length;li++){
+    var a=p.lines[0],b=p.lines[li];
+    for(var i=0;i<=a.length-2;i++){
+      var w=a.substr(i,2);if(!/^[一-龥]{2}$/.test(w))continue;
+      for(var j=0;j<=b.length-2;j++){
+        var v=b.substr(j,2);if(v===w||!/^[一-龥]{2}$/.test(v))continue;
+        var q=evalReplace(p,li,v,w);
+        if(q)return {poem:q,merit:'rhetoric',detail:'第'+(li+1)+'句「'+v+'」复用首句「'+w+'」，形成生硬重复，修辞少变化。'};
+      }
+    }
+  }
+  return null;
+}
+function evalGenConception(p,c){
+  var last=p.lines[p.lines.length-1],len=zhLen(last),pool=(PL.pool&&PL.pool[String(len)])||[];
+  var tw=[],keys=c.keys||[];
+  for(var i=0;i<keys.length;i++){
+    for(var j=0;j<IMG[keys[i]].w.length;j++)tw.push(IMG[keys[i]].w[j]);
+    tw.push(IMG[keys[i]].n);
+  }
+  for(var pass=0;pass<2;pass++){
+    for(var k=0;k<pool.length;k++){
+      var cand=pool[k];
+      if(!/^[一-龥]+$/.test(cand)||cand.length!==last.length||zhLen(cand)!==len||p.lines.indexOf(cand)>=0)continue;
+      if(pass===0){var clash=false;for(var z=0;z<tw.length;z++)if(cand.indexOf(tw[z])>=0){clash=true;break;}if(clash)continue;}
+      var q=evalClone(p);q.lines[q.lines.length-1]=cand;
+      if(!evalValidEdit(p,q))continue; // 整句换掉在短诗里会超过 15%，只收真正的最小改动
+      return {poem:q,merit:'conception',detail:'末句从真实句库改为「'+cand+'」，与前文意象脱节，收束意境被打散。'};
+    }
+  }
+  return null;
+}
+var EVAL_GENS={rhyme:evalGenRhyme,emotion:evalGenEmotion,imagery:evalGenImagery,structure:evalGenStructure,
+  diction:evalGenDiction,implication:evalGenImplication,rhetoric:evalGenRhetoric,conception:evalGenConception};
+function evalBuildTree(root,c){
+  var r=rng(hash('evaltree'+Date.now()+Math.random())),avail=EVAL_MERITS.map(function(m){return m.id;});
+  var chain=[{poem:evalClone(root),depth:0,merit:null,detail:'原诗 · 根节点'}],cur=evalClone(root);
+  for(var d=1;d<=4;d++){
+    var order=evalShuffle(avail,r),made=null;
+    for(var k=0;k<order.length;k++){
+      var out=EVAL_GENS[order[k]](cur,c);
+      if(out&&evalValidEdit(cur,out.poem)){made=out;break;}
+    }
+    if(!made)break;
+    chain.push({poem:made.poem,depth:d,merit:made.merit,detail:made.detail});
+    cur=made.poem;
+    avail=avail.filter(function(x){return x!==made.merit;});
+  }
+  return chain;
+}
+function evalLetter(i){return String.fromCharCode(65+i);}
+function evalRankOptions(sel,n){var s='';for(var i=1;i<=n;i++)s+='<option value="'+i+'">第 '+i+' 名</option>';return s;}
+function evalNewTree(){
+  if(!state.poem)generateOffline();
+  if(!state.poem){toast('请先生成一首诗');return;}
+  var c={keys:state.keys.slice(),mood:state.mood},chain=evalBuildTree(state.poem,c);
+  if(chain.length<3){toast('可降级维度不足，请换一首诗再试');return;}
+  var r=rng(hash('evalview'+Date.now()+Math.random()));
+  EVAL_STATE.tree={chain:chain,order:evalShuffle(chain,r)};
+  var n=chain.length;
+  $('evalTreeCards').innerHTML=EVAL_STATE.tree.order.map(function(node,i){
+    return '<div class="eval-card"><div class="ec-head">作品 '+evalLetter(i)+'</div>'
+      +'<div class="ec-poem">《'+esc(node.poem.title)+'》\n'+esc(node.poem.lines.join('\n'))+'</div>'
+      +'<label class="ec-rank">名次 <select data-eval-rank="'+i+'">'+evalRankOptions(null,n)+'</select></label></div>';
+  }).join('');
+  $('evalTreeResult').innerHTML='<span style="color:#6f6f90;font-size:12px">'+n+' 首作品已打乱。请逐首选名次（不可重复），再提交。</span>';
+}
+function evalSubmitTree(){
+  var t=EVAL_STATE.tree;if(!t){toast('请先生成一组梯度诗');return;}
+  var sels=$('evalTreeCards').querySelectorAll('[data-eval-rank]'),pred=[],seen={};
+  for(var i=0;i<sels.length;i++){
+    var v=parseInt(sels[i].value,10);
+    if(!v||seen[v]){toast('请给每首作品选不同名次');return;}
+    seen[v]=1;pred.push(v);
+  }
+  if(pred.length!==t.order.length)return;
+  var gold=t.order.map(function(node){return node.depth+1;});
+  var rho=evalSpearman(pred,gold),n=t.order.length;
+  var exact=0;for(var k=0;k<n;k++)if(pred[k]===gold[k])exact++;
+  var acc=exact/n,s=evalLoad(),first=!s.treeRounds;
+  s.treeRounds=(s.treeRounds||0)+1;
+  if(first||rho>s.bestRho)s.bestRho=rho;
+  if(first||acc>s.bestAcc)s.bestAcc=acc;
+  evalSave(s);evalRenderMeta();
+  var rows=t.chain.map(function(node){
+    var m=null;for(var i=0;i<EVAL_MERITS.length;i++)if(EVAL_MERITS[i].id===node.merit)m=EVAL_MERITS[i];
+    return '<div class="eval-tree-row"><span class="depth">D'+(node.depth+1)+'</span>'
+      +'<span class="merit-tag">'+(m?'− '+esc(m.n):'根节点')+'</span><span>'+esc(node.detail)+'</span></div>';
+  }).join('');
+  $('evalTreeResult').innerHTML='<div class="eval-verdict '+(rho>=0.8?'':'warn')+'">你的排序 ρ = <b>'+rho.toFixed(4)+'</b>　精确命中 '+exact+'/'+n+'（准确率 '+(acc*100).toFixed(1)+'%）</div>'
+    +'<div class="eval-metrics"><span>ρ = 1 − 6Σd² / [n(n²−1)]，此组 n='+n+'</span><span>本机最佳 ρ：<b>'+Number(s.bestRho).toFixed(4)+'</b></span></div>'
+    +'<div class="eval-sub">公理真值 · 从根到叶</div><div class="eval-tree-list">'+rows+'</div>'
+    +'<p class="eval-note">父节点严格优于子节点是「按构造」成立的：每步只删一种优点、字符改动 ≤15%。你的 ρ 越低，说明越难察觉这些删改——论文中人类专家与公理顺序的一致率是 86%（κ=0.70，论文数据）。</p>';
+}
+function evalNewBatch(){
+  var items=[],t=EVAL_STATE.tree;
+  if(t&&t.chain.length>=4){
+    items=t.chain.slice(0,4).map(function(x){return {poem:x.poem,gold:x.depth+1};});
+  }else{
+    var theme=$('theme').value.trim()||'秋夜江边',keys=parseImages(theme,rng(hash(theme+state.mood+'eval')));
+    for(var i=0;i<4;i++)items.push({poem:makePoem(state.form,state.mood,keys,hash(theme+'|eval|'+i+'|'+Date.now())),gold:null});
+  }
+  var r=rng(hash('evalbatch'+Date.now()+Math.random()));
+  items=evalShuffle(items,r);
+  EVAL_STATE.batch={items:items};
+  $('evalBatchCards').innerHTML=items.map(function(it,i){
+    return '<div class="eval-card"><div class="ec-head">作品 '+evalLetter(i)+'</div>'
+      +'<div class="ec-poem">《'+esc(it.poem.title)+'》\n'+esc(it.poem.lines.join('\n'))+'</div>'
+      +'<label class="ec-rank">整体名次 <select data-eval-batch="'+i+'">'+evalRankOptions(null,items.length)+'</select></label></div>';
+  }).join('');
+  var head='<table class="eval-table"><thead><tr><th>作品</th>'+EVAL_MERITS.map(function(m){return '<th>'+m.n+'</th>';}).join('')+'<th>均分</th></tr></thead><tbody>';
+  var body=items.map(function(it,i){
+    return '<tr><td class="poem-cell">'+evalLetter(i)+' · '+esc(it.poem.lines[0]||'')+'</td>'
+      +EVAL_MERITS.map(function(m){return '<td><select data-eval-dim="'+i+'" data-eval-merit="'+m.id+'">'
+        +'<option value="3">3</option><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="5">5</option></select></td>';}).join('')
+      +'<td data-eval-avg="'+i+'">3.00</td></tr>';
+  }).join('');
+  $('evalScoreWrap').innerHTML=head+body+'</tbody></table>';
+  $('evalScoreWrap').hidden=false;
+  $('evalBatchResult').innerHTML='<span style="color:#6f6f90;font-size:12px">先逐维打分，再给整体名次，然后提交。</span>';
+}
+function evalSubmitBatch(){
+  var b=EVAL_STATE.batch;if(!b){toast('请先开启一场批量评审');return;}
+  var n=b.items.length,sels=$('evalBatchCards').querySelectorAll('[data-eval-batch]'),pred=[],seen={};
+  for(var i=0;i<sels.length;i++){
+    var v=parseInt(sels[i].value,10);if(!v||seen[v]){toast('请给每首作品选不同名次');return;}
+    seen[v]=1;pred.push(v);
+  }
+  var dims={},avgs=[];
+  for(var k=0;k<n;k++){
+    var ss=$('evalScoreWrap').querySelectorAll('[data-eval-dim="'+k+'"]'),sum=0;
+    for(var j=0;j<ss.length;j++)sum+=parseInt(ss[j].value,10)||3;
+    avgs.push(ss.length?sum/ss.length:3);
+    $('evalScoreWrap').querySelector('[data-eval-avg="'+k+'"]').textContent=avgs[k].toFixed(2);
+    for(var q=0;q<ss.length;q++)dims[ss[q].getAttribute('data-eval-merit')]=(dims[ss[q].getAttribute('data-eval-merit')]||0)+(parseInt(ss[q].value,10)||3);
+  }
+  var derived=avgs.map(function(a,i){return {i:i,a:a};}).sort(function(x,y){return y.a-x.a;}).map(function(x){return x.i;});
+  var derivedRank=[];for(var z=0;z<derived.length;z++)derivedRank[derived[z]]=z+1;
+  var consistent=evalSpearman(pred,derivedRank);
+  var out='<div class="eval-verdict">维度均分给出的顺序与你的整体判断 ρ = <b>'+consistent.toFixed(4)+'</b>'
+    +'（1 表示完全一致）。逐维打分与整体排序不一致，正是论文提醒的「机械罗列维度」风险。</div>';
+  var golds=b.items.map(function(it){return it.gold;});
+  if(golds.every(function(g){return typeof g==='number';})){
+    var rho=evalSpearman(pred,golds),exact=0;for(var e=0;e<n;e++)if(pred[e]===golds[e])exact++;
+    out+='<div class="eval-metrics"><span>与公理真值 ρ = <b>'+rho.toFixed(4)+'</b></span><span>精确命中 '+exact+'/'+n+'</span><span>对照：GLM-4.6 批量+专家 ρ=0.8764（论文数据）</span></div>';
+  }else{
+    out+='<p class="eval-note">这一组不是从梯度树取的，没有公理真值可比。点「生成一组梯度诗」后再开批量评审，即可与真值对照。</p>';
+  }
+  $('evalBatchResult').innerHTML=out;
+}
+function evalAIJudge(){
+  var b=EVAL_STATE.batch;if(!b){toast('请先开启一场批量评审');return;}
+  if(EVAL_STATE.aiBusy)return;
+  EVAL_STATE.aiBusy=true;var btn=$('evalAI');btn.disabled=true;btn.textContent='评审中…';
+  var blocks=b.items.map(function(it,i){return evalLetter(i)+'：《'+it.poem.title+'》\n'+it.poem.lines.join('\n');}).join('\n\n');
+  var prompt='你是古典诗词专家评审。请对以下'+b.items.length+'首作品做一次性批量比较评审。\n'
+    +'统一背景：主题「'+($('theme').value.trim()||'秋夜江边')+'」，情感「'+MOOD[state.mood].n+'」，诗体「'+(((FORMS[state.form]||{}).n)||'诗')+'」。\n'
+    +'评审维度：'+EVAL_MERITS.map(function(m){return m.n;}).join('、')+'。像专家那样自然点评，不要机械罗列维度。\n'
+    +'作品：\n'+blocks+'\n\n严格只返回 JSON：{"ranking":["A","B",...],"comments":{"A":"点评文字",...}}，ranking 从最好到最差，不要附加解释。';
+  fetch(AI.base+'/chat/completions',{method:'POST',headers:aiHeaders(),body:JSON.stringify({model:AI.chat,messages:[{role:'user',content:prompt}],max_tokens:1800,temperature:0.3})})
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+  .then(function(d){
+    var ch=d.choices&&d.choices[0]&&d.choices[0].message,txt=(ch&&(ch.content||ch.reasoning_content)||'').trim();
+    if(!txt)throw new Error('模型未返回内容');
+    var a=txt.indexOf('{'),z=txt.lastIndexOf('}');if(a<0||z<=a)throw new Error('返回不是 JSON');
+    var o=JSON.parse(txt.slice(a,z+1)),rank=o.ranking||[],comments=o.comments||{};
+    var html='<div class="eval-verdict">AI 排名：'+(rank.length?rank.map(function(x){return esc(x);}).join(' ＞ '):'未解析出排名')+'</div>';
+    for(var i=0;i<b.items.length;i++){
+      var L=evalLetter(i);html+='<div class="eval-tree-row"><span class="depth">'+L+'</span><span class="merit-tag">点评</span><span>'+esc(comments[L]||comments[i]||'（无点评）')+'</span></div>';
+    }
+    var golds=b.items.map(function(it){return it.gold;});
+    if(rank.length===b.items.length&&golds.every(function(g){return typeof g==='number';})){
+      var gp=b.items.map(function(it){return it.gold;}),pred=rank.map(function(L){return gp[L.charCodeAt(0)-65];});
+      html+='<div class="eval-metrics"><span>与公理真值 ρ = <b>'+evalSpearman(pred,gp).toFixed(4)+'</b></span></div>';
+    }
+    html+='<p class="eval-note">这是角色设定 + 八维量表的简化评审；论文用 5 条真实专家评点做 ICL 示范，本站无该语料，不能等同。</p>';
+    $('evalBatchResult').innerHTML=html;
+  }).catch(function(e){toast('AI 评审失败：'+(e.message||'网络错误'));})
+  .then(function(){EVAL_STATE.aiBusy=false;btn.disabled=false;btn.textContent='✦ AI 专家点评';});
+}
+function evalRenderMeta(){
+  var s=evalLoad();
+  $('evalMyStats').innerHTML='<div class="eval-stat"><div class="es-n">'+(typeof s.treeRounds==='number'?s.treeRounds:0)+'</div><div class="es-l">梯度盲排场次</div></div>'
+    +'<div class="eval-stat"><div class="es-n">'+(typeof s.bestRho==='number'?s.bestRho.toFixed(4):'—')+'</div><div class="es-l">最佳 Spearman ρ</div></div>'
+    +'<div class="eval-stat"><div class="es-n">'+(typeof s.bestAcc==='number'?(s.bestAcc*100).toFixed(1)+'%':'—')+'</div><div class="es-l">最佳精确命中率</div></div>';
+  $('evalMeritTable').innerHTML='<thead><tr><th>维度</th><th>英文</th><th>论文 score</th><th>本站降级方式</th></tr></thead><tbody>'
+    +EVAL_MERITS.map(function(m){
+      var how={rhyme:'改句尾字（真实语料句尾字库）',emotion:'换入异情感词',imagery:'换成取景外意象',structure:'颠倒句中相邻字',
+        diction:'改凑字叠用',implication:'换成直白词',rhetoric:'复用别句短语',conception:'末句另取真实句'}[m.id];
+      return '<tr><td>'+m.n+'</td><td>'+m.en+'</td><td>'+m.score.toFixed(4)+'</td><td style="text-align:left">'+how+'</td></tr>';
+    }).join('')+'</tbody>';
+  $('evalBaseTable').innerHTML='<thead><tr><th>评估器（论文 Table 1/2）</th><th>Spearman ρ</th><th>准确率</th><th>说明</th></tr></thead><tbody>'
+    +'<tr><td>GLM-4.6 · 批量 + 专家</td><td>0.8764</td><td>81.64%</td><td style="text-align:left">论文最佳闭源</td></tr>'
+    +'<tr><td>Poet-4B（GRPO 训练）</td><td>0.8253</td><td>—</td><td style="text-align:left">4B，从 Qwen3-4B 的 0.2929 提升</td></tr>'
+    +'<tr><td>GLM-4.6 · 批量无专家</td><td>0.7575</td><td>70.40%</td><td style="text-align:left">专家知识显著提升批量评审</td></tr>'
+    +'<tr><td>GLM-4.6 · 逐首 + 专家</td><td>0.5001</td><td>47.52%</td><td style="text-align:left">逐首打分时专家人设几乎无效</td></tr>'
+    +'<tr><td>Qwen3-4B（未训练）</td><td>0.2929</td><td>—</td><td style="text-align:left">通用模型缺乏诗歌判别力</td></tr>'
+    +'<tr><td>LLaMA-3.1-70B</td><td>−0.0804</td><td>—</td><td style="text-align:left">差于随机</td></tr></tbody>';
+  $('evalBiProTable').innerHTML='<thead><tr><th>评测任务 · 系统（论文 Table 2）</th><th>格式</th><th>信息量</th><th>切题</th><th>意境</th><th>总分</th><th>AR</th></tr></thead><tbody>'
+    +'<tr><td>开放题 · BIPro</td><td>3.26</td><td>3.42</td><td>3.30</td><td>2.93</td><td>5.27</td><td>5.22</td></tr>'
+    +'<tr><td>开放题 · GPT-4</td><td>2.50</td><td>3.19</td><td>3.71</td><td>2.67</td><td>4.79</td><td>4.60</td></tr>'
+    +'<tr><td>同题 · BIPro</td><td>3.26</td><td>3.33</td><td>3.34</td><td>2.92</td><td>5.54</td><td>5.43</td></tr>'
+    +'<tr><td>同题 · 人类佳作</td><td>3.55</td><td>3.59</td><td>3.84</td><td>3.30</td><td>6.37</td><td>6.42</td></tr></tbody>';
+}
+(function(){
+  var tabs=$('evalTabs');if(!tabs)return;
+  tabs.addEventListener('click',function(e){
+    var b=e.target.closest('[data-eval-tab]');if(!b)return;
+    var bs=tabs.querySelectorAll('[data-eval-tab]');
+    for(var i=0;i<bs.length;i++)bs[i].classList.remove('on');
+    b.classList.add('on');
+    var v=b.getAttribute('data-eval-tab');
+    $('evalPaneTree').hidden=v!=='tree';$('evalPaneBatch').hidden=v!=='batch';$('evalPaneMeta').hidden=v!=='meta';
+    if(v==='meta')evalRenderMeta();
+  });
+  $('evalNewTree').addEventListener('click',evalNewTree);
+  $('evalSubmitTree').addEventListener('click',evalSubmitTree);
+  $('evalNewBatch').addEventListener('click',evalNewBatch);
+  $('evalSubmitBatch').addEventListener('click',evalSubmitBatch);
+  $('evalAI').addEventListener('click',evalAIJudge);
+  evalRenderMeta();
+  globalThis.__LAB3_EVAL__={buildTree:evalBuildTree,spearman:evalSpearman,validEdit:evalValidEdit,
+    newTree:evalNewTree,submitTree:evalSubmitTree,newBatch:evalNewBatch,submitBatch:evalSubmitBatch,
+    merits:EVAL_MERITS,state:EVAL_STATE,editors:EVAL_GENS};
+})();
+/* ENH:EVAL-JS-END */
 buildSelects();
 })();
 </script>
