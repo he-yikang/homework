@@ -382,13 +382,19 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
     <!-- 教材对照 -->
     <section class="panel" id="textbookLink">
       <h2>⑦ 对照教材</h2>
-      <p class="tip" style="margin:0 0 10px">讲义第三篇「人工智能应用」中，有两章正是本实验室两个模块的原型。点标题直达讲义原文。</p>
+      <p class="tip" style="margin:0 0 10px">实验室 3 不是单一知识点，而是把前两篇的「规则 + 表示 + 学习」按需拼起来。下面列出讲义中最相关的几章，点标题直达原文，看每个开关背后是哪一章在起作用。</p>
       <div class="tb-ref">
         <div class="tb-item">
           <div class="tb-h">第 30 章 · 人工智能诗人</div>
           <p>「押韵容易，写出意味难」：形式（字数/句数/押韵，可逐项核对）与意境（意象连贯、情感、新意）要分开看；看图作诗先从画面提取对象与氛围；BIPro（ACL 2025）让模型生成后多轮修订，比一次成型更受偏好。</p>
           <p style="color:#bbf7d0">↔ 本实验室：离线模式逐句精确对齐格律＝形式层；AI 模式按主题条件生成＝意境层；下面的「⑨ 自检 → 改写」按形式/表达逐项核对并有针对性地修订，实现 BIPro 式的「生成→检查→改写」。</p>
           <a href="https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-30" target="_blank" rel="noopener">↗ 读讲义第 30 章</a>
+        </div>
+        <div class="tb-item">
+          <div class="tb-h">第 10 / 11 章 · 基于知识与基于学习</div>
+          <p>格律是<b style="color:#c4a4f8">人写死的规则</b>（第 10 章）：几句、每句几字，逐条可核对；意象搭配、情感选词却是从 18.9 万首真实诗词里<b style="color:#c4a4f8">统计出来的规律</b>（第 11 章）。两条路在本实验室是叠加的，不是二选一。</p>
+          <p style="color:#bbf7d0">↔ 本实验室：第 ⑥ 区「格律速查」由真实诗体库生成，点诗体即切换硬约束；离线生成则按语料统计做择优。第 ⑩ 区的评估把这两层拆开：形式可逐项核对，表达要看读者判断。</p>
+          <a href="https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-10" target="_blank" rel="noopener">↗ 读讲义第 10 章</a>
         </div>
       </div>
       <div class="notice" style="margin-top:12px">讲义强调：这是<b style="color:#c4a4f8">可计算的风格表示</b>，并不等同于理解作品的审美意义；同理，格律达标也不等于写出好诗。完整对照见 <a href="homework3.html#principle" style="color:#2dd4bf">作业 3 · 工作原理</a>。</div>
