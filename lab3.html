@@ -1098,8 +1098,15 @@ function generateAI(){
   var btn=$('genBtn');btn.disabled=true;
   var moodWord=MOOD[state.mood].n,formIns=formInstruction(state.form);
   var fullTheme=theme+'（情感基调：'+moodWord+'）';
+  var aiSeason=seasonOfTheme(themeChars(theme));
+  var seasonRule='';
+  if(aiSeason){
+    var banned=[];
+    for(var sk in SEASON_WORDS){ if(sk===aiSeason)continue; banned=banned.concat(SEASON_WORDS[sk]); }
+    seasonRule='\n季节硬约束：本诗写的是'+SEASON_CN[aiSeason]+'，全诗不得出现其他季节的专属景物（尤其不得出现：'+banned.join('、')+'）。';
+  }
   var prompt='你是人工智能诗人。'+formIns+'\n主题：'+theme+'，情感基调：'+moodWord+'。\n'
-    +'要求：全诗必须紧扣上述主题与关键词——主题中的意象与词句要在诗中实打实出现，不得跑题、不得写成泛泛的山水诗；情感基调要贯穿全诗，用词与意象都要对应该情绪。\n'
+    +'要求：全诗必须紧扣上述主题与关键词——主题中的意象与词句要在诗中实打实出现，不得跑题、不得写成泛泛的山水诗；情感基调要贯穿全诗，用词与意象都要对应该情绪。'+seasonRule+'\n'
     +'只输出诗本身：第一行写《标题》，随后每行一句诗。不要任何解释、注释、格律说明、代码块或 Markdown 标记。';
   fetch(AI.base+'/chat/completions',{method:'POST',headers:aiHeaders(),
     body:JSON.stringify({model:AI.chat,messages:[{role:'user',content:prompt}],max_tokens:2000,temperature:1.25})})
@@ -1110,6 +1117,15 @@ function generateAI(){
     if(!txt)throw new Error('模型未返回内容');
     var poem=parseAiPoem(txt,state.form,theme);
     if(!poem.lines.length)throw new Error('未能解析出诗句');
+    // AI 也可能写出串季景物：一旦冲突就降级离线，保证季节硬约束不被绕过
+    if(aiSeason&&poemSeasonClash(poem,aiSeason)){
+      state.mode='offline';
+      var bs0=$('modeSeg').querySelectorAll('button');for(var z=0;z<bs0.length;z++)bs0[z].classList.toggle('on',bs0[z].getAttribute('data-v')==='offline');
+      $('modeHint').textContent='离线 · 可复现';$('genBtn').textContent='✦ 生成诗';$('regenBtn').textContent='↻ 换个写法重生成';
+      generateOffline();
+      toast('✦ AI 结果出现串季景物，已自动改用离线生成');
+      return;
+    }
     state.poem=poem;
     state.seed=hash(poem.lines.join('')+poem.title);
     renderPoem(poem);
@@ -1517,6 +1533,85 @@ collLoad();renderColl();
 globalThis.__LAB3_COLL__={get:function(){return curLib();},getLibs:function(){return libs;},fav:favCurrent,bookHTML:collBookHTML,render:renderColl};
 globalThis.__LAB3__={getPoem:function(){return state.poem;},getState:function(){return {theme:$('theme').value.trim(),form:state.form,mood:state.mood,layout:state.layout,mode:state.mode,keys:state.keys.slice(),seed:state.seed,hasAI:state.mode==='ai'};},generate:generate};
 window.addEventListener('scroll',function(){var b=$('totop');if(window.scrollY>400)b.classList.add('show');else b.classList.remove('show');});
+/* ENH:SEASON-BEGIN */
+/* ===== 季节硬约束 =====
+   主题明确写出春/夏/秋/冬时，成品诗不得出现其他季节的专属景物。
+   只收明确属于单一季节的词；多义词（霜、雁、花、寒）一律不收，避免误杀。 */
+var SEASON_CN={spring:'春季',summer:'夏季',autumn:'秋季',winter:'冬季'};
+var SEASON_WORDS={
+  spring:['春','东风','桃花','杏花','柳絮','莺','燕','芳草','桃李'],
+  summer:['夏','荷花','莲','蝉','蛙','暑','炎','纳凉','绿荫'],
+  autumn:['秋','枫','桂','菊','落叶','雁','霜月','霜天'],
+  winter:['冬','雪','冰','梅','腊','朔风','冻']
+};
+function seasonOfTheme(tc){
+  if(tc){
+    if(tc['春']) return 'spring';
+    if(tc['夏']) return 'summer';
+    if(tc['秋']) return 'autumn';
+    if(tc['冬']) return 'winter';
+  }
+  // 主题没写「春夏秋冬」时，用专属景物词判断：如「雪落寒江」→ winter
+  var te = (typeof document!=='undefined' && document.getElementById('theme'))
+    ? (document.getElementById('theme').value||'') : '';
+  for(var s in SEASON_WORDS){
+    var ws=SEASON_WORDS[s];
+    for(var i=0;i<ws.length;i++) if(te.indexOf(ws[i])>=0) return s;
+  }
+  return null;
+}
+function seasonClashWord(season, s){
+  if(!season||!s) return false;
+  for(var other in SEASON_WORDS){
+    if(other===season) continue;
+    var ws=SEASON_WORDS[other];
+    for(var i=0;i<ws.length;i++) if(s.indexOf(ws[i])>=0) return true;
+  }
+  return false;
+}
+function poemSeasonClash(poem, season){
+  if(!poem||!poem.lines||!season) return false;
+  for(var i=0;i<poem.lines.length;i++) if(seasonClashWord(season,poem.lines[i])) return true;
+  return false;
+}
+function installSeasonGuard(){
+  if(typeof generateOffline!=='function'||window.__SEASON_GUARD__) return;
+  window.__SEASON_GUARD__=true;
+  var original=generateOffline;
+  generateOffline=function(){
+    original.apply(this,arguments);
+    var season=seasonOfTheme(state.themeChars);
+    if(!season) return;
+    var poem=state.poem;
+    if(!poem||!poemSeasonClash(poem,season)) return;
+    // ① 换种子重走完整生成链路（覆盖 pickCorpus / factoryPoem / craftPoem）
+    var nonce0=state.nonce;
+    for(var i=1;i<=16;i++){
+      state.nonce=nonce0+i*13;
+      try{ original.apply(this,arguments); }catch(e){}
+      poem=state.poem;
+      if(poem&&!poemSeasonClash(poem,season)){ state.nonce=nonce0; return; }
+    }
+    state.nonce=nonce0;
+    // ② 兜底：按字数换成不含任何季节词的中性句
+    poem=state.poem;
+    if(!poem||!poem.lines) return;
+    var lines=poem.lines.slice();
+    for(var j=0;j<lines.length;j++){
+      if(!seasonClashWord(season,lines[j])) continue;
+      var pool=PL.pool[String(lines[j].length)]||[];
+      for(var k=0;k<pool.length;k++){
+        var cand=pool[k];
+        if(cand!==lines[j]&&lines.indexOf(cand)<0&&!seasonClashWord(season,cand)){ lines[j]=cand; break; }
+      }
+    }
+    poem.lines=lines;
+    state.seed=hash(poem.lines.join('')+poem.title);
+    renderPoem(poem);
+  };
+}
+installSeasonGuard();
+/* ENH:SEASON-END */
 buildSelects();
 })();
 </script>
