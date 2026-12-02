@@ -148,29 +148,6 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 .mood-atlas .m-body .m-row span{color:#6f6f90}
 .mood-atlas .m-body .m-btn{margin-top:6px;font-size:10px;color:var(--teal);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline}
 @media print{.mood-atlas{break-inside:avoid}}
-/* ===== 盲评擂台 ===== */
-.blind-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.blind-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
-.blind-bar .btn{width:auto;margin-top:0;flex:0 0 auto}
-.blind-bar .blind-hint{font-size:11px;color:#6f6f90}
-.blind-score{font-size:12px;color:var(--gold)}
-.blind-hint{font-size:11px;color:#6f6f90}
-.blind-arena{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:860px){.blind-arena{grid-template-columns:1fr}}
-.blind-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:10px}
-.blind-card .bc-tag{font-size:11px;color:#c4a4f8;letter-spacing:1px}
-.blind-card .bc-poem{font-family:'KaiTi','STKaiti',serif;font-size:15px;line-height:1.9;color:#e8e8f0;white-space:pre-wrap;flex:1}
-.blind-card.picked{border-color:rgba(45,212,191,.6);box-shadow:0 0 0 1px rgba(45,212,191,.25)}
-.blind-card.right{border-color:rgba(45,212,191,.75)}
-.blind-card.wrong{border-color:rgba(239,110,110,.6)}
-.blind-card button{width:100%}
-.blind-result{margin-top:12px;display:grid;gap:8px}
-.blind-verdict{font-size:13px;font-weight:700;padding:9px 12px;border-radius:9px;border:1px solid var(--line)}
-.blind-verdict.good{color:#2dd4bf;border-color:rgba(45,212,191,.4);background:rgba(45,212,191,.06)}
-.blind-verdict.bad{color:#ef8a8a;border-color:rgba(239,110,110,.4);background:rgba(239,110,110,.06)}
-.blind-why{font-size:12px;color:#b9b9d4;line-height:1.75}
-.blind-why b{color:#c4a4f8}
-@media print{.blind-arena,.blind-card{break-inside:avoid}}
 /* ===== 我的诗集 ===== */
 .coll-toolbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .coll-toolbar .btn{width:auto;margin-top:0;flex:0 0 auto}
@@ -212,6 +189,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
 
 
+
 /* ENH:EVAL-STYLE-BEGIN */
 /* ===== 诗歌评估系统 · 星算评审台 ===== */
 .eval-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 14px}
@@ -248,6 +226,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 .eval-note{font-size:11px;color:#8a8aa8;line-height:1.75;margin-top:8px}
 .eval-bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .eval-bar .btn{width:auto;margin-top:0;flex:0 0 auto}
+.eval-hint{font-size:11px;color:#6f6f90}
 .eval-sub{font-size:12px;color:var(--gold);margin:14px 0 4px;font-weight:600}
 @media print{.eval-tabs,.eval-bar{display:none!important}.eval-card,.eval-table-wrap{break-inside:avoid}}
 /* ENH:EVAL-STYLE-END */
@@ -387,13 +366,13 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
         <div class="tb-item">
           <div class="tb-h">第 30 章 · 人工智能诗人</div>
           <p>「押韵容易，写出意味难」：形式（字数/句数/押韵，可逐项核对）与意境（意象连贯、情感、新意）要分开看；看图作诗先从画面提取对象与氛围；BIPro（ACL 2025）让模型生成后多轮修订，比一次成型更受偏好。</p>
-          <p style="color:#bbf7d0">↔ 本实验室：离线模式逐句精确对齐格律＝形式层；AI 模式按主题条件生成＝意境层；下面的「⑨ 自检 → 改写」按形式/表达逐项核对并有针对性地修订，实现 BIPro 式的「生成→检查→改写」。</p>
+          <p style="color:#bbf7d0">↔ 本实验室：离线模式逐句精确对齐格律＝形式层；AI 模式按主题条件生成＝意境层；下面的「⑧ 自检 → 改写」按形式/表达逐项核对并有针对性地修订，实现 BIPro 式的「生成→检查→改写」。</p>
           <a href="https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-30" target="_blank" rel="noopener">↗ 读讲义第 30 章</a>
         </div>
         <div class="tb-item">
           <div class="tb-h">第 10 / 11 章 · 基于知识与基于学习</div>
           <p>格律是<b style="color:#c4a4f8">人写死的规则</b>（第 10 章）：几句、每句几字，逐条可核对；意象搭配、情感选词却是从 18.9 万首真实诗词里<b style="color:#c4a4f8">统计出来的规律</b>（第 11 章）。两条路在本实验室是叠加的，不是二选一。</p>
-          <p style="color:#bbf7d0">↔ 本实验室：第 ⑥ 区「格律速查」由真实诗体库生成，点诗体即切换硬约束；离线生成则按语料统计做择优。第 ⑩ 区的评估把这两层拆开：形式可逐项核对，表达要看读者判断。</p>
+          <p style="color:#bbf7d0">↔ 本实验室：第 ⑥ 区「格律速查」由真实诗体库生成，点诗体即切换硬约束；离线生成则按语料统计做择优。第 ⑨ 区的评估把这两层拆开：形式可逐项核对，表达要看读者判断。</p>
           <a href="https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-10" target="_blank" rel="noopener">↗ 读讲义第 10 章</a>
         </div>
       </div>
@@ -403,23 +382,9 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
   </div>
 
-  <!-- 盲评擂台：对照讲义第30章「读者盲评」 -->
-  <section class="panel" id="blindTest" style="max-width:1440px">
-    <h2>⑧ 盲评擂台 · 哪首更符合讲义标准 <span style="font-size:11px;color:var(--gold);font-weight:400">对照教材 · 第 30 章</span></h2>
-    <p class="tip" style="margin:0 0 12px">讲义第 30 章讲「机器写诗如何评估」时说：让读者<b style="color:#c4a4f8">不知道作者是谁</b>，再比较几首诗；形式（字数/句数）可逐项核对，意象与情感是否连贯要结合读者判断。这里把两首打乱给你盲选——一首格律合格、一首被刻意在形式或表达上动了手脚，选完揭晓并逐项核对。</p>
-    <div class="blind-bar no-print">
-      <button class="btn sm primary" id="blindNew">⚔ 开一场盲评</button>
-      <span class="blind-score" id="blindScore">连胜 0 · 最佳 0</span>
-      <span class="blind-hint">主题取上方输入框，诗体取上方下拉</span>
-    </div>
-    <div class="blind-arena" id="blindArena"><span style="color:#6f6f90;font-size:12px">点「开一场盲评」，两首诗会并排出现（顺序随机）。</span></div>
-    <div class="blind-result" id="blindResult" aria-live="polite"></div>
-    <div class="notice" style="margin-top:12px">注意：这里比的不是「哪首更美」，而是讲义说的<b style="color:#c4a4f8">可检验条件是否都满足</b>——字数句数、主题意象、有没有凑字。美感没有统一分数，正如讲义强调的「押韵分数不能代替人的审美判断」。</div>
-  </section>
-
   <!-- 自检 → 改写：对照讲义第 30 章 -->
   <section class="panel" id="refine" style="max-width:1440px">
-    <h2>⑨ 自检 → 改写 <span style="font-size:11px;color:var(--gold);font-weight:400">对照教材 · 第 30 章</span></h2>
+    <h2>⑧ 自检 → 改写 <span style="font-size:11px;color:var(--gold);font-weight:400">对照教材 · 第 30 章</span></h2>
     <p class="tip" style="margin:0 0 12px">讲义把「写出来」和「写得好」分开看：诗要分别核对<b style="color:#c4a4f8">形式</b>（字数/句数/押韵）与<b style="color:#c4a4f8">表达</b>（意象连贯、情感、新意）。BIPro（ACL 2025）的做法就是生成后按问题多轮修订。这里把这一步做出来——先自检、再按发现的问题改写，前后对照着看。</p>
     <div class="refine-grid">
       <div class="refine-card">
@@ -438,7 +403,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 <!-- ENH:EVAL-HTML-BEGIN -->
   <!-- 诗歌评估系统：EMNLP 2026 Poetry-Tree + ACL 2025 BIPro -->
   <section class="panel" id="evalStudio" style="max-width:1440px">
-    <h2>⑩ 诗歌评估系统 · 星算评审台 <span style="font-size:11px;color:var(--gold);font-weight:400">对照 EMNLP 2026 · ACL 2025</span></h2>
+    <h2>⑨ 诗歌评估系统 · 星算评审台 <span style="font-size:11px;color:var(--gold);font-weight:400">对照 EMNLP 2026 · ACL 2025</span></h2>
     <p class="tip" style="margin:0 0 10px">讲义第 30 章说「押韵容易，写出意味难」，评估要把形式与表达分开看。两篇论文把这件事做成了可检验的系统：<b style="color:#c4a4f8">Poetry-Tree</b>（EMNLP 2026）每次只删掉一种文学优点、做极小改动，于是「父节点必然优于子节点」成为公理，排序可以用 Spearman ρ 客观打分；<b style="color:#c4a4f8">BIPro</b>（ACL 2025）用格式 / 信息量 / 切题 / 意境四维人工评审，证明「生成 → 检查 → 改写」比一次成型更好。这里把两条评估路线做成可操作的教学演示。</p>
     <div class="eval-tabs no-print" id="evalTabs">
       <button class="eval-tab on" data-eval-tab="tree">A · 梯度树盲排</button>
@@ -451,7 +416,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
       <div class="eval-bar no-print">
         <button class="btn sm primary" id="evalNewTree">🌳 生成一组梯度诗</button>
         <button class="btn sm" id="evalSubmitTree">✓ 提交我的排序</button>
-        <span class="blind-hint">根节点取第 ④ 区当前作品，无作品时自动生成</span>
+        <span class="eval-hint">根节点取第 ④ 区当前作品，无作品时自动生成</span>
       </div>
       <div class="eval-grid" id="evalTreeCards"><span style="color:#6f6f90;font-size:12px">点「生成一组梯度诗」开始。</span></div>
       <div class="eval-result" id="evalTreeResult" aria-live="polite"></div>
@@ -480,13 +445,13 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
       <div class="eval-table-wrap"><table class="eval-table" id="evalBaseTable"></table></div>
       <div class="eval-sub">人工评审四维（论文 BIPro，1–5 / 1–10 分）</div>
       <div class="eval-table-wrap"><table class="eval-table" id="evalBiProTable"></table></div>
-      <div class="notice" style="margin-top:14px">把这些数字连起来看：短诗信息密度高、降级更隐蔽，所以更难评；押韵这类表层维度反而是专家最不看重的区分点，意境、修辞、留白才需要真正的审美判断。这正是讲义「形式可核对、意境需人读」的量化版本。评审发现的问题可直接送回第 ⑨ 区做「自检 → 改写」，构成 BIPro 式的闭环。</div>
+      <div class="notice" style="margin-top:14px">把这些数字连起来看：短诗信息密度高、降级更隐蔽，所以更难评；押韵这类表层维度反而是专家最不看重的区分点，意境、修辞、留白才需要真正的审美判断。这正是讲义「形式可核对、意境需人读」的量化版本。评审发现的问题可直接送回第 ⑧ 区做「自检 → 改写」，构成 BIPro 式的闭环。</div>
     </div>
   </section>
 <!-- ENH:EVAL-HTML-END -->
   <!-- 我的诗集 -->
   <section class="panel" id="collection" style="max-width:1440px">
-    <h2>⑪ 我的诗集 <span style="font-size:11px;color:var(--gold);font-weight:400" id="collCount">— 共 1 本 · 0 首</span></h2>
+    <h2>⑩ 我的诗集 <span style="font-size:11px;color:var(--gold);font-weight:400" id="collCount">— 共 1 本 · 0 首</span></h2>
     <p class="tip" style="margin:0 0 12px">可以创建<strong style="color:#e8e8f0">多本诗集</strong>（如「秋夜集」「七言集」），作品按当前选中的诗集收藏。数据保存在这台设备上。每本诗集可独立命名、写序言、导出打印或备份。</p>
     <div class="coll-toolbar no-print">
       <label style="font-size:12px;color:var(--dim);display:inline-flex;align-items:center;gap:6px;white-space:nowrap">当前诗集
@@ -1256,7 +1221,7 @@ $('reportBtn').onclick=function(){
   var p=state.poem,isAI=state.mode==='ai';
   var md=['# 实验室 3 · 星算诗台 · 实验报告','','> 生成时间：'+new Date().toLocaleString('zh-CN'),'','## 一、输入','','- 主题：'+($('theme').value.trim()||'（空，按情感随机取景）'),'- 情感：'+p.moodName,'- 诗体：'+p.formName+'（'+FORMS[p.form].g+'）','- 排版：'+LAYOUTS[state.layout],'- 生成方式：'+(isAI?'AI 实时（'+AI.chat+' 写诗）':'真实诗句排列组合重装'),'','## 二、生成的诗','','《'+p.title+'》','',p.lines.join('\n'),'','## 三、意象与种子','','- 意象：'+state.keys.map(function(k){return IMG[k].n;}).join('、'),'- 种子：`'+state.seed.toString(16)+'`（同主题同诗体可复现）','','## 四、原理','','需求 → 意象（表示，第 15/16 章）→ '+(isAI?'大模型按格律生成诗句、文生图模型据诗意作画（第 20 章大模型时代 / 第 18 章多模态）':'真实诗句按格律排列组合重装（规则+学习，第 10/11/20 章）→ 意象映射成像素（多模态，第 18 章），种子固定保证可复现（第 19 章）')+'。','', '## 五、自检与改写（对照讲义第 30 章）','',
     state.checks.poem?'- 诗自检：'+state.checks.poem.sum+'\n'+state.checks.poem.items.map(function(x){return '  · ['+(x.k==='ok'?'通过':(x.k==='bad'?'需改':'提示'))+'] '+x.t+(x.d?'：'+x.d:'');}).join('\n'):'- 诗自检：未执行',
-    ($('poemDiff').innerHTML||'').trim()?'- 已执行「自检 → 改写」，修订前后对照见页面第 ⑨ 区。':'- 尚未执行改写。',''].join('\n');
+    ($('poemDiff').innerHTML||'').trim()?'- 已执行「自检 → 改写」，修订前后对照见页面第 ⑧ 区。':'- 尚未执行改写。',''].join('\n');
   var html='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>实验室 3 · 实验报告</title><style>body{font-family:system-ui,"Microsoft YaHei",sans-serif;background:#0a0a0f;color:#e8e8f0;max-width:860px;margin:40px auto;padding:0 24px;line-height:1.8}h1{color:#2dd4bf}h2{color:#a855f7;border-bottom:1px solid #26263a;padding-bottom:6px;margin-top:24px}img{max-width:100%;border-radius:12px;border:1px solid #26263a}pre{white-space:pre-wrap;background:#16161f;border:1px solid #26263a;border-radius:12px;padding:18px;font-size:14px;color:#c8c8dd}@media print{body{background:#fff;color:#111}h1,h2{color:#222}pre{background:#f6f6f6;color:#111}}</style></head><body><h1>🧪 实验室 3 · 星算诗台 · 实验报告</h1><pre>'+esc(md)+'</pre><p style="color:#9a9ab8;font-size:12px">人工智能概论 · 由 he-yikang.github.io/homework/lab3.html 生成</p></body></html>';
   var w=window.open('','_blank');if(w){w.document.write(html);w.document.close();}else toast('弹窗被拦截');
   if(window.ENH)window.ENH.unlock('report');
@@ -1340,75 +1305,6 @@ function revisePoemAI(p,old){
 }
 $('checkPoemBtn').addEventListener('click',selfCheckPoem);
 $('revisePoemBtn').addEventListener('click',revisePoem);
-/* ================= 盲评擂台（对照讲义第30章） ================= */
-var blind={a:null,b:null,right:null,picked:null,streak:0,best:0,rounds:0,defect:''};
-function blindScoreSave(){try{localStorage.setItem('hw_lab3_blind_v1',JSON.stringify({streak:blind.streak,best:blind.best,rounds:blind.rounds}));}catch(e){}}
-function blindScoreLoad(){try{var s=JSON.parse(localStorage.getItem('hw_lab3_blind_v1')||'null');if(s){blind.streak=s.streak||0;blind.best=s.best||0;blind.rounds=s.rounds||0;}}catch(e){}}
-function blindScoreUI(){$('blindScore').textContent='连胜 '+blind.streak+' · 最佳 '+blind.best+' · 已评 '+blind.rounds+' 场';}
-/* 造一首「合格版」：复用真实词库与格律 */
-function blindGood(){
-  var theme=$('theme').value.trim()||'秋夜江边',seed=hash(theme+'|'+state.form+'|'+state.mood+'|blind|'+Date.now());
-  var keys=parseImages(theme,rng(seed));
-  return {poem:makePoem(state.form,state.mood,keys,seed),keys:keys};
-}
-/* 造「动手脚版」：形式层改字数、表达层塞无关意象，只改一处，便于逐项核对 */
-function blindBad(good,r){
-  var p={title:good.poem.title,lines:good.poem.lines.slice(),form:good.poem.form,formName:good.poem.formName,lang:good.poem.lang,layout:good.poem.layout,mood:good.poem.mood,moodName:good.poem.moodName},F=FORMS[p.form];
-  var defectType=r()<.5?'form':'expr';
-  if(defectType==='form'&&F.lens&&F.lens.length){
-    var i=Math.floor(r()*F.lens.length),line=p.lines[i]||'',exp=F.lens[i];
-    if(zhLen(line)>2){ // 删一个中文字，制造字数不符
-      var m=line.match(/[一-龥]/g),idx=line.indexOf(m[Math.floor(r()*m.length)]);
-      p.lines[i]=line.slice(0,idx)+line.slice(idx+1);
-      return {poem:p,defect:'form',detail:'第 '+(i+1)+' 句只有 '+zhLen(p.lines[i])+' 字，格律要求 '+exp+' 字——形式层不合格。'};
-    }
-  }
-  // 表达层：把某句里的意象词换成明显无关的词（用当前取景外的意象）
-  var all=Object.keys(IMG),outside=all.filter(function(k){return good.keys.indexOf(k)<0;});
-  var k=outside.length?outside[Math.floor(r()*outside.length)]:'flower',word=IMG[k].w[0]||IMG[k].n;
-  var li=Math.min(1,p.lines.length-1),old=p.lines[li];
-  p.lines[li]=word+old.slice(Math.min(word.length,old.length-1));
-  return {poem:p,defect:'expr',detail:'第 '+(li+1)+' 句换成与主题取景无关的「'+word+'」，意象衔接断裂——表达层不合格。'};
-}
-function blindNew(){
-  var r=rng(hash('blind'+Date.now()+Math.random()));
-  var good=blindGood(),bad=blindBad(good,r);
-  // 随机决定 A/B 谁是合格版
-  var rightIsA=r()<.5;
-  blind.a=rightIsA?good.poem:bad.poem;
-  blind.b=rightIsA?bad.poem:good.poem;
-  blind.right=rightIsA?'A':'B';
-  blind.defect=bad.detail;
-  blind.picked=null;
-  $('blindResult').innerHTML='';
-  var card=function(side){
-    var p=side==='A'?blind.a:blind.b;
-    return '<div class="blind-card" id="blindCard'+side+'"><div class="bc-tag">'+side+' · '+p.formName+' · '+p.moodName+'</div>'
-      +'<div class="bc-poem">《'+esc(p.title)+'》\n'+esc(p.lines.join('\n'))+'</div>'
-      +'<button class="btn sm" data-pick="'+side+'">我选 '+side+' 更合格</button></div>';
-  };
-  $('blindArena').innerHTML=card('A')+card('B');
-}
-function blindPick(side){
-  if(!blind.a||blind.picked)return;
-  blind.picked=side;blind.rounds++;
-  var win=side===blind.right;
-  if(win){blind.streak++;if(blind.streak>blind.best)blind.best=blind.streak;}else blind.streak=0;
-  blindScoreSave();blindScoreUI();
-  if(blind.streak>=3&&window.ENH)window.ENH.unlock('blindjudge');
-  $('blindCard'+side).classList.add('picked',win?'right':'wrong');
-  $('blindCard'+blind.right).classList.add('right');
-  // 禁用选择
-  var bs=$('blindArena').querySelectorAll('[data-pick]');for(var i=0;i<bs.length;i++)bs[i].disabled=true;
-  $('blindResult').innerHTML='<div class="blind-verdict '+(win?'good':'bad')+'">'+(win?'✓ 判对了！':'✗ 判错了')+'　合格版是 '+blind.right+'。连胜 '+blind.streak+'。</div>'
-    +'<div class="blind-why">这道题动手脚的地方：<b>'+esc(blind.defect)+'</b><br>讲义第 30 章把评估拆成两层：形式（字数、句数、押韵、格律逐项核对）与内容（主题/意象/情绪是否连贯、是否套用拼接）。两版用的是同一组意象与同一个诗体，差别只在这<b>一处可检验的条件</b>——这正是自动筛查能抓到的具体问题。</div>';
-}
-$('blindNew').addEventListener('click',blindNew);
-$('blindArena').addEventListener('click',function(e){
-  var b=e.target.closest('[data-pick]');if(b)blindPick(b.getAttribute('data-pick'));
-});
-blindScoreLoad();blindScoreUI();
-globalThis.__LAB3_BLIND__={newRound:blindNew,pick:blindPick,getState:function(){return {a:blind.a,b:blind.b,right:blind.right,picked:blind.picked,defect:blind.defect,streak:blind.streak};},makeGood:blindGood,makeBad:blindBad};
 /* ================= 意象速查 ================= */
 function renderImgRef(){
   $('imgRefGrid').innerHTML=Object.keys(IMG).map(function(k){
@@ -2120,7 +2016,7 @@ var ITEMS=[
  {t:'🧊 3D 决策空间 · 可旋转置信度曲面',u:'lab2.html#space3d',d:'扩展',k:'3D 曲面 旋转 置信度 决策边界'},
  {t:'📄 实验报告 / 挑战链接',u:'lab2.html#report',d:'扩展',k:'报告 导出 打印 Markdown 挑战 出题 分享'},
  {t:'✨ 星算诗台 · 第三篇交互项目',u:'lab3.html',d:'扩展',k:'诗 生成 格律 词牌 诗人 主题 情感 第三篇'},
- {t:'⚔ 盲评擂台 · 哪首诗更合格',u:'lab3.html#blindTest',d:'扩展',k:'盲评 擂台 格律 评估 对比 连胜 两首诗 读者判断 第30章'},
+ {t:'⚖ 诗歌评估系统 · 星算评审台',u:'lab3.html#evalStudio',d:'扩展',k:'评估 评审 八维 降级树 Spearman 批量 专家 论文 第30章'},
  {t:'🏅 探索进度 · 跨页成就',u:'index.html#enh-achv',d:'扩展',k:'成就 徽章 进度 探索 导览'},
  {t:'↗ README · 扩展模块说明',u:'https://github.com/he-yikang/homework#enhance',d:'外链',k:'readme 扩展 说明 关联 仓库'},
 /* /ENH:CMD */
@@ -2203,14 +2099,13 @@ window.addEventListener('scroll',function(){var h=document.documentElement.scrol
     <a href="atlas.html#course"><b>📖 课程坐标系 · 教材 36 章</b><small>《人工智能通识》36 章逐章对照本站实践（含第三篇「人工智能应用」），可搜索、按篇筛选、标记已读，并直达讲义原文</small></a>
     <a href="lab2.html#grad"><b>A · 梯度与优化显微镜</b><small>可拖动初始点的 loss 等高线、SGD / Momentum / Adam 轨迹对比、逐层梯度、学习率三态</small></a>
     <a href="atlas.html#map"><b>B · 课程知识地图</b><small>确定性算法 → 梯度下降 → 泛化，节点直达对应实验室控件</small></a>
-    <a href="index.html#enh-achv"><b>C · 跨页成就进度</b><small>15 枚徽章、进度环，记录你探索过的每一个实验</small></a>
+    <a href="index.html#enh-achv"><b>C · 跨页成就进度</b><small>14 枚徽章、进度环，记录你探索过的每一个实验</small></a>
     <a href="#" id="enh-tour-link"><b>D · 自动导览</b><small>自动滚动、高亮、旁白字幕，按全站顺序逐页导览</small></a>
     <a href="lab2.html#report"><b>E · 一键实验报告</b><small>参数 + 曲线 + 决策边界 + 自动结论，可打印或复制 Markdown</small></a>
     <a href="lab2.html#challenge"><b>F · 挑战链接</b><small>把数据集与目标打包成链接发给同学，达标解锁徽章</small></a>
     <a href="lab2.html#space3d"><b>G · 3D 决策空间</b><small>可拖动旋转的置信度曲面，看网络如何把平面折起来</small></a>
     <a href="atlas.html#timeline"><b>H · 确定性 vs 学习</b><small>几次作业算法过程并排播放，标出共同点与分界</small></a>
     <a href="lab3.html"><b>I · 星算诗台</b><small>输入需求写诗，紧扣主题与情感，第三篇「人工智能应用」交互项目</small></a>
-    <a href="lab3.html#blindTest"><b>J · 盲评擂台</b><small>按讲义第 30 章的读者盲评法，两首打乱的诗选哪首格律合格，揭晓后逐项核对、连胜计分</small></a>
     <a href="atlas.html#graph"><b>M · 知识依赖图谱</b><small>按讲义真实知识依赖连线，第三篇分视觉、声音、语言、博弈与机器人、信息服务五条脉络，悬停看依据</small></a>
   </div>
   <a class="readme" href="https://github.com/he-yikang/homework#enhance" target="_blank" rel="noopener">↗ 这些能力在 README 里也有完整说明与直达链接</a>
@@ -2234,8 +2129,7 @@ var ACHV=[
  {id:'atlas',t:'串起来了',d:'逛完知识地图与对照时间轴'},
  {id:'course',t:'课程坐标系',d:'在教材脉络里标记 5 章已读，把作业挂回课程章节'},
  {id:'poet',t:'人工智能诗人',d:'在实验室 3 生成一首诗'},
- {id:'anthologist',t:'诗集编纂者',d:'在实验室 3 把一首诗收入「我的诗集」'},
- {id:'blindjudge',t:'盲评慧眼',d:'在实验室 3 的盲评擂台连胜 3 场'}
+ {id:'anthologist',t:'诗集编纂者',d:'在实验室 3 把一首诗收入「我的诗集」'}
 ];
 var state={u:{},c:[]};
 try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s&&typeof s==='object'){state.u=s.u||{};state.c=s.c||[];}}catch(e){}
@@ -2296,7 +2190,8 @@ var TOUR={
  'lab3.html':{next:'atlas.html',steps:[
   {t:'星算诗台 · 创作台',d:'输入主题选诗体（28 种，含 22 种词牌曲牌），现场生成一首紧扣主题与情感的诗。',s:'#studio'},
   {t:'同一主题，五种情感',d:'静/愁/喜/壮/幽任意切换，看同一主题如何写出不同情绪；主题字与情感基准同时约束选句。',s:'#refine'},
-  {t:'盲评擂台 · 哪首更合格',d:'讲义第 30 章让读者不知道作者是谁再比较：两首打乱的诗盲选，揭晓后按形式与表达逐项核对。',s:'#blindTest'}]},
+  {t:'自检 → 改写',d:'讲义第 30 章把形式与表达分开看：先逐项核对字数句数与意象承接，再按问题清单改写并保留前后对照。',s:'#refine'},
+  {t:'诗歌评估系统 · 星算评审台',d:'八维降级树盲排算 Spearman ρ、批量专家评审、评估器自检，把讲义的评估框架接上两篇论文。',s:'#evalStudio'}]},
  'atlas.html':{next:null,steps:[
   {t:'课程知识地图',d:'把几次作业串成一条概念链，点节点可以直接跳到对应实验室的具体控件。',s:'#map'},
   {t:'📖 课程教材脉络',d:'《人工智能通识》36 章逐章对照（含第三篇人工智能应用）：哪几章在本站有实验、点一下就能回讲义原文。',s:'#course'},

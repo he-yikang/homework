@@ -144,8 +144,8 @@ for (const [b, e] of [['/* ENH:EVAL-STYLE-BEGIN */', '/* ENH:EVAL-STYLE-END */']
   ok(html.split(b).length === 2 && html.split(e).length === 2, '注入块唯一：' + b);
 }
 const nums = [...html.matchAll(/<h2>([①-⑪]) /g)].map(m => m[1]);
-const expect = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪'];
-ok(JSON.stringify(nums) === JSON.stringify(expect), '面板编号连续 ①…⑪', nums.join(''));
+const expect = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
+ok(JSON.stringify(nums) === JSON.stringify(expect), '面板编号连续 ①…⑩', nums.join(''));
 ok(html.indexOf('id="evalStudio"') < html.indexOf('id="collection"'), '评估面板位于诗集面板之前');
 ok(/href="#evalStudio"/.test(html), '顶栏含评审台入口');
 
