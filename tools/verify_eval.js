@@ -209,8 +209,23 @@ console.log('\n四之二、简单档（3 首 + 放大改动 + 提示高亮）');
   ok(easy.every((x,i)=>x.depth===i), '简单档深度 0..2 连续');
   const loose = easy.slice(1).every(x=>E.validEditLoose(easy[x.depth-1].poem,x.poem));
   ok(loose, '简单档改动 ≤45% 且句长不变');
-  const strict = easy.slice(1).some(x=>!E.validEdit(easy[x.depth-1].poem,x.poem));
-  ok(strict, '简单档改动确实比困难档大（至少一处超过 15%）');
+  // 简单档隔步取 D1/D3/D5，每步跨 2 处降级；困难档每步 1 处。
+  // 单次有随机性，统计多组的「每步平均」改动比。
+  let easySum=0,hardSum=0,easySteps=0,hardSteps=0,nSample=12;
+  for (let k=0;k<nSample;k++){
+    for (const [level,acc] of [['easy',1],['hard',0]]){
+      const arr=E.buildTree(root,{keys:L.state.keys.slice(),mood:'jing'},level);
+      for (let i=1;i<arr.length;i++){
+        const a=arr[i-1].poem.lines.join(''),b=arr[i].poem.lines.join('');
+        let d=0;for(let z=0;z<Math.max(a.length,b.length);z++)if(a.charAt(z)!==b.charAt(z))d++;
+        const ratio=d/Math.max(a.length,b.length);
+        if(acc===1){easySum+=ratio;easySteps++;}else{hardSum+=ratio;hardSteps++;}
+      }
+    }
+  }
+  const eAvg=easySum/easySteps,hAvg=hardSum/hardSteps;
+  ok(eAvg>hAvg*1.5, '简单档每步平均改动 > 困难档 1.5 倍',
+     '简单 '+eAvg.toFixed(3)+' vs 困难 '+hAvg.toFixed(3));
   const marked = E.diffHTML('月落千山静','月落千山静');
   ok(marked.indexOf('<mark>')<0, '提示：相同字不高亮');
   ok(E.diffHTML('月落千山静','月落千山静').length>0 && E.diffHTML('伤心满船秋','独钓满船秋').indexOf('<mark>')>=0,

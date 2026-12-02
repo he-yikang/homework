@@ -192,6 +192,8 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
 
 
+
+
 /* ENH:EVAL-STYLE-BEGIN */
 /* ===== 诗歌评估系统 · 星算评审台 ===== */
 .eval-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 14px}
@@ -421,19 +423,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
     </div>
     <div class="eval-grid" id="evalTreeCards"><span style="color:#6f6f90;font-size:12px">点「生成一组诗」开始。简单档改动明显、可看提示；困难档是论文的 5 首最小改动。</span></div>
     <div class="eval-result" id="evalTreeResult" aria-live="polite"></div>
-    <details class="eval-more" style="margin-top:14px">
-      <summary>📊 想深挖：本机成绩、论文基线、八维难度</summary>
-      <p class="tip" style="margin:10px 0 4px">下面的数字都是<b style="color:#c4a4f8">论文原文报告值</b>，不是本站实测；本机成绩存在这台设备上。本站用真实词库 + 确定性规则构造降级，押韵以真实语料句尾字库近似，<b>不是平水韵 106 部判定</b>。</p>
-      <div class="eval-sub">你的本机成绩</div>
-      <div class="eval-stat-grid" id="evalMyStats"></div>
-      <div class="eval-sub">八维难度（论文 Table 4 实测 score）</div>
-      <div class="eval-table-wrap"><table class="eval-table" id="evalMeritTable"></table></div>
-      <div class="eval-sub">评估器基线（论文 Table 1 / Table 2）</div>
-      <div class="eval-table-wrap"><table class="eval-table" id="evalBaseTable"></table></div>
-      <div class="eval-sub">BIPro 四维人工评审（论文 Table 2）</div>
-      <div class="eval-table-wrap"><table class="eval-table" id="evalBiProTable"></table></div>
-      <div class="notice" style="margin-top:12px">批量比较远优于逐首打分（GLM-4.6 都加专家时：批量 81.64% vs 逐首 47.52%，论文数据）。押韵这类表层维度反而是专家最不看重的区分点，意境、修辞、留白才需要真正的审美判断——这正是讲义「形式可核对、意境需人读」的量化版本。评审发现的问题可送回第 ⑧ 区做「自检 → 改写」。</div>
-    </details>
+    <p class="eval-note" style="margin-top:12px">本站用真实词库 + 确定性规则构造降级，押韵以真实语料句尾字库近似，<b>不是平水韵 106 部判定</b>；论文里的数字均原文报告值，不代表本站实测。评审发现的问题可送回第 ⑧ 区做「自检 → 改写」。</p>
   </section>
 <!-- ENH:EVAL-HTML-END -->
   <!-- 我的诗集 -->
@@ -1783,28 +1773,30 @@ function evalValidEditLoose(parent,child){
   return evalEditRatio(parent,child)<=0.45; // 简单档：放大改动到肉眼可辨
 }
 function evalBuildTree(root,c,level){
-  var easy=level==='easy',steps=easy?2:4,perStep=easy?2:1;
+  var easy=level==='easy';
   var r=rng(hash('evaltree'+Date.now()+Math.random())),avail=EVAL_MERITS.map(function(m){return m.id;});
   var chain=[{poem:evalClone(root),depth:0,merit:null,detail:'原诗 · 根节点'}],cur=evalClone(root);
-  for(var d=1;d<=steps;d++){
-    var edits=[],merits=[],next=cur;
-    for(var s=0;s<perStep;s++){
-      var order=evalShuffle(avail,r),made=null;
-      for(var k=0;k<order.length;k++){
-        var out=EVAL_GENS[order[k]](next,c);
-        if(!out)continue;
-        var ok=easy?evalValidEditLoose(cur,out.poem):evalValidEdit(next,out.poem);
-        if(ok){made=out;break;}
-      }
-      if(!made)break;
-      edits.push(made.detail);merits.push(made.merit);next=made.poem;
-      avail=avail.filter(function(x){return x!==made.merit;});
+  // 统一按论文口径做 4 步最小改动；简单档隔步取 D1/D3/D5，
+  // 相邻两首差 2 处降级，肉眼更可辨，且不引入额外降级逻辑。
+  for(var d=1;d<=4;d++){
+    var order=evalShuffle(avail,r),made=null;
+    for(var k=0;k<order.length;k++){
+      var out=EVAL_GENS[order[k]](cur,c);
+      if(out&&evalValidEdit(cur,out.poem)){made=out;break;}
     }
-    if(!edits.length)break;
-    chain.push({poem:next,depth:d,merit:easy?merits.join(','):merits[0],detail:edits.join('；')});
-    cur=next;
+    if(!made)break;
+    chain.push({poem:made.poem,depth:d,merit:made.merit,detail:made.detail});
+    cur=made.poem;
+    avail=avail.filter(function(x){return x!==made.merit;});
   }
-  return chain;
+  if(!easy)return chain;
+  if(chain.length<5)return chain;
+  return [chain[0],chain[2],chain[4]].map(function(x,i){
+    var cur=chain[2*i],prev=chain[2*i-1];
+    var merit=cur.merit?cur.merit:'',detail=cur.detail||'';
+    if(prev&&prev.merit){merit+=merit?(','+prev.merit):prev.merit;detail=prev.detail+'；'+detail;}
+    return {poem:x.poem,depth:i,merit:merit,detail:detail};
+  });
 }
 /* 简单档提示：与根节点逐字对照，不同的字高亮 */
 function evalDiffHTML(line,base){
@@ -1861,7 +1853,7 @@ function evalSubmitTree(){
   s.treeRounds=(s.treeRounds||0)+1;
   if(first||rho>s.bestRho)s.bestRho=rho;
   if(first||acc>s.bestAcc)s.bestAcc=acc;
-  evalSave(s);evalRenderMeta();
+  evalSave(s);
   var rows=t.chain.map(function(node){
     var ids=node.merit?node.merit.split(','):[];
     var names=ids.map(function(id){for(var i=0;i<EVAL_MERITS.length;i++)if(EVAL_MERITS[i].id===id)return EVAL_MERITS[i].n;return id;});
@@ -1959,30 +1951,6 @@ function evalAIJudge(){
   }).catch(function(e){toast('AI 评审失败：'+(e.message||'网络错误'));})
   .then(function(){EVAL_STATE.aiBusy=false;btn.disabled=false;btn.textContent='✦ AI 专家点评';});
 }
-function evalRenderMeta(){
-  var s=evalLoad();
-  $('evalMyStats').innerHTML='<div class="eval-stat"><div class="es-n">'+(typeof s.treeRounds==='number'?s.treeRounds:0)+'</div><div class="es-l">梯度盲排场次</div></div>'
-    +'<div class="eval-stat"><div class="es-n">'+(typeof s.bestRho==='number'?s.bestRho.toFixed(4):'—')+'</div><div class="es-l">最佳 Spearman ρ</div></div>'
-    +'<div class="eval-stat"><div class="es-n">'+(typeof s.bestAcc==='number'?(s.bestAcc*100).toFixed(1)+'%':'—')+'</div><div class="es-l">最佳精确命中率</div></div>';
-  $('evalMeritTable').innerHTML='<thead><tr><th>维度</th><th>英文</th><th>论文 score</th><th>本站降级方式</th></tr></thead><tbody>'
-    +EVAL_MERITS.map(function(m){
-      var how={rhyme:'改句尾字（真实语料句尾字库）',emotion:'换入异情感词',imagery:'换成取景外意象',structure:'颠倒句中相邻字',
-        diction:'改凑字叠用',implication:'换成直白词',rhetoric:'复用别句短语',conception:'末句另取真实句'}[m.id];
-      return '<tr><td>'+m.n+'</td><td>'+m.en+'</td><td>'+m.score.toFixed(4)+'</td><td style="text-align:left">'+how+'</td></tr>';
-    }).join('')+'</tbody>';
-  $('evalBaseTable').innerHTML='<thead><tr><th>评估器（论文 Table 1/2）</th><th>Spearman ρ</th><th>准确率</th><th>说明</th></tr></thead><tbody>'
-    +'<tr><td>GLM-4.6 · 批量 + 专家</td><td>0.8764</td><td>81.64%</td><td style="text-align:left">论文最佳闭源</td></tr>'
-    +'<tr><td>Poet-4B（GRPO 训练）</td><td>0.8253</td><td>—</td><td style="text-align:left">4B，从 Qwen3-4B 的 0.2929 提升</td></tr>'
-    +'<tr><td>GLM-4.6 · 批量无专家</td><td>0.7575</td><td>70.40%</td><td style="text-align:left">专家知识显著提升批量评审</td></tr>'
-    +'<tr><td>GLM-4.6 · 逐首 + 专家</td><td>0.5001</td><td>47.52%</td><td style="text-align:left">逐首打分时专家人设几乎无效</td></tr>'
-    +'<tr><td>Qwen3-4B（未训练）</td><td>0.2929</td><td>—</td><td style="text-align:left">通用模型缺乏诗歌判别力</td></tr>'
-    +'<tr><td>LLaMA-3.1-70B</td><td>−0.0804</td><td>—</td><td style="text-align:left">差于随机</td></tr></tbody>';
-  $('evalBiProTable').innerHTML='<thead><tr><th>评测任务 · 系统（论文 Table 2）</th><th>格式</th><th>信息量</th><th>切题</th><th>意境</th><th>总分</th><th>AR</th></tr></thead><tbody>'
-    +'<tr><td>开放题 · BIPro</td><td>3.26</td><td>3.42</td><td>3.30</td><td>2.93</td><td>5.27</td><td>5.22</td></tr>'
-    +'<tr><td>开放题 · GPT-4</td><td>2.50</td><td>3.19</td><td>3.71</td><td>2.67</td><td>4.79</td><td>4.60</td></tr>'
-    +'<tr><td>同题 · BIPro</td><td>3.26</td><td>3.33</td><td>3.34</td><td>2.92</td><td>5.54</td><td>5.43</td></tr>'
-    +'<tr><td>同题 · 人类佳作</td><td>3.55</td><td>3.59</td><td>3.84</td><td>3.30</td><td>6.37</td><td>6.42</td></tr></tbody>';
-}
 (function(){
   if(!$('evalLevelSeg'))return;
   var seg=$('evalLevelSeg');
@@ -2002,7 +1970,6 @@ function evalRenderMeta(){
   });
   $('evalNewTree').addEventListener('click',evalNewTree);
   $('evalSubmitTree').addEventListener('click',evalSubmitTree);
-  evalRenderMeta();
   globalThis.__LAB3_EVAL__={buildTree:evalBuildTree,spearman:evalSpearman,validEdit:evalValidEdit,
     validEditLoose:evalValidEditLoose,renderCards:evalRenderTreeCards,diffHTML:evalDiffHTML,
     newTree:evalNewTree,submitTree:evalSubmitTree,newBatch:evalNewBatch,submitBatch:evalSubmitBatch,
