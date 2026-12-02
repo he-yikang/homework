@@ -191,6 +191,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
 
 
+
 /* ENH:EVAL-STYLE-BEGIN */
 /* ===== 诗歌评估系统 · 星算评审台 ===== */
 .eval-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 14px}
@@ -408,53 +409,31 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
   <!-- 诗歌评估系统：EMNLP 2026 Poetry-Tree + ACL 2025 BIPro -->
   <section class="panel" id="evalStudio" style="max-width:1440px">
     <h2>⑨ 诗歌评估系统 · 星算评审台 <span style="font-size:11px;color:var(--gold);font-weight:400">对照 EMNLP 2026 · ACL 2025</span></h2>
-    <p class="tip" style="margin:0 0 10px">讲义第 30 章说「押韵容易，写出意味难」，评估要把形式与表达分开看。两篇论文把这件事做成了可检验的系统：<b style="color:#c4a4f8">Poetry-Tree</b>（EMNLP 2026）每次只删掉一种文学优点、做极小改动，于是「父节点必然优于子节点」成为公理，排序可以用 Spearman ρ 客观打分；<b style="color:#c4a4f8">BIPro</b>（ACL 2025）用格式 / 信息量 / 切题 / 意境四维人工评审，证明「生成 → 检查 → 改写」比一次成型更好。这里把两条评估路线做成可操作的教学演示。</p>
-    <div class="eval-tabs no-print" id="evalTabs">
-      <button class="eval-tab on" data-eval-tab="tree">A · 梯度树盲排</button>
-      <button class="eval-tab" data-eval-tab="batch">B · 批量专家评审</button>
-      <button class="eval-tab" data-eval-tab="meta">C · 评估器自检</button>
-    </div>
-
-    <div class="eval-pane" id="evalPaneTree">
-      <p class="tip" style="margin:0">以第 ④ 区生成的诗为根节点，每一步<b style="color:#c4a4f8">只删优点</b>，得到质量由高到低的一组诗；顺序打乱后请你重排，系统用 ρ 和准确率检验你的眼光。<b style="color:#c4a4f8">简单档</b>只出 3 首、改动更明显，还能点提示看改了哪里；<b style="color:#c4a4f8">困难档</b>维持论文的 5 首最小改动。本站用真实词库 + 确定性规则构造降级，不是论文里的 LLM 降级；押韵维度以真实语料句尾字库作近似，<b>不是平水韵 106 部判定</b>。</p>
-      <div class="eval-bar no-print">
-        <div class="seg eval-seg" id="evalLevelSeg">
-          <button data-v="easy" class="on">简单 · 3 首</button><button data-v="hard">困难 · 5 首</button>
-        </div>
-        <button class="btn sm primary" id="evalNewTree">🌳 生成一组梯度诗</button>
-        <button class="btn sm" id="evalHintTree" hidden>👁 看提示</button>
-        <button class="btn sm" id="evalSubmitTree">✓ 提交我的排序</button>
-        <span class="eval-hint">根节点取第 ④ 区当前作品，无作品时自动生成</span>
+    <p class="tip" style="margin:0 0 10px">讲义第 30 章说「押韵容易，写出意味难」，评估要把形式与表达分开看。这里把这件事做成一个<b style="color:#c4a4f8">一步到位的小游戏</b>：系统生成几首质量递减的诗，你只管排个好坏顺序，提交后立刻用 Spearman ρ 检验眼光、揭晓每首被删掉了什么优点。背后是两篇论文——<b style="color:#c4a4f8">Poetry-Tree</b>（EMNLP 2026）的公理降级与 ρ 排序奖励，<b style="color:#c4a4f8">BIPro</b>（ACL 2025）的「生成 → 检查 → 改写」闭环。</p>
+    <div class="eval-bar no-print">
+      <div class="seg eval-seg" id="evalLevelSeg">
+        <button data-v="easy" class="on">简单 · 3 首</button><button data-v="hard">困难 · 5 首</button>
       </div>
-      <div class="eval-grid" id="evalTreeCards"><span style="color:#6f6f90;font-size:12px">点「生成一组梯度诗」开始。</span></div>
-      <div class="eval-result" id="evalTreeResult" aria-live="polite"></div>
+      <button class="btn sm primary" id="evalNewTree">🎲 生成一组诗</button>
+      <button class="btn sm" id="evalHintTree" hidden>👁 看提示</button>
+      <button class="btn sm" id="evalSubmitTree">✓ 提交排序</button>
+      <span class="eval-hint">根节点取第 ④ 区当前作品，无作品时自动生成</span>
     </div>
-
-    <div class="eval-pane" id="evalPaneBatch" hidden>
-      <p class="tip" style="margin:0">论文的关键发现：<b style="color:#c4a4f8">批量比较远优于逐首打分</b>（GLM-4.6 在都加专家视角时：批量 81.64% vs 逐首 47.52%，论文数据），专家视角只在比较时真正起作用。这里把多首作品放在同一屏，用八维量表逐项打分并整体排序；若这一组来自梯度树，还能把你的排序与公理真值对照。</p>
-      <div class="eval-bar no-print">
-        <button class="btn sm primary" id="evalNewBatch">📚 开一场批量评审</button>
-        <button class="btn sm" id="evalSubmitBatch">✓ 提交评审</button>
-        <button class="btn sm" id="evalAI" style="border-color:rgba(232,192,125,.5);color:var(--gold)">✦ AI 专家点评</button>
-      </div>
-      <div class="eval-grid" id="evalBatchCards"><span style="color:#6f6f90;font-size:12px">点「开一场批量评审」，作品会并排出现（顺序随机）。</span></div>
-      <div class="eval-table-wrap" id="evalScoreWrap" hidden></div>
-      <div class="eval-result" id="evalBatchResult" aria-live="polite"></div>
-      <p class="eval-note">AI 点评走页面既有的公开 API，只是角色设定 + 八维量表；论文用的是 5 条真实专家评点做示范，本站没有这份语料，不能等同。论文还提醒：单独打分时加专家人设反而可能变差，比较式评审才稳。</p>
-    </div>
-
-    <div class="eval-pane" id="evalPaneMeta" hidden>
-      <p class="tip" style="margin:0">评估方法本身也要被检验：这一栏把你的本机成绩与论文报告的基线并排放置，并说明八维中哪些更依赖专家判断。<b style="color:#c4a4f8">论文数字是原文报告值，不是本站实测</b>；本站成绩只存在这台设备上。</p>
+    <div class="eval-grid" id="evalTreeCards"><span style="color:#6f6f90;font-size:12px">点「生成一组诗」开始。简单档改动明显、可看提示；困难档是论文的 5 首最小改动。</span></div>
+    <div class="eval-result" id="evalTreeResult" aria-live="polite"></div>
+    <details class="eval-more" style="margin-top:14px">
+      <summary>📊 想深挖：本机成绩、论文基线、八维难度</summary>
+      <p class="tip" style="margin:10px 0 4px">下面的数字都是<b style="color:#c4a4f8">论文原文报告值</b>，不是本站实测；本机成绩存在这台设备上。本站用真实词库 + 确定性规则构造降级，押韵以真实语料句尾字库近似，<b>不是平水韵 106 部判定</b>。</p>
       <div class="eval-sub">你的本机成绩</div>
       <div class="eval-stat-grid" id="evalMyStats"></div>
-      <div class="eval-sub">八维难度（论文 Table 4 实测 score，越高表示专家型评估越能稳定识别该维度的优劣）</div>
+      <div class="eval-sub">八维难度（论文 Table 4 实测 score）</div>
       <div class="eval-table-wrap"><table class="eval-table" id="evalMeritTable"></table></div>
-      <div class="eval-sub">评估器基线（论文 Table 1 / Table 2 数据）</div>
+      <div class="eval-sub">评估器基线（论文 Table 1 / Table 2）</div>
       <div class="eval-table-wrap"><table class="eval-table" id="evalBaseTable"></table></div>
-      <div class="eval-sub">人工评审四维（论文 BIPro，1–5 / 1–10 分）</div>
+      <div class="eval-sub">BIPro 四维人工评审（论文 Table 2）</div>
       <div class="eval-table-wrap"><table class="eval-table" id="evalBiProTable"></table></div>
-      <div class="notice" style="margin-top:14px">把这些数字连起来看：短诗信息密度高、降级更隐蔽，所以更难评；押韵这类表层维度反而是专家最不看重的区分点，意境、修辞、留白才需要真正的审美判断。这正是讲义「形式可核对、意境需人读」的量化版本。评审发现的问题可直接送回第 ⑧ 区做「自检 → 改写」，构成 BIPro 式的闭环。</div>
-    </div>
+      <div class="notice" style="margin-top:12px">批量比较远优于逐首打分（GLM-4.6 都加专家时：批量 81.64% vs 逐首 47.52%，论文数据）。押韵这类表层维度反而是专家最不看重的区分点，意境、修辞、留白才需要真正的审美判断——这正是讲义「形式可核对、意境需人读」的量化版本。评审发现的问题可送回第 ⑧ 区做「自检 → 改写」。</div>
+    </details>
   </section>
 <!-- ENH:EVAL-HTML-END -->
   <!-- 我的诗集 -->
@@ -2005,16 +1984,7 @@ function evalRenderMeta(){
     +'<tr><td>同题 · 人类佳作</td><td>3.55</td><td>3.59</td><td>3.84</td><td>3.30</td><td>6.37</td><td>6.42</td></tr></tbody>';
 }
 (function(){
-  var tabs=$('evalTabs');if(!tabs)return;
-  tabs.addEventListener('click',function(e){
-    var b=e.target.closest('[data-eval-tab]');if(!b)return;
-    var bs=tabs.querySelectorAll('[data-eval-tab]');
-    for(var i=0;i<bs.length;i++)bs[i].classList.remove('on');
-    b.classList.add('on');
-    var v=b.getAttribute('data-eval-tab');
-    $('evalPaneTree').hidden=v!=='tree';$('evalPaneBatch').hidden=v!=='batch';$('evalPaneMeta').hidden=v!=='meta';
-    if(v==='meta')evalRenderMeta();
-  });
+  if(!$('evalLevelSeg'))return;
   var seg=$('evalLevelSeg');
   seg.addEventListener('click',function(e){
     var b=e.target.closest('[data-v]');if(!b)return;
@@ -2032,9 +2002,6 @@ function evalRenderMeta(){
   });
   $('evalNewTree').addEventListener('click',evalNewTree);
   $('evalSubmitTree').addEventListener('click',evalSubmitTree);
-  $('evalNewBatch').addEventListener('click',evalNewBatch);
-  $('evalSubmitBatch').addEventListener('click',evalSubmitBatch);
-  $('evalAI').addEventListener('click',evalAIJudge);
   evalRenderMeta();
   globalThis.__LAB3_EVAL__={buildTree:evalBuildTree,spearman:evalSpearman,validEdit:evalValidEdit,
     validEditLoose:evalValidEditLoose,renderCards:evalRenderTreeCards,diffHTML:evalDiffHTML,
@@ -2251,7 +2218,7 @@ var TOUR={
   {t:'星算诗台 · 创作台',d:'输入主题选诗体（28 种，含 22 种词牌曲牌），现场生成一首紧扣主题与情感的诗。',s:'#studio'},
   {t:'同一主题，五种情感',d:'静/愁/喜/壮/幽任意切换，看同一主题如何写出不同情绪；主题字与情感基准同时约束选句。',s:'#refine'},
   {t:'自检 → 改写',d:'讲义第 30 章把形式与表达分开看：先逐项核对字数句数与意象承接，再按问题清单改写并保留前后对照。',s:'#refine'},
-  {t:'诗歌评估系统 · 星算评审台',d:'八维降级树盲排算 Spearman ρ、批量专家评审、评估器自检，把讲义的评估框架接上两篇论文。',s:'#evalStudio'}]},
+  {t:'诗歌评估系统 · 星算评审台',d:'生成几首质量递减的诗，排个好坏顺序就算 Spearman ρ，一步到位；可看提示、可深挖论文基线。',s:'#evalStudio'}]},
  'atlas.html':{next:null,steps:[
   {t:'课程知识地图',d:'把几次作业串成一条概念链，点节点可以直接跳到对应实验室的具体控件。',s:'#map'},
   {t:'📖 课程教材脉络',d:'《人工智能通识》36 章逐章对照（含第三篇人工智能应用）：哪几章在本站有实验、点一下就能回讲义原文。',s:'#course'},
