@@ -114,9 +114,11 @@ function makeEnv() {
 function injectApi(src) {
   const api = 'window.__L3={state:state,generateOffline:generateOffline,factoryPoem:factoryPoem,'
     + 'IMG:IMG,PL:PL,MOOD:MOOD,FORMS:FORMS};\n';
-  const marker = '\nbuildSelects();\n})();';
+  // 兼容 LF / CRLF（git checkout 会按 core.autocrlf 转换行尾）
+  const nl = src.indexOf('\r\nbuildSelects();') >= 0 ? '\r\n' : '\n';
+  const marker = nl + 'buildSelects();' + nl + '})();';
   if (src.indexOf(marker) < 0) throw new Error('注入锚点未找到');
-  return src.replace(marker, '\n' + api + 'buildSelects();\n})();');
+  return src.replace(marker, nl + api + 'buildSelects();' + nl + '})();');
 }
 
 function boot(src) {

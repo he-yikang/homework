@@ -84,9 +84,11 @@ function injectApi(html) {
     + 'if(typeof seasonOfTheme==="function")window.__L3.seasonOfTheme=seasonOfTheme;\n'
     + 'if(typeof seasonClashWord==="function")window.__L3.seasonClashWord=seasonClashWord;\n'
     + 'if(typeof poemSeasonClash==="function")window.__L3.poemSeasonClash=poemSeasonClash;\n';
-  const marker = '\nbuildSelects();\n})();';
+  // 兼容 LF / CRLF（git checkout 会按 core.autocrlf 转换行尾）
+  const nl = html.indexOf('\r\nbuildSelects();') >= 0 ? '\r\n' : '\n';
+  const marker = nl + 'buildSelects();' + nl + '})();';
   if (html.indexOf(marker) < 0) throw new Error('注入锚点未找到：lab3.html 的 IIFE 结构可能变了');
-  return html.replace(marker, '\n' + api + 'buildSelects();\n})();');
+  return html.replace(marker, nl + api + 'buildSelects();' + nl + '})();');
 }
 
 function boot(html) {
