@@ -190,6 +190,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
 
 
+
 /* ENH:EVAL-STYLE-BEGIN */
 /* ===== 诗歌评估系统 · 星算评审台 ===== */
 .eval-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 14px}
@@ -226,7 +227,10 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 .eval-note{font-size:11px;color:#8a8aa8;line-height:1.75;margin-top:8px}
 .eval-bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .eval-bar .btn{width:auto;margin-top:0;flex:0 0 auto}
+.eval-seg{flex:0 0 auto;width:auto}
+.eval-seg button{flex:0 0 auto;padding:6px 10px}
 .eval-hint{font-size:11px;color:#6f6f90}
+.eval-card .ec-poem mark{background:rgba(232,192,125,.3);color:#ffe6b0;border-radius:3px;padding:0 1px}
 .eval-sub{font-size:12px;color:var(--gold);margin:14px 0 4px;font-weight:600}
 @media print{.eval-tabs,.eval-bar{display:none!important}.eval-card,.eval-table-wrap{break-inside:avoid}}
 /* ENH:EVAL-STYLE-END */
@@ -412,9 +416,13 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
     </div>
 
     <div class="eval-pane" id="evalPaneTree">
-      <p class="tip" style="margin:0">以第 ④ 区生成的诗为根节点，每一步<b style="color:#c4a4f8">只删一种优点</b>（八维任选）、只改极少字，得到 5 首质量由高到低的诗；顺序打乱后请你重排，系统用 ρ 和准确率检验你的眼光。注意：本站用真实词库 + 确定性规则构造降级，不是论文里的 LLM 降级；押韵维度以真实语料句尾字库作近似，<b>不是平水韵 106 部判定</b>。</p>
+      <p class="tip" style="margin:0">以第 ④ 区生成的诗为根节点，每一步<b style="color:#c4a4f8">只删优点</b>，得到质量由高到低的一组诗；顺序打乱后请你重排，系统用 ρ 和准确率检验你的眼光。<b style="color:#c4a4f8">简单档</b>只出 3 首、改动更明显，还能点提示看改了哪里；<b style="color:#c4a4f8">困难档</b>维持论文的 5 首最小改动。本站用真实词库 + 确定性规则构造降级，不是论文里的 LLM 降级；押韵维度以真实语料句尾字库作近似，<b>不是平水韵 106 部判定</b>。</p>
       <div class="eval-bar no-print">
+        <div class="seg eval-seg" id="evalLevelSeg">
+          <button data-v="easy" class="on">简单 · 3 首</button><button data-v="hard">困难 · 5 首</button>
+        </div>
         <button class="btn sm primary" id="evalNewTree">🌳 生成一组梯度诗</button>
+        <button class="btn sm" id="evalHintTree" hidden>👁 看提示</button>
         <button class="btn sm" id="evalSubmitTree">✓ 提交我的排序</button>
         <span class="eval-hint">根节点取第 ④ 区当前作品，无作品时自动生成</span>
       </div>
@@ -1790,38 +1798,73 @@ function evalGenConception(p,c){
 }
 var EVAL_GENS={rhyme:evalGenRhyme,emotion:evalGenEmotion,imagery:evalGenImagery,structure:evalGenStructure,
   diction:evalGenDiction,implication:evalGenImplication,rhetoric:evalGenRhetoric,conception:evalGenConception};
-function evalBuildTree(root,c){
+function evalValidEditLoose(parent,child){
+  if(!child||!child.lines||child.lines.length!==parent.lines.length)return false;
+  for(var i=0;i<parent.lines.length;i++)if(zhLen(parent.lines[i])!==zhLen(child.lines[i]))return false;
+  return evalEditRatio(parent,child)<=0.45; // 简单档：放大改动到肉眼可辨
+}
+function evalBuildTree(root,c,level){
+  var easy=level==='easy',steps=easy?2:4,perStep=easy?2:1;
   var r=rng(hash('evaltree'+Date.now()+Math.random())),avail=EVAL_MERITS.map(function(m){return m.id;});
   var chain=[{poem:evalClone(root),depth:0,merit:null,detail:'原诗 · 根节点'}],cur=evalClone(root);
-  for(var d=1;d<=4;d++){
-    var order=evalShuffle(avail,r),made=null;
-    for(var k=0;k<order.length;k++){
-      var out=EVAL_GENS[order[k]](cur,c);
-      if(out&&evalValidEdit(cur,out.poem)){made=out;break;}
+  for(var d=1;d<=steps;d++){
+    var edits=[],merits=[],next=cur;
+    for(var s=0;s<perStep;s++){
+      var order=evalShuffle(avail,r),made=null;
+      for(var k=0;k<order.length;k++){
+        var out=EVAL_GENS[order[k]](next,c);
+        if(!out)continue;
+        var ok=easy?evalValidEditLoose(cur,out.poem):evalValidEdit(next,out.poem);
+        if(ok){made=out;break;}
+      }
+      if(!made)break;
+      edits.push(made.detail);merits.push(made.merit);next=made.poem;
+      avail=avail.filter(function(x){return x!==made.merit;});
     }
-    if(!made)break;
-    chain.push({poem:made.poem,depth:d,merit:made.merit,detail:made.detail});
-    cur=made.poem;
-    avail=avail.filter(function(x){return x!==made.merit;});
+    if(!edits.length)break;
+    chain.push({poem:next,depth:d,merit:easy?merits.join(','):merits[0],detail:edits.join('；')});
+    cur=next;
   }
   return chain;
 }
+/* 简单档提示：与根节点逐字对照，不同的字高亮 */
+function evalDiffHTML(line,base){
+  if(!base)return esc(line);
+  var out='';
+  for(var i=0;i<line.length;i++){
+    var ch=line.charAt(i);
+    out+=(base.charAt(i)&&base.charAt(i)===ch)?esc(ch):('<mark>'+esc(ch)+'</mark>');
+  }
+  return out;
+}
 function evalLetter(i){return String.fromCharCode(65+i);}
 function evalRankOptions(sel,n){var s='';for(var i=1;i<=n;i++)s+='<option value="'+i+'">第 '+i+' 名</option>';return s;}
+function evalRenderTreeCards(){
+  var t=EVAL_STATE.tree;if(!t)return;
+  var root=t.chain[0].poem,baseLines=root.lines;
+  $('evalTreeCards').innerHTML=t.order.map(function(node,i){
+    var showHint=t.level==='easy'&&t.hint;
+    var body=node.poem.lines.map(function(line,j){
+      return showHint?evalDiffHTML(line,baseLines[j]):esc(line);
+    }).join('\n');
+    return '<div class="eval-card"><div class="ec-head">作品 '+evalLetter(i)+'</div>'
+      +'<div class="ec-poem">《'+esc(node.poem.title)+'》\n'+body+'</div>'
+      +'<label class="ec-rank">名次 <select data-eval-rank="'+i+'">'+evalRankOptions(null,t.order.length)+'</select></label></div>';
+  }).join('');
+}
 function evalNewTree(){
   if(!state.poem)generateOffline();
   if(!state.poem){toast('请先生成一首诗');return;}
-  var c={keys:state.keys.slice(),mood:state.mood},chain=evalBuildTree(state.poem,c);
+  var level=EVAL_STATE.level||'easy';
+  var c={keys:state.keys.slice(),mood:state.mood},chain=evalBuildTree(state.poem,c,level);
   if(chain.length<3){toast('可降级维度不足，请换一首诗再试');return;}
   var r=rng(hash('evalview'+Date.now()+Math.random()));
-  EVAL_STATE.tree={chain:chain,order:evalShuffle(chain,r)};
+  EVAL_STATE.tree={chain:chain,order:evalShuffle(chain,r),level:level,hint:false};
+  $('evalHintTree').hidden=level!=='easy';
+  $('evalHintTree').textContent='👁 看提示';
+  evalRenderTreeCards();
   var n=chain.length;
-  $('evalTreeCards').innerHTML=EVAL_STATE.tree.order.map(function(node,i){
-    return '<div class="eval-card"><div class="ec-head">作品 '+evalLetter(i)+'</div>'
-      +'<div class="ec-poem">《'+esc(node.poem.title)+'》\n'+esc(node.poem.lines.join('\n'))+'</div>'
-      +'<label class="ec-rank">名次 <select data-eval-rank="'+i+'">'+evalRankOptions(null,n)+'</select></label></div>';
-  }).join('');
-  $('evalTreeResult').innerHTML='<span style="color:#6f6f90;font-size:12px">'+n+' 首作品已打乱。请逐首选名次（不可重复），再提交。</span>';
+  $('evalTreeResult').innerHTML='<span style="color:#6f6f90;font-size:12px">'+n+' 首作品已打乱（'+(level==='easy'?'简单':'困难')+'档）。请逐首选名次（不可重复），再提交。</span>';
 }
 function evalSubmitTree(){
   var t=EVAL_STATE.tree;if(!t){toast('请先生成一组梯度诗');return;}
@@ -1841,14 +1884,15 @@ function evalSubmitTree(){
   if(first||acc>s.bestAcc)s.bestAcc=acc;
   evalSave(s);evalRenderMeta();
   var rows=t.chain.map(function(node){
-    var m=null;for(var i=0;i<EVAL_MERITS.length;i++)if(EVAL_MERITS[i].id===node.merit)m=EVAL_MERITS[i];
+    var ids=node.merit?node.merit.split(','):[];
+    var names=ids.map(function(id){for(var i=0;i<EVAL_MERITS.length;i++)if(EVAL_MERITS[i].id===id)return EVAL_MERITS[i].n;return id;});
     return '<div class="eval-tree-row"><span class="depth">D'+(node.depth+1)+'</span>'
-      +'<span class="merit-tag">'+(m?'− '+esc(m.n):'根节点')+'</span><span>'+esc(node.detail)+'</span></div>';
+      +'<span class="merit-tag">'+(names.length?'− '+esc(names.join('+')):'根节点')+'</span><span>'+esc(node.detail)+'</span></div>';
   }).join('');
   $('evalTreeResult').innerHTML='<div class="eval-verdict '+(rho>=0.8?'':'warn')+'">你的排序 ρ = <b>'+rho.toFixed(4)+'</b>　精确命中 '+exact+'/'+n+'（准确率 '+(acc*100).toFixed(1)+'%）</div>'
     +'<div class="eval-metrics"><span>ρ = 1 − 6Σd² / [n(n²−1)]，此组 n='+n+'</span><span>本机最佳 ρ：<b>'+Number(s.bestRho).toFixed(4)+'</b></span></div>'
     +'<div class="eval-sub">公理真值 · 从根到叶</div><div class="eval-tree-list">'+rows+'</div>'
-    +'<p class="eval-note">父节点严格优于子节点是「按构造」成立的：每步只删一种优点、字符改动 ≤15%。你的 ρ 越低，说明越难察觉这些删改——论文中人类专家与公理顺序的一致率是 86%（κ=0.70，论文数据）。</p>';
+    +'<p class="eval-note">父节点严格优于子节点是「按构造」成立的：简单档每步删两种优点、改动放大到肉眼可辨；困难档每步只删一种、改动 ≤15%（论文口径）。你的 ρ 越低，说明越难察觉这些删改——论文中人类专家与公理顺序的一致率是 86%（κ=0.70，论文数据）。</p>';
 }
 function evalNewBatch(){
   var items=[],t=EVAL_STATE.tree;
@@ -1971,6 +2015,21 @@ function evalRenderMeta(){
     $('evalPaneTree').hidden=v!=='tree';$('evalPaneBatch').hidden=v!=='batch';$('evalPaneMeta').hidden=v!=='meta';
     if(v==='meta')evalRenderMeta();
   });
+  var seg=$('evalLevelSeg');
+  seg.addEventListener('click',function(e){
+    var b=e.target.closest('[data-v]');if(!b)return;
+    var bs=seg.querySelectorAll('button');
+    for(var i=0;i<bs.length;i++)bs[i].classList.remove('on');
+    b.classList.add('on');
+    EVAL_STATE.level=b.getAttribute('data-v');
+    $('evalHintTree').hidden=EVAL_STATE.level!=='easy';
+  });
+  $('evalHintTree').addEventListener('click',function(){
+    if(!EVAL_STATE.tree)return;
+    EVAL_STATE.tree.hint=!EVAL_STATE.tree.hint;
+    this.textContent=EVAL_STATE.tree.hint?'✕ 隐藏提示':'👁 看提示';
+    evalRenderTreeCards();
+  });
   $('evalNewTree').addEventListener('click',evalNewTree);
   $('evalSubmitTree').addEventListener('click',evalSubmitTree);
   $('evalNewBatch').addEventListener('click',evalNewBatch);
@@ -1978,6 +2037,7 @@ function evalRenderMeta(){
   $('evalAI').addEventListener('click',evalAIJudge);
   evalRenderMeta();
   globalThis.__LAB3_EVAL__={buildTree:evalBuildTree,spearman:evalSpearman,validEdit:evalValidEdit,
+    validEditLoose:evalValidEditLoose,renderCards:evalRenderTreeCards,diffHTML:evalDiffHTML,
     newTree:evalNewTree,submitTree:evalSubmitTree,newBatch:evalNewBatch,submitBatch:evalSubmitBatch,
     merits:EVAL_MERITS,state:EVAL_STATE,editors:EVAL_GENS};
 })();

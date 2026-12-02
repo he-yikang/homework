@@ -202,7 +202,23 @@ for (const m of E.merits) {
      out ? ('改动比 ' + (out.poem.lines.join('').length ? '' : '')) : '返回 null');
 }
 
+console.log('\n四之二、简单档（3 首 + 放大改动 + 提示高亮）');
+{
+  const easy = E.buildTree(root, {keys:L.state.keys.slice(),mood:'jing'}, 'easy');
+  ok(easy.length===3, '简单档出 3 首', '实际 '+easy.length);
+  ok(easy.every((x,i)=>x.depth===i), '简单档深度 0..2 连续');
+  const loose = easy.slice(1).every(x=>E.validEditLoose(easy[x.depth-1].poem,x.poem));
+  ok(loose, '简单档改动 ≤45% 且句长不变');
+  const strict = easy.slice(1).some(x=>!E.validEdit(easy[x.depth-1].poem,x.poem));
+  ok(strict, '简单档改动确实比困难档大（至少一处超过 15%）');
+  const marked = E.diffHTML('月落千山静','月落千山静');
+  ok(marked.indexOf('<mark>')<0, '提示：相同字不高亮');
+  ok(E.diffHTML('月落千山静','月落千山静').length>0 && E.diffHTML('伤心满船秋','独钓满船秋').indexOf('<mark>')>=0,
+     '提示：改动字高亮');
+}
+
 console.log('\n五、盲排提交流程');
+E.state.level='hard'; // 盲排/批量流程用困难档（5 首），保证批量有公理真值
 E.newTree();
 const tree = E.state.tree;
 ok(!!tree && tree.order.length >= 3, '生成梯度组 ' + (tree ? tree.order.length : 0) + ' 首');
