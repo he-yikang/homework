@@ -119,6 +119,8 @@ body{font-family:system-ui,'Microsoft YaHei',sans-serif;background:radial-gradie
 .hw1-chips span:hover{background:rgba(168,85,247,.3);color:#fff}
 .hw1-probe{background:#101018;border:1px solid #26263a;border-radius:10px;padding:11px;margin-top:12px;font-size:12px;color:#9a9ab8;line-height:1.7}
 .hw1-probe b{color:#2dd4bf;font-weight:500}
+.hw1-probe-inline{background:rgba(45,212,191,.06);border:1px solid rgba(45,212,191,.22);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:11px;color:#9a9ab8;line-height:1.6;min-height:32px}
+.hw1-probe-inline b{color:#2dd4bf;font-weight:500}
 .hw1-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);background:#20202e;border:1px solid #a855f7;color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:230}
 .hw1-toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -170,7 +172,7 @@ body{font-family:system-ui,'Microsoft YaHei',sans-serif;background:radial-gradie
         <div class="hw1-flex"><button class="hw1-btn pri" id="hw1pPlay">▶ 播放筛法</button><button class="hw1-btn" id="hw1pStep">单轮</button></div>
         <div class="hw1-flex"><button class="hw1-btn" id="hw1pReset">重算</button><button class="hw1-btn" id="hw1pRace">🏁 四算法计时</button></div>
         <div class="hw1-row" style="margin-top:14px"><label>筛法轮次 <b id="hw1pProg">0 / 0</b></label><input type="range" id="hw1pSeek" min="0" max="100" step="1" value="100"></div>
-        <div class="hw1-row"><label>数字探针</label><input type="text" id="hw1pProbe" placeholder="输入一个整数，例如 1001 或 9973"></div>
+        <div class="hw1-row"><label>数字探针</label><input type="text" id="hw1pProbe" placeholder="输入一个整数，例如 1001 或 9973"><div class="hw1-probe-inline" id="hw1pProbeInline">在上方输入整数，这里即时显示判断与分解结果。</div></div>
         <p class="hw1-note">网格里：<b>紫</b>=质数，<b>暗灰</b>=合数，<b>红</b>=本轮刚划掉的倍数，<b>白框</b>=当前质数。鼠标悬停可看数值。</p>
       </div>
       <div class="hw1-main">
@@ -542,11 +544,23 @@ function renderChips(){
   };
 }
 function renderProbe(){
-  const raw=$('hw1pProbe').value.trim(),x=Number(raw),out=$('hw1pProbeOut');
-  if(!raw||!Number.isInteger(x)||x<2){out.innerHTML='数字探针：输入一个整数，会告诉你它是不是质数、最小因子与质因数分解。';return;}
-  const f=factorize(x),isP=f.length===1;
-  out.innerHTML='<b>'+x+'</b> '+(isP?'是质数 ✓':'是合数')+' · 最小因子 <b>'+f[0]+'</b> · 分解 <b>'+f.join(' × ')+'</b>'+
-    (isP?'':(' · 共 '+f.length+' 个质因子'));
+  const raw=$('hw1pProbe').value.trim(),out=$('hw1pProbeOut'),inline=$('hw1pProbeInline');
+  const hint='数字探针：输入一个整数，会告诉你它是不是质数、最小因子与质因数分解。';
+  let html=hint;
+  if(raw){
+    const x=Number(raw);
+    if(!Number.isSafeInteger(x)||x<2){
+      html='请输入 ≥ 2 的整数（且不超过 2<sup>53</sup>−1，避免精度丢失），例如 1001 或 9973。';
+    }else if(x>1e12){
+      html='<b>'+x+'</b> 数值过大，浏览器端试除分解会卡顿；请输入不超过 10<sup>12</sup> 的整数。';
+    }else{
+      const f=factorize(x),isP=f.length===1;
+      html='<b>'+x+'</b> '+(isP?'是质数 ✓':'是合数')+' · 最小因子 <b>'+f[0]+'</b> · 分解 <b>'+f.join(' × ')+'</b>'+
+        (isP?'':(' · 共 '+f.length+' 个质因子'));
+    }
+  }
+  out.innerHTML=html;
+  if(inline)inline.innerHTML=html;
 }
 function primeStepInterval(){return Math.max(30,Math.round(420/pSpeed));}
 function primeTick(){
