@@ -106,33 +106,36 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 .tb-item p{font-size:11px;color:#b9b9d4;line-height:1.75;margin:5px 0}
 .tb-item a{display:inline-block;margin-top:6px;font-size:11px;color:var(--teal);text-decoration:none;border:1px solid rgba(45,212,191,.4);border-radius:7px;padding:3px 9px}
 .tb-item a:hover{background:rgba(45,212,191,.1)}
-@media print{.img-ref-grid,.famous-list,.img-ref-btn,.meter-grid,.step-list,.tb-ref,.refine-grid,.refine-card{break-inside:avoid}}
-/* ===== 自检 → 改写 ===== */
-.refine-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:980px){.refine-grid{grid-template-columns:1fr}}
-.refine-card{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:rgba(255,255,255,.02)}
-.refine-card h3{font-size:14px;margin:0 0 10px;color:var(--text)}
-.refine-card h3 small{font-size:11px;color:var(--gold);font-weight:400;margin-left:6px}
-.refine-report{margin-top:11px;display:grid;gap:7px}
-.chk-item{display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.6;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.015)}
-.chk-item .mk{flex:0 0 auto;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:1px}
-.chk-item.ok .mk{background:rgba(45,212,191,.16);color:#2dd4bf;border:1px solid rgba(45,212,191,.4)}
-.chk-item.warn .mk{background:rgba(232,192,125,.14);color:var(--gold);border:1px solid rgba(232,192,125,.4)}
-.chk-item.bad .mk{background:rgba(239,110,110,.14);color:#ef8a8a;border:1px solid rgba(239,110,110,.4)}
-.chk-item b{color:var(--text)}
-.chk-item small{display:block;color:#8a8aa8;font-size:11px;margin-top:2px}
-.refine-sum{font-size:11px;color:#8a8aa8;margin-top:3px;line-height:1.6}
-.refine-diff{margin-top:12px}
-.refine-diff:empty{display:none}
-.diff-row{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:rgba(168,85,247,.05)}
-.diff-row .dl{font-size:11px;color:#c4a4f8;margin-bottom:6px;font-weight:700}
-.diff-poem{font-size:12px;line-height:1.8;color:#d8d8ea;white-space:pre-wrap;font-family:'KaiTi','STKaiti',serif}
-.diff-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.diff-imgs figure{margin:0}
-.diff-imgs img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
-.diff-imgs figcaption{font-size:11px;color:#8a8aa8;margin-top:4px}
-@media(max-width:520px){}
-@media print{}
+@media print{.img-ref-grid,.famous-list,.img-ref-btn,.meter-grid,.step-list,.tb-ref{break-inside:avoid}}
+
+/* PAPER:CSS-BEGIN */
+.paper-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:980px){.paper-grid{grid-template-columns:1fr}}
+.paper-card{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:rgba(255,255,255,.02);min-width:0}
+.paper-card h3{font-size:14px;margin:0 0 10px;color:var(--text)}
+.paper-card h3 small{font-size:11px;color:var(--gold);font-weight:400;margin-left:6px}
+.paper-row{margin:9px 0}
+.paper-row label{display:block;font-size:11px;color:var(--dim);margin-bottom:5px}
+.paper-row select,.paper-row textarea{width:100%;background:#101018;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:7px 9px;font-size:12px;font-family:inherit;box-sizing:border-box}
+.paper-row textarea{resize:vertical;min-height:66px;line-height:1.6}
+.paper-ctx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(168,85,247,.05);font-size:12px;line-height:1.8;color:#b9b9d4;min-height:78px}
+.paper-ctx b{color:var(--gold);font-weight:600}
+.paper-poem{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:12px;background:rgba(45,212,191,.03);font-family:'KaiTi','STKaiti',serif;font-size:15px;line-height:2;color:#e8e8f0;white-space:pre-wrap;min-height:96px}
+.paper-poem em{font-style:normal;color:#6f6f90}
+.paper-meta{font-size:11px;color:#8a8aa8;margin-top:8px;line-height:1.7}
+.block-lines{display:grid;gap:5px;margin-top:9px}
+.block-line{font-family:'KaiTi','STKaiti',serif;font-size:14px;color:#d8d8ea;border-left:2px solid transparent;padding:3px 9px;border-radius:5px}
+.block-line.on{border-left-color:var(--gold);background:rgba(232,192,125,.08);color:#ffe6b0}
+.block-cand{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:7px;background:rgba(255,255,255,.015);cursor:pointer;font-size:12px;line-height:1.7}
+.block-cand:hover{border-color:rgba(45,212,191,.45)}
+.block-cand input{margin-top:4px;accent-color:var(--teal)}
+.block-cand .txt{flex:1;color:#d8d8ea;font-family:'KaiTi','STKaiti',serif;font-size:14px}
+.block-cand .why{color:#6f6f90;font-size:11px}
+.block-log{margin-top:9px;max-height:130px;overflow:auto;font-size:11px;color:#8a8aa8;line-height:1.8;border-top:1px solid var(--line);padding-top:7px}
+.block-log b{color:var(--teal)}
+@media print{.paper-grid{break-inside:avoid}.paper-row,.block-cand input{display:none}}
+/* PAPER:CSS-END */
+
 /* ===== 情感基调图谱 ===== */
 .mood-atlas{display:grid;gap:8px}
 .mood-atlas details{border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.015);overflow:hidden}
@@ -195,49 +198,6 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
 
 
-/* ENH:EVAL-STYLE-BEGIN */
-/* ===== 诗歌评估系统 · 星算评审台 ===== */
-.eval-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 14px}
-.eval-tab{background:#101018;border:1px solid var(--border);color:var(--dim);border-radius:9px;padding:7px 13px;font-size:12px;cursor:pointer;transition:.18s}
-.eval-tab:hover{border-color:var(--purple);color:#fff}
-.eval-tab.on{background:linear-gradient(135deg,rgba(168,85,247,.32),rgba(232,192,125,.25));border-color:var(--purple);color:#fff}
-.eval-pane[hidden]{display:none}
-.eval-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));gap:11px;margin-top:10px}
-.eval-card{border:1px solid var(--border);border-radius:12px;padding:12px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:9px;min-width:0}
-.ec-head{font-size:11px;color:#c4a4f8;letter-spacing:1px;display:flex;justify-content:space-between;align-items:center}
-.ec-head .ec-gold{font-size:10px;color:var(--gold)}
-.ec-poem{font-family:'KaiTi','STKaiti','SimSun',serif;font-size:14px;line-height:1.85;color:#e8e8f0;white-space:pre-wrap;flex:1;word-break:break-all}
-.ec-rank{font-size:11px;color:var(--dim);display:flex;align-items:center;gap:7px}
-.ec-rank select{width:auto;min-width:92px;padding:5px 8px;font-size:12px}
-.eval-result{margin-top:12px;display:grid;gap:8px}
-.eval-verdict{border:1px solid rgba(45,212,191,.45);background:rgba(45,212,191,.06);border-radius:10px;padding:11px 13px;font-size:13px;color:#2dd4bf}
-.eval-verdict.warn{border-color:rgba(232,192,125,.45);background:rgba(232,192,125,.06);color:var(--gold)}
-.eval-metrics{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
-.eval-metrics b{color:var(--teal);font-size:15px;font-weight:700}
-.eval-table-wrap{overflow-x:auto;margin-top:10px}
-.eval-table{width:100%;border-collapse:collapse;font-size:11px;min-width:660px}
-.eval-table th,.eval-table td{border:1px solid var(--border);padding:7px 6px;text-align:center}
-.eval-table th{color:var(--gold);font-weight:600;background:rgba(232,192,125,.05)}
-.eval-table td.poem-cell{text-align:left;font-family:'KaiTi','STKaiti',serif;font-size:12px;color:#d8d8ea;max-width:190px;line-height:1.6}
-.eval-table select{width:56px;padding:4px 3px;font-size:11px}
-.eval-tree-list{display:grid;gap:7px;margin-top:10px}
-.eval-tree-row{display:flex;gap:9px;align-items:flex-start;font-size:11px;color:#b9b9d4;border-left:2px solid rgba(168,85,247,.5);padding:5px 10px;background:rgba(255,255,255,.015)}
-.eval-tree-row .depth{flex:0 0 34px;color:var(--gold);font-weight:700}
-.eval-tree-row .merit-tag{flex:0 0 56px;color:#c4a4f8}
-.eval-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:9px;margin-top:9px}
-.eval-stat{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.02)}
-.eval-stat .es-n{font-size:20px;color:var(--teal);font-weight:700}
-.eval-stat .es-l{font-size:11px;color:#8a8aa8;margin-top:2px}
-.eval-note{font-size:11px;color:#8a8aa8;line-height:1.75;margin-top:8px}
-.eval-bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.eval-bar .btn{width:auto;margin-top:0;flex:0 0 auto}
-.eval-seg{flex:0 0 auto;width:auto}
-.eval-seg button{flex:0 0 auto;padding:6px 10px}
-.eval-hint{font-size:11px;color:#6f6f90}
-.eval-card .ec-poem mark{background:rgba(232,192,125,.3);color:#ffe6b0;border-radius:3px;padding:0 1px}
-.eval-sub{font-size:12px;color:var(--gold);margin:14px 0 4px;font-weight:600}
-@media print{.eval-tabs,.eval-bar{display:none!important}.eval-card,.eval-table-wrap{break-inside:avoid}}
-/* ENH:EVAL-STYLE-END */
 /* 诗作展示 */
 </style><meta property="og:type" content="website">
 <meta property="og:title" content="实验室 3 · 星算诗台">
@@ -258,7 +218,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
   <a href="homework3.html">作业 3</a>
   <a href="lab3.html" class="active">实验室 3</a>
   <span class="spacer"></span>
-  <a href="#studio">创作台</a><a href="#how">原理</a><a href="#evalStudio">评审台</a><a href="#collection" style="color:#e8c07d">📖 我的诗集</a>
+  <a href="#studio">创作台</a><a href="#how">原理</a><a href="#party">情境诗会</a><a href="#blockLab">分块写作</a><a href="#collection" style="color:#e8c07d">📖 我的诗集</a>
   <a href="https://github.com/he-yikang/homework" target="_blank" rel="noopener" style="color:#2dd4bf;border:1px solid rgba(45,212,191,.4);background:rgba(45,212,191,.10)">↗ GitHub 仓库</a>
 </nav>
 <div class="wrap" id="main-content">
@@ -374,7 +334,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
         <div class="tb-item">
           <div class="tb-h">第 30 章 · 人工智能诗人</div>
           <p>「押韵容易，写出意味难」：形式（字数/句数/押韵，可逐项核对）与意境（意象连贯、情感、新意）要分开看；看图作诗先从画面提取对象与氛围；BIPro（ACL 2025）让模型生成后多轮修订，比一次成型更受偏好。</p>
-          <p style="color:#bbf7d0">↔ 本实验室：离线模式逐句精确对齐格律＝形式层；AI 模式按主题条件生成＝意境层；下面的「⑧ 自检 → 改写」按形式/表达逐项核对并有针对性地修订，实现 BIPro 式的「生成→检查→改写」。</p>
+          <p style="color:#bbf7d0">↔ 本实验室：离线模式逐句精确对齐格律＝形式层；AI 模式按主题条件生成＝意境层；下面的「⑧ 叙事情境诗会」把人物/背景/场景作为生成条件，「⑨ 分块写作台」按 BIPro 式做逐句候选与精修。</p>
           <a href="https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-30" target="_blank" rel="noopener">↗ 读讲义第 30 章</a>
         </div>
         <div class="tb-item">
@@ -390,43 +350,84 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
   </div>
 
-  <!-- 自检 → 改写：对照讲义第 30 章 -->
-  <section class="panel" id="refine" style="max-width:1440px">
-    <h2>⑧ 自检 → 改写 <span style="font-size:11px;color:var(--gold);font-weight:400">对照教材 · 第 30 章</span></h2>
-    <p class="tip" style="margin:0 0 12px">讲义把「写出来」和「写得好」分开看：诗要分别核对<b style="color:#c4a4f8">形式</b>（字数/句数/押韵）与<b style="color:#c4a4f8">表达</b>（意象连贯、情感、新意）。BIPro（ACL 2025）的做法就是生成后按问题多轮修订。这里把这一步做出来——先自检、再按发现的问题改写，前后对照着看。</p>
-    <div class="refine-grid">
-      <div class="refine-card">
-        <h3>诗 · 形式与表达分开看 <small>讲义第 30 章</small></h3>
+  
+  <!-- PAPER:HTML-BEGIN -->
+  <section class="panel" id="party" style="max-width:1440px">
+    <h2>⑧ 叙事情境诗会 <span style="font-size:11px;color:var(--gold);font-weight:400">对照 EMNLP 2026 · Honglou-Poem</span></h2>
+    <p class="tip" style="margin:0 0 12px">只给一个关键词写诗，往往写成「泛泛山水」。EMNLP 2026 的 Honglou-Poem 把<b style="color:#c4a4f8">人物口吻 + 叙事背景 + 眼前场景</b>三层上下文同时交给模型；这里把这三层做成一个直接能用的写诗台——写贺卡、配图、给故事补一首诗，都从情境出发，而不是从一个词出发。</p>
+    <div class="paper-grid">
+      <div class="paper-card">
+        <h3>① 设定诗会情境 <small>论文的三段式上下文</small></h3>
+        <div class="paper-row"><label>人物口吻</label><select id="partyPersona">
+          <option value="daiyu">林黛玉 · 敏感清才，多用落花、孤雁、寒月</option>
+          <option value="baoyu">贾宝玉 · 温软多情，多用春风、柳岸、旧梦</option>
+          <option value="baochai">薛宝钗 · 端稳含蓄，多用清荷、微雨、闲庭</option>
+          <option value="tanchun">探春 · 开阔明决，多用远帆、云天、疏星</option>
+          <option value="li">李白 · 豪放飘逸，多用明月、长风、江海</option>
+          <option value="su">苏轼 · 旷达清健，多用孤舟、秋水、晚照</option>
+          <option value="self">自定口吻（在背景里写明身份与语气）</option>
+        </select></div>
+        <div class="paper-row"><label>眼前场景</label><select id="partyScene">
+          <option value="feast">诗会即席 · 觥筹与分韵</option>
+          <option value="farewell">长亭送别 · 柳岸孤舟</option>
+          <option value="night">秋夜独坐 · 月色与砧声</option>
+          <option value="rain">雨后就坐 · 苔痕与新绿</option>
+          <option value="climb">登高望远 · 云天与归鸟</option>
+          <option value="festival">节令良辰 · 花灯与家宴</option>
+        </select></div>
+        <div class="paper-row"><label>叙事背景（写得越具体，诗越贴题）</label><textarea id="partyBg" placeholder="例如：中秋夜宴散后独自离席，远处有笛声，心里惦着远行的人……"></textarea></div>
+        <div class="paper-row"><label>情感基调</label><select id="partyMood">
+          <option value="jing">静 · 清冷寂寥</option><option value="bei">愁 · 萧瑟苍凉</option>
+          <option value="xi">喜 · 明媚轻快</option><option value="zhuang">壮 · 苍茫浩荡</option>
+          <option value="you">幽 · 幽深朦胧</option>
+        </select></div>
+        <div class="paper-row"><label>生成方式</label><select id="partyMode">
+          <option value="offline">离线 · 真实语料重装（可复现）</option>
+          <option value="ai">AI · 按情境写作（需联网）</option>
+        </select></div>
         <div class="row no-print" style="margin:0">
-          <button class="btn sm" id="checkPoemBtn">🔍 自检这首诗</button>
-          <button class="btn sm" id="revisePoemBtn" style="border-color:rgba(232,192,125,.5);color:var(--gold)">✎ 按问题改写</button>
+          <button class="btn sm primary" id="partyGen">✦ 按情境写诗</button>
+          <button class="btn sm" id="partyToMain">↗ 送入第 ④ 区主诗台</button>
         </div>
-        <div class="refine-report" id="poemCheck" aria-live="polite"><span style="color:#6f6f90;font-size:12px">先生成一首诗，再点「自检」查看逐项核对结果。</span></div>
-        <div class="refine-diff" id="poemDiff"></div>
+      </div>
+      <div class="paper-card">
+        <h3>② 情境解构与作品</h3>
+        <div class="paper-ctx" id="partyCtx">选好人物、场景并写下背景后，这里会把它们拆成「人物 / 背景 / 场景」三张卡片，并显示实际参与选句的意象。</div>
+        <div class="paper-poem" id="partyOut"><em>先设定情境，再点「按情境写诗」。</em></div>
+        <div class="paper-meta" id="partyMeta">离线模式使用本站 18.9 万首真实诗句提取的句库；AI 模式按论文的结构化情境提示调用模型。</div>
       </div>
     </div>
-    <div class="notice" style="margin-top:12px">讲义特别提醒：自动指标只能筛查具体问题，判断仍要留给自己——本站因此不只给分数，而是列一份<b style="color:#c4a4f8">可逐项核对的清单</b>。（<a href="homework3.html#principle" style="color:#2dd4bf">作业 3 · 工作原理</a>）</div>
+    <div class="notice" style="margin-top:12px">诚实边界：本站<b style="color:#c4a4f8">没有《红楼梦》160 首原诗及专家评点语料</b>，人物口吻是关键词化的风格设定，不等于论文的人物角色条件；论文评测的 12 个模型、1920 首输出与 160 条情境均为原文数据，不代表本站实测。</div>
   </section>
 
-<!-- ENH:EVAL-HTML-BEGIN -->
-  <!-- 诗歌评估系统：EMNLP 2026 Poetry-Tree + ACL 2025 BIPro -->
-  <section class="panel" id="evalStudio" style="max-width:1440px">
-    <h2>⑨ 诗歌评估系统 · 星算评审台 <span style="font-size:11px;color:var(--gold);font-weight:400">对照 EMNLP 2026 · ACL 2025</span></h2>
-    <p class="tip" style="margin:0 0 10px">讲义第 30 章说「押韵容易，写出意味难」，评估要把形式与表达分开看。这里把这件事做成一个<b style="color:#c4a4f8">一步到位的小游戏</b>：系统生成几首质量递减的诗，你只管排个好坏顺序，提交后立刻用 Spearman ρ 检验眼光、揭晓每首被删掉了什么优点。背后是两篇论文——<b style="color:#c4a4f8">Poetry-Tree</b>（EMNLP 2026）的公理降级与 ρ 排序奖励，<b style="color:#c4a4f8">BIPro</b>（ACL 2025）的「生成 → 检查 → 改写」闭环。</p>
-    <div class="eval-bar no-print">
-      <div class="seg eval-seg" id="evalLevelSeg">
-        <button data-v="easy" class="on">简单 · 3 首</button><button data-v="hard">困难 · 5 首</button>
+  <section class="panel" id="blockLab" style="max-width:1440px">
+    <h2>⑨ 分块写作台 <span style="font-size:11px;color:var(--gold);font-weight:400">对照 ACL 2025 · BIPro</span></h2>
+    <p class="tip" style="margin:0 0 12px">ACL 2025 的 BIPro 不让模型一口气写完：先把一句遮住，结合前后文重新生成候选，择优替换；整首诗出来后再逐句多轮精修。本站用真实词库 + 确定性规则把这条<b style="color:#c4a4f8">推理规模化</b>路径做成一个能实际改句子的写作台。</p>
+    <div class="paper-grid">
+      <div class="paper-card">
+        <h3>① 选一句来分块改写</h3>
+        <div class="paper-row"><label>当前诗</label><select id="blockLine"></select></div>
+        <div class="paper-row"><label>候选数量</label><select id="blockN"><option value="3">3 句</option><option value="5" selected>5 句</option><option value="8">8 句</option></select></div>
+        <div class="row no-print" style="margin:0">
+          <button class="btn sm" id="blockTake">⤓ 取第 ④ 区的诗</button>
+          <button class="btn sm primary" id="blockCand">🎲 生成候选句</button>
+          <button class="btn sm" id="blockReplace">⇄ 替换本句</button>
+          <button class="btn sm" id="blockAuto">⚙ 自动精修 3 轮</button>
+          <button class="btn sm" id="blockReset">↺ 还原</button>
+        </div>
+        <div class="block-log" id="blockLog">先从第 ④ 区取一首诗，或先在主诗台生成一首。</div>
       </div>
-      <button class="btn sm primary" id="evalNewTree">🎲 生成一组诗</button>
-      <button class="btn sm" id="evalHintTree" hidden>👁 看提示</button>
-      <button class="btn sm" id="evalSubmitTree">✓ 提交排序</button>
-      <span class="eval-hint">根节点取第 ④ 区当前作品，无作品时自动生成</span>
+      <div class="paper-card">
+        <h3>② 当前作品与候选 <small>高亮行 = 正在分块遮挡的位置</small></h3>
+        <div class="block-lines" id="blockPoem"><span style="color:#6f6f90;font-size:12px">尚未载入作品。</span></div>
+        <div id="blockCands"></div>
+        <div class="paper-meta">上下文契合依据：候选句与前后句的共享意象、情感词命中、句尾呼应。论文口径下，BIPro 生成一首诗约 7000 tokens，直接生成约 50 tokens；本站是本地规则模拟，不调用 GLM-10B。</div>
+      </div>
     </div>
-    <div class="eval-grid" id="evalTreeCards"><span style="color:#6f6f90;font-size:12px">点「生成一组诗」开始。简单档改动明显、可看提示；困难档是论文的 5 首最小改动。</span></div>
-    <div class="eval-result" id="evalTreeResult" aria-live="polite"></div>
-    <p class="eval-note" style="margin-top:12px">本站用真实词库 + 确定性规则构造降级，押韵以真实语料句尾字库近似，<b>不是平水韵 106 部判定</b>；论文里的数字均原文报告值，不代表本站实测。评审发现的问题可送回第 ⑧ 区做「自检 → 改写」。</p>
+    <div class="notice" style="margin-top:12px">论文中 GLM-10B + BIPro 在人类评审的总均分 5.27、AR 5.22（原文报告值）；本站没有块生成模型与平水韵验证器，候选句来自真实词库重组，展示的是<b style="color:#c4a4f8">分块—评分—替换</b>的方法流程，不声称复现论文结果。</div>
   </section>
-<!-- ENH:EVAL-HTML-END -->
+  <!-- PAPER:HTML-END -->
+
   <!-- 我的诗集 -->
   <section class="panel" id="collection" style="max-width:1440px">
     <h2>⑩ 我的诗集 <span style="font-size:11px;color:var(--gold);font-weight:400" id="collCount">— 共 1 本 · 0 首</span></h2>
@@ -607,7 +608,7 @@ function makePoem(formId,mood,keys,seed){
 var AI={base:'https://router.aionclaw.com/v1',
         key:'sk-0mmAeoDoPrtcSRHR8dBkb7U5KFSXuBrItexIfBMa6SkTbqLA',
         chat:'deepseek-flash'};
-var state={poem:null,keys:[],seed:0,autoSubject:'',themeChars:null,wantMain:4,wantCore:[],form:'wujue',mood:'jing',layout:'horiz',nonce:0,mode:'offline',checks:{poem:null}};
+var state={poem:null,keys:[],seed:0,autoSubject:'',themeChars:null,wantMain:4,wantCore:[],form:'wujue',mood:'jing',layout:'horiz',nonce:0,mode:'offline'};
 function $(id){return document.getElementById(id);}
 function buildSelects(){
   var fs=$('formSel');
@@ -1197,92 +1198,12 @@ function toast(m){if(window.ENH)window.ENH.toast(m);}
 $('reportBtn').onclick=function(){
   if(!state.poem){toast('请先生成一首诗');return;}
   var p=state.poem,isAI=state.mode==='ai';
-  var md=['# 实验室 3 · 星算诗台 · 实验报告','','> 生成时间：'+new Date().toLocaleString('zh-CN'),'','## 一、输入','','- 主题：'+($('theme').value.trim()||'（空，按情感随机取景）'),'- 情感：'+p.moodName,'- 诗体：'+p.formName+'（'+FORMS[p.form].g+'）','- 排版：'+LAYOUTS[state.layout],'- 生成方式：'+(isAI?'AI 实时（'+AI.chat+' 写诗）':'真实诗句排列组合重装'),'','## 二、生成的诗','','《'+p.title+'》','',p.lines.join('\n'),'','## 三、意象与种子','','- 意象：'+state.keys.map(function(k){return IMG[k].n;}).join('、'),'- 种子：`'+state.seed.toString(16)+'`（同主题同诗体可复现）','','## 四、原理','','需求 → 意象（表示，第 15/16 章）→ '+(isAI?'大模型按格律生成诗句、文生图模型据诗意作画（第 20 章大模型时代 / 第 18 章多模态）':'真实诗句按格律排列组合重装（规则+学习，第 10/11/20 章）→ 意象映射成像素（多模态，第 18 章），种子固定保证可复现（第 19 章）')+'。','', '## 五、自检与改写（对照讲义第 30 章）','',
-    state.checks.poem?'- 诗自检：'+state.checks.poem.sum+'\n'+state.checks.poem.items.map(function(x){return '  · ['+(x.k==='ok'?'通过':(x.k==='bad'?'需改':'提示'))+'] '+x.t+(x.d?'：'+x.d:'');}).join('\n'):'- 诗自检：未执行',
-    ($('poemDiff').innerHTML||'').trim()?'- 已执行「自检 → 改写」，修订前后对照见页面第 ⑧ 区。':'- 尚未执行改写。',''].join('\n');
+  var md=['# 实验室 3 · 星算诗台 · 实验报告','','> 生成时间：'+new Date().toLocaleString('zh-CN'),'','## 一、输入','','- 主题：'+($('theme').value.trim()||'（空，按情感随机取景）'),'- 情感：'+p.moodName,'- 诗体：'+p.formName+'（'+FORMS[p.form].g+'）','- 排版：'+LAYOUTS[state.layout],'- 生成方式：'+(isAI?'AI 实时（'+AI.chat+' 写诗）':'真实诗句排列组合重装'),'','## 二、生成的诗','','《'+p.title+'》','',p.lines.join('\n'),'','## 三、意象与种子','','- 意象：'+state.keys.map(function(k){return IMG[k].n;}).join('、'),'- 种子：`'+state.seed.toString(16)+'`（同主题同诗体可复现）','','## 四、原理','','需求 → 意象（表示，第 15/16 章）→ '+(isAI?'大模型按格律生成诗句、文生图模型据诗意作画（第 20 章大模型时代 / 第 18 章多模态）':'真实诗句按格律排列组合重装（规则+学习，第 10/11/20 章）→ 意象映射成像素（多模态，第 18 章），种子固定保证可复现（第 19 章）')+'。'].join('\n');
   var html='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>实验室 3 · 实验报告</title><style>body{font-family:system-ui,"Microsoft YaHei",sans-serif;background:#0a0a0f;color:#e8e8f0;max-width:860px;margin:40px auto;padding:0 24px;line-height:1.8}h1{color:#2dd4bf}h2{color:#a855f7;border-bottom:1px solid #26263a;padding-bottom:6px;margin-top:24px}img{max-width:100%;border-radius:12px;border:1px solid #26263a}pre{white-space:pre-wrap;background:#16161f;border:1px solid #26263a;border-radius:12px;padding:18px;font-size:14px;color:#c8c8dd}@media print{body{background:#fff;color:#111}h1,h2{color:#222}pre{background:#f6f6f6;color:#111}}</style></head><body><h1>🧪 实验室 3 · 星算诗台 · 实验报告</h1><pre>'+esc(md)+'</pre><p style="color:#9a9ab8;font-size:12px">人工智能概论 · 由 he-yikang.github.io/homework/lab3.html 生成</p></body></html>';
   var w=window.open('','_blank');if(w){w.document.write(html);w.document.close();}else toast('弹窗被拦截');
   if(window.ENH)window.ENH.unlock('report');
 };
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-/* ================= 自检 → 改写（对照讲义第 30 章） ================= */
-function chkHTML(items,sum){
-  return items.map(function(x){
-    var mk=x.k==='ok'?'✓':(x.k==='bad'?'!':'?');
-    return '<div class="chk-item '+x.k+'"><span class="mk">'+mk+'</span><div><b>'+esc(x.t)+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+'</div></div>';
-  }).join('')+(sum?'<div class="refine-sum">'+sum+'</div>':'');
-}
-function zhLen(s){return (String(s).match(/[一-龥]/g)||[]).length;}
-function selfCheckPoem(){
-  if(!state.poem){toast('请先生成一首诗');return;}
-  var p=state.poem,F=FORMS[p.form]||FORMS.wujue,items=[],bad=0;
-  // 形式层：逐项核对（讲义第30章：字数/句数可逐项核对）
-  if(F.lens){
-    var exp=F.lens,got=p.lines.map(zhLen),mismatch=[];
-    for(var i=0;i<Math.min(exp.length,got.length);i++)if(exp[i]!==got[i])mismatch.push('第'+(i+1)+'句 '+got[i]+'/'+exp[i]+'字');
-    if(got.length!==exp.length)mismatch.push('句数 '+got.length+'/'+exp.length);
-    if(mismatch.length){bad++;items.push({k:'bad',t:'形式 · 字数/句数不一致',d:mismatch.join('；')+'（目标 '+exp.join('/')+'）。不满足约束不能只凭句子优美过关。'});}
-    else items.push({k:'ok',t:'形式 · 字数/句数逐句吻合',d:'各句 '+got.join(' / ')+' 字，与「'+F.n+'」格律一致。'});
-  }else{
-    items.push({k:'warn',t:'形式 · 自由体无硬性格律',d:'「'+F.n+'」按行数与节奏评价，共 '+p.lines.length+' 行，无逐字字数约束。'});
-  }
-  // 表达层：意象连贯 / 情感 / 套话（讲义第30章：意境难量化，自动只作筛查）
-  var text=p.lines.join(''),hit=state.keys.filter(function(k){var w=IMG[k].w;for(var i=0;i<w.length;i++)if(text.indexOf(w[i])>=0||text.indexOf(IMG[k].n)>=0)return true;return false;});
-  if(state.keys.length){
-    if(hit.length>=2)items.push({k:'ok',t:'表达 · 意象有承接',d:'命中 '+hit.length+'/'+state.keys.length+' 个取景意象（'+hit.map(function(k){return IMG[k].n;}).join('、')+'），主题未断裂。'});
-    else{items.push({k:'warn',t:'表达 · 意象偏少',d:'仅命中 '+hit.length+'/'+state.keys.length+' 个取景意象，可读「按问题改写」强化意象承接。'});bad++;}
-  }
-  var dup={},rep='';p.lines.forEach(function(l){for(var i=1;i<l.length;i++){var c=l.charAt(i);if(c===l.charAt(i-1)&&/[一-龥]/.test(c)){dup[c]=1;}}});
-  Object.keys(dup).slice(0,3).forEach(function(c){rep+=c;});
-  items.push(rep?{k:'warn',t:'表达 · 有叠字「'+rep+'」',d:'叠字可能是刻意修辞，也可能是凑字；讲义提醒「用词相近不等于意象连贯」，请自行判断。'}:{k:'ok',t:'表达 · 未见明显凑字',d:'未检出连续叠字，语句拼接痕迹较轻。'});
-  items.push({k:'warn',t:'意境 · 需人来判断',d:'「押韵分数不能代替人的审美判断」：主题是否连贯、是否落俗套，自动检查只能筛查，最终请你读一遍。'});
-  var sum='自动核对：'+items.filter(function(x){return x.k==='ok';}).length+' 项通过 / '+bad+' 项需改 · '+p.formName+'（形式与表达分开看，第 30 章）';
-  state.checks.poem={items:items,sum:sum,bad:bad};
-  $('poemCheck').innerHTML=chkHTML(items,sum);
-}
-function revisePoem(){
-  if(!state.poem){toast('请先生成一首诗');return;}
-  if(!state.checks.poem)selfCheckPoem();
-  var p=state.poem,old=p.lines.slice();
-  if(state.mode==='ai')revisePoemAI(p,old);else revisePoemOffline(p,old);
-}
-function revisePoemOffline(p,old){
-  // 离线：按自检发现的形式问题针对性重生成；只是意境提示则强化意象再生成
-  var theme=$('theme').value.trim(),seedBase=hash(theme+'|'+state.form+'|'+state.mood+'|'+(++state.nonce));
-  var keys=parseImages(theme,rng(seedBase));
-  var np=makePoem(state.form,state.mood,keys,seedBase);
-  var seed=hash(np.lines.join('')+np.title);
-  state.poem=np;state.keys=keys;state.seed=seed;
-  renderPoem(np);
-  $('poemCheck').innerHTML='';state.checks.poem=null;
-  $('poemDiff').innerHTML='<div class="diff-row"><div class="dl">✎ 改写前 → 改写后（离线按问题重新生成）</div><div class="diff-poem">《'+esc(p.title)+'》\n'+esc(old.join('\n'))+'\n\n→ 《'+esc(np.title)+'》\n'+esc(np.lines.join('\n'))+'</div></div>';
-  toast('已按自检问题改写（离线规则重生成）');
-}
-function revisePoemAI(p,old){
-  var btn=$('revisePoemBtn');btn.disabled=true;
-  var issues=state.checks.poem&&state.checks.poem.items?state.checks.poem.items.filter(function(x){return x.k!=='ok';}).map(function(x){return x.t+'：'+x.d;}):[];
-  var ins=formInstruction(state.form);
-  var prompt='你是人工智能诗人，正在按审稿意见修订一首诗。'+ins+'\n'
-    +'主题：'+($('theme').value.trim()||'山水')+'，情感基调：'+MOOD[state.mood].n+'。\n'
-    +'原诗：\n《'+p.title+'》\n'+p.lines.join('\n')+'\n'
-    +'自检发现的问题（形式与表达分开看）：\n'+(issues.length?issues.join('\n'):'形式基本合格，请重点改善意象连贯与新意。')+'\n'
-    +'要求：针对问题修订，保持同一诗体与主题，改善意象连贯与表达；只输出修订后的诗本身，第一行《标题》，随后每行一句，不要解释或 Markdown。';
-  fetch(AI.base+'/chat/completions',{method:'POST',headers:aiHeaders(),body:JSON.stringify({model:AI.chat,messages:[{role:'user',content:prompt}],max_tokens:2000,temperature:1.1})})
-  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
-  .then(function(d){
-    var ch=d.choices&&d.choices[0]&&d.choices[0].message,txt=(ch&&(ch.content||ch.reasoning_content)||'').trim();
-    if(!txt)throw new Error('模型未返回内容');
-    var np=parseAiPoem(txt,state.form,$('theme').value.trim());
-    if(!np.lines.length)throw new Error('未解析出修订稿');
-    state.poem=np;renderPoem(np);
-    $('poemCheck').innerHTML='';state.checks.poem=null;
-    $('poemDiff').innerHTML='<div class="diff-row"><div class="dl">✎ 改写前 → 改写后（模型按问题多轮修订 · BIPro 式）</div><div class="diff-poem">《'+esc(p.title)+'》\n'+esc(old.join('\n'))+'\n\n→ 《'+esc(np.title)+'》\n'+esc(np.lines.join('\n'))+'</div></div>';
-    toast('已按自检问题修订（AI 模式）');
-  }).catch(function(e){toast('改写失败：'+(e.message||'网络错误'));})
-  .then(function(){btn.disabled=false;});
-}
-$('checkPoemBtn').addEventListener('click',selfCheckPoem);
-$('revisePoemBtn').addEventListener('click',revisePoem);
 /* ================= 意象速查 ================= */
 function renderImgRef(){
   $('imgRefGrid').innerHTML=Object.keys(IMG).map(function(k){
@@ -1506,6 +1427,190 @@ collLoad();renderColl();
 globalThis.__LAB3_COLL__={get:function(){return curLib();},getLibs:function(){return libs;},fav:favCurrent,bookHTML:collBookHTML,render:renderColl};
 globalThis.__LAB3__={getPoem:function(){return state.poem;},getState:function(){return {theme:$('theme').value.trim(),form:state.form,mood:state.mood,layout:state.layout,mode:state.mode,keys:state.keys.slice(),seed:state.seed,hasAI:state.mode==='ai'};},generate:generate};
 window.addEventListener('scroll',function(){var b=$('totop');if(window.scrollY>400)b.classList.add('show');else b.classList.remove('show');});
+
+/* PAPER:JS-BEGIN */
+/* ===== ⑧ 叙事情境诗会 · Honglou-Poem 式 ===== */
+var PARTY_PERSONAE={
+  daiyu:{n:'林黛玉',keys:['flower','willow','bird','moon','water'],v:'寒泣锁冷',mood:'bei',desc:'敏感清才，多以落花、孤雁、寒月写心事'},
+  baoyu:{n:'贾宝玉',keys:['flower','willow','moon','pavilion','cloud'],v:'暖笑拂明',mood:'xi',desc:'温软多情，多以春风、柳岸、旧梦写情'},
+  baochai:{n:'薛宝钗',keys:['flower','bamboo','water','pavilion','cloud'],v:'藏凝隐度',mood:'you',desc:'端稳含蓄，多以清荷、微雨、闲庭写静'},
+  tanchun:{n:'探春',keys:['cloud','water','boat','bird','star'],v:'卷横开连',mood:'zhuang',desc:'开阔明决，多以远帆、云天、疏星写志'},
+  li:{n:'李白',keys:['moon','mountain','water','cloud','boat'],v:'卷横涌吞',mood:'zhuang',desc:'豪放飘逸，多以明月、长风、江海写怀'},
+  su:{n:'苏轼',keys:['moon','water','boat','mountain','bamboo'],v:'照映临浮',mood:'jing',desc:'旷达清健，多以孤舟、秋水、晚照写达观'},
+  self:{n:'自定口吻',keys:['moon','water','mountain','boat'],v:'照映来去',mood:'jing',desc:'身份与语气由叙事背景自行指定'}
+};
+var PARTY_SCENES={
+  feast:{n:'诗会即席',keys:['flower','pavilion','moon','bird'],desc:'觥筹交错、分韵限题的当场之作'},
+  farewell:{n:'长亭送别',keys:['willow','pavilion','boat','moon'],desc:'柳岸孤舟、此去经年的送别时刻'},
+  night:{n:'秋夜独坐',keys:['moon','star','bird','water'],desc:'月色与砧声、独坐不寐的夜里'},
+  rain:{n:'雨后就坐',keys:['water','bamboo','cloud','flower'],desc:'苔痕与新绿、雨声初歇的庭院'},
+  climb:{n:'登高望远',keys:['mountain','cloud','bird','pavilion'],desc:'云天与归鸟、极目远方的楼台'},
+  festival:{n:'节令良辰',keys:['flower','willow','moon','pavilion'],desc:'花灯与家宴、时序流转的良辰'}
+};
+var PARTY_STATE={poem:null,keys:[],mood:'jing',seed:0};
+function partyKeys(P,S,bg){
+  var out=[],seen={};
+  function add(a){(a||[]).forEach(function(k){if(!seen[k]){seen[k]=1;out.push(k);}});}
+  add(P.keys);add(S.keys);add(themeImgs(bg));add(parseImages(bg,rng(hash(bg||'情境'))));
+  return out.slice(0,8);
+}
+function partyPoemOffline(keys,mood,seed,bg){
+  var form=state.form,subject=inferSubject(bg||'',keys)||null,fp=null;
+  try{fp=factoryPoem(form,mood,subject,keys,seed);}catch(e){fp=null;}
+  var p=fp||craftPoem(form,mood,keys,seed)||makePoem(form,mood,keys,seed);
+  p.mood=mood;p.moodName=MOOD[mood].n;
+  return p;
+}
+function partyRender(p,P,S,bg,keys,mode){
+  PARTY_STATE.poem=p;PARTY_STATE.keys=keys.slice();PARTY_STATE.mood=p.mood;PARTY_STATE.seed=hash(p.lines.join('')+p.title);
+  $('partyCtx').innerHTML='<b>人物</b>：'+esc(P.n)+'——'+esc(P.desc)+'<br><b>背景</b>：'+esc(bg||'（未填，按场景补全）')+'<br><b>场景</b>：'+esc(S.n)+'——'+esc(S.desc)+'<br><b>取景意象</b>：'+keys.map(function(k){return esc(IMG[k].n);}).join('、');
+  $('partyOut').textContent='《'+p.title+'》\n'+p.lines.join('\n');
+  $('partyMeta').textContent=(mode==='ai'?'AI 结构化情境提示 · ':'离线真实语料重装 · ')+p.formName+' · '+p.moodName+' · 种子 '+PARTY_STATE.seed.toString(16).slice(0,6)+' · 已送入本区，可点「送入第 ④ 区主诗台」';
+}
+function partyGenerate(){
+  var P=PARTY_PERSONAE[$('partyPersona').value],S=PARTY_SCENES[$('partyScene').value];
+  var bg=$('partyBg').value.trim(),mood=$('partyMood').value||P.mood,mode=$('partyMode').value;
+  var keys=partyKeys(P,S,bg),seed=hash(bg+'|'+P.n+'|'+S.n+'|'+mood+'|'+state.form+'|'+state.nonce);
+  if(mode!=='ai'){
+    partyRender(partyPoemOffline(keys,mood,seed,bg),P,S,bg,keys,mode);
+    toast('✦ 情境诗已生成');return;
+  }
+  var btn=$('partyGen');btn.disabled=true;
+  var prompt='你是中国古典诗人。请严格以以下情境写诗，不要解释。\n'
+    +'人物：'+P.n+'（'+P.desc+'）\n叙事背景：'+(bg||S.desc)+'\n眼前场景：'+S.n+'（'+S.desc+'）\n情感基调：'+MOOD[mood].n+'\n'
+    +formInstruction(state.form)+'\n只输出诗本身：第一行《标题》，随后每行一句。';
+  fetch(AI.base+'/chat/completions',{method:'POST',headers:aiHeaders(),
+    body:JSON.stringify({model:AI.chat,messages:[{role:'user',content:prompt}],max_tokens:2000,temperature:1.2})})
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+  .then(function(d){
+    var ch=d.choices&&d.choices[0]&&d.choices[0].message,txt=(ch&&(ch.content||ch.reasoning_content)||'').trim();
+    if(!txt)throw new Error('模型未返回内容');
+    var p=parseAiPoem(txt,state.form,bg||P.n+'·'+S.n);
+    if(!p.lines.length)throw new Error('未能解析出诗句');
+    p.mood=mood;p.moodName=MOOD[mood].n;
+    partyRender(p,P,S,bg,keys,mode);
+    toast('✦ AI 情境诗已生成');
+  }).catch(function(e){
+    toast('AI 情境写作失败（'+(e.message||'网络错误')+'），已改用离线真实语料重装');
+    partyRender(partyPoemOffline(keys,mood,seed,bg),P,S,bg,keys,'offline');
+  }).then(function(){btn.disabled=false;});
+}
+$('partyGen').addEventListener('click',function(){state.nonce++;partyGenerate();});
+$('partyToMain').addEventListener('click',function(){
+  var p=PARTY_STATE.poem;if(!p){toast('请先在上方写一首情境诗');return;}
+  state.poem=p;state.keys=PARTY_STATE.keys.slice();state.seed=PARTY_STATE.seed;state.mood=PARTY_STATE.mood;
+  renderPoem(p);
+  if(window.ENH)window.ENH.unlock('poet');
+  toast('已送入第 ④ 区，可继续复制或收藏');
+});
+
+/* ===== ⑨ 分块写作台 · BIPro 式 ===== */
+var BLOCK={poem:null,base:null,round:0,seed:0,history:[],cands:[]};
+function blockClone(p){return JSON.parse(JSON.stringify(p));}
+function blockLines(){return $('blockPoem');}
+function blockRenderLines(){
+  if(!BLOCK.poem){blockLines().innerHTML='<span style="color:#6f6f90;font-size:12px">尚未载入作品。</span>';return;}
+  var sel=$('blockLine'),cur=+(sel.value||0);
+  sel.innerHTML=BLOCK.poem.lines.map(function(l,i){return '<option value="'+i+'">'+(i+1)+'. '+esc(l)+'</option>';}).join('');
+  if(cur<sel.options.length)sel.value=cur;
+  blockLines().innerHTML=BLOCK.poem.lines.map(function(l,i){
+    return '<div class="block-line'+(+sel.value===i?' on':'')+'">'+esc(l)+'</div>';
+  }).join('');
+}
+function blockTake(){
+  var src=state.poem||PARTY_STATE.poem;
+  if(!src){toast('请先在第 ④ 区或第 ⑧ 区生成一首诗');return;}
+  BLOCK.poem=blockClone(src);BLOCK.base=blockClone(src);BLOCK.round=0;BLOCK.history=[];
+  BLOCK.seed=hash(BLOCK.poem.lines.join('')+'|block');
+  $('blockLog').innerHTML='已载入《'+esc(BLOCK.poem.title)+'》 · '+BLOCK.poem.lines.length+' 句 · 可逐句生成候选。';
+  blockRenderLines();blockRenderCands();
+}
+function blockCtxKeys(lines,idx){
+  var out=[],near=(lines[idx-1]||'')+(lines[idx+1]||'');
+  for(var k in IMG){for(var i=0;i<IMG[k].w.length;i++){if(near.indexOf(IMG[k].w[i])>=0){out.push(k);break;}}}
+  return out.slice(0,6);
+}
+function blockScore(line,lines,idx,mood,keys){
+  var near=(lines[idx-1]||'')+(lines[idx+1]||''),M=MOOD[mood]||MOOD.jing,s=0,shared=0;
+  keys.forEach(function(k){IMG[k].w.forEach(function(w){
+    if(line.indexOf(w)>=0){s+=1;if(near.indexOf(w)>=0){s+=2;shared++;}}
+  });});
+  M.v.concat(M.a,M.t).forEach(function(w){if(line.indexOf(w)>=0)s+=1;});
+  var tail=line.slice(-1);if(tail&&near.indexOf(tail)>=0)s+=1;
+  return {s:s,shared:shared};
+}
+function blockMakeCands(idx,count){
+  if(!BLOCK.poem)return [];
+  var lines=BLOCK.poem.lines,n=FORMS[BLOCK.poem.form].lens[idx],mood=BLOCK.poem.mood||state.mood;
+  var keys=(PARTY_STATE.keys.length?PARTY_STATE.keys:state.keys||[]).concat(blockCtxKeys(lines,idx)).slice(0,8);
+  var out=[],seen={};seen[lines.join(' ')]=1;
+  for(var i=0;i<count*4&&out.length<count;i++){
+    var r=rng(BLOCK.seed+idx*1009+i*37+state.nonce);
+    var c=genLine(n,mood,keys,(idx===2||idx===4)&&lines.length>=6,r);
+    if(c.length!==n)c=(c+'　　　　　').slice(0,n);
+    if(seen[c])continue;seen[c]=1;
+    var sc=blockScore(c,lines,idx,mood,keys);
+    out.push({line:c,score:sc.s,shared:sc.shared});
+  }
+  out.sort(function(a,b){return b.score-a.score;});
+  return out.slice(0,count);
+}
+function blockRenderCands(){
+  if(!BLOCK.cands.length){$('blockCands').innerHTML='<span style="color:#6f6f90;font-size:12px">点「生成候选句」，这里会列出结合前后文的备选句。</span>';return;}
+  $('blockCands').innerHTML=BLOCK.cands.map(function(c,i){
+    return '<label class="block-cand"><input type="radio" name="blockCand" value="'+i+'"'+(i===0?' checked':'')+'><span class="txt">'+esc(c.line)+'</span><span class="why">共享意象 '+c.shared+' · 契合 '+c.score+'</span></label>';
+  }).join('');
+}
+function blockLog(msg){$('blockLog').innerHTML=BLOCK.history.map(function(h){return '<div>第 <b>'+h.round+'</b> 轮 · 第 '+(h.idx+1)+' 句：<b>'+esc(h.from)+'</b> → '+esc(h.to)+'</div>';}).join('')+msg;blockLog._msg=msg;}
+function blockCand(){
+  if(!BLOCK.poem){toast('请先取一首诗');return;}
+  var idx=+$('blockLine').value,count=+$('blockN').value;
+  BLOCK.cands=blockMakeCands(idx,count);
+  blockRenderCands();
+  $('blockLog').textContent='第 '+(idx+1)+' 句已遮住：'+BLOCK.poem.lines[idx]+'；生成 '+BLOCK.cands.length+' 个结合前后文的候选。';
+}
+function blockReplace(){
+  if(!BLOCK.poem||!BLOCK.cands.length){toast('请先生成候选句');return;}
+  var checked=$('blockCands').querySelector('input[name="blockCand"]:checked');
+  if(!checked){toast('请选一个候选句');return;}
+  var idx=+$('blockLine').value,c=BLOCK.cands[+checked.value],old=BLOCK.poem.lines[idx];
+  BLOCK.poem.lines[idx]=c.line;BLOCK.history.push({round:BLOCK.round,idx:idx,from:old,to:c.line});
+  BLOCK.cands=[];blockRenderLines();blockRenderCands();blockLog('<div style="color:#2dd4bf">已替换为：'+esc(c.line)+'</div>');
+  toast('⇄ 已替换第 '+(idx+1)+' 句');
+}
+function blockBest(idx){
+  var cs=blockMakeCands(idx,+$('blockN').value);
+  return cs.length?cs[0]:null;
+}
+function blockAuto(){
+  if(!BLOCK.poem){toast('请先取一首诗');return;}
+  for(var r=1;r<=3;r++){
+    var changed=0;
+    for(var i=0;i<BLOCK.poem.lines.length;i++){
+      var best=blockBest(i),old=BLOCK.poem.lines[i];
+      if(best&&best.line!==old){BLOCK.poem.lines[i]=best.line;BLOCK.history.push({round:r,idx:i,from:old,to:best.line});changed++;}
+    }
+    if(!changed)break;
+  }
+  BLOCK.round=3;BLOCK.cands=[];blockRenderLines();blockRenderCands();
+  blockLog('<div style="color:#2dd4bf">3 轮逐句精修完成，共替换 '+BLOCK.history.length+' 句。</div>');
+  toast('⚙ 已完成 3 轮分块精修');
+}
+function blockReset(){
+  if(!BLOCK.base){toast('还没有可还原的作品');return;}
+  BLOCK.poem=blockClone(BLOCK.base);BLOCK.round=0;BLOCK.history=[];BLOCK.cands=[];
+  blockRenderLines();blockRenderCands();blockLog('<div style="color:#8a8aa8">已还原到载入时的版本。</div>');
+}
+$('blockTake').addEventListener('click',blockTake);
+$('blockCand').addEventListener('click',blockCand);
+$('blockReplace').addEventListener('click',blockReplace);
+$('blockAuto').addEventListener('click',blockAuto);
+$('blockReset').addEventListener('click',blockReset);
+$('blockLine').addEventListener('change',function(){blockRenderLines();BLOCK.cands=[];blockRenderCands();});
+if(state.poem)blockTake();
+globalThis.__LAB3_PAPERS__={party:PARTY_STATE,block:BLOCK,partyGenerate:partyGenerate,blockTake:blockTake,blockCand:blockCand,blockAuto:blockAuto};
+/* PAPER:JS-END */
+
 /* ENH:SEASON-BEGIN */
 /* ===== 季节硬约束 =====
    主题明确写出春/夏/秋/冬时，成品诗不得出现其他季节的专属景物。
@@ -1585,426 +1690,6 @@ function installSeasonGuard(){
 }
 installSeasonGuard();
 /* ENH:SEASON-END */
-/* ENH:EVAL-JS-BEGIN */
-/* ===== 诗歌评估系统（EMNLP 2026 / ACL 2025 教学实现） ===== */
-var EVAL_KEY='hw_lab3_eval_v1';
-var EVAL_MERITS=[
-  {id:'rhyme',n:'押韵',en:'Rhythm',score:-0.2598},
-  {id:'emotion',n:'情感',en:'Emotion',score:-0.0264},
-  {id:'imagery',n:'意象',en:'Imagery',score:0.0084},
-  {id:'structure',n:'结构',en:'Structure',score:0.0178},
-  {id:'diction',n:'字词',en:'Diction',score:0.1286},
-  {id:'implication',n:'留白',en:'Implication',score:0.1337},
-  {id:'rhetoric',n:'修辞',en:'Rhetoric',score:0.1980},
-  {id:'conception',n:'意境',en:'Artistic conception',score:0.2130}
-];
-var EVAL_STATE={tree:null,batch:null,aiBusy:false,worst:null,lastRho:null};
-function evalLoad(){try{return JSON.parse(localStorage.getItem(EVAL_KEY)||'{}')||{};}catch(e){return {};}}
-function evalSave(o){try{localStorage.setItem(EVAL_KEY,JSON.stringify(o));}catch(e){}}
-function evalClone(p){return {title:p.title,lines:p.lines.slice(),form:p.form,formName:p.formName,tag:p.tag,lang:p.lang,layout:p.layout,mood:p.mood,moodName:p.moodName};}
-function evalReplace(p,li,from,to){var q=evalClone(p),line=q.lines[li],i=line.indexOf(from);if(i<0)return null;q.lines[li]=line.slice(0,i)+to+line.slice(i+from.length);return q;}
-function evalShuffle(arr,r){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function evalSpearman(pred,gold){
-  var n=Math.min(pred.length,gold.length);if(n<2)return 0;
-  var d2=0;for(var i=0;i<n;i++){var d=(pred[i]-gold[i]);d2+=d*d;}
-  return 1-6*d2/(n*(n*n-1));
-}
-function evalEditRatio(a,b){
-  var x=a.lines.join(''),y=b.lines.join(''),n=Math.max(x.length,y.length),diff=0;
-  for(var i=0;i<n;i++)if(x.charAt(i)!==y.charAt(i))diff++;
-  return n?diff/n:1;
-}
-function evalValidEdit(parent,child){
-  if(!child||!child.lines||child.lines.length!==parent.lines.length)return false;
-  for(var i=0;i<parent.lines.length;i++)if(zhLen(parent.lines[i])!==zhLen(child.lines[i]))return false;
-  return evalEditRatio(parent,child)<=0.15;
-}
-/* 八种「删去一种优点」的确定性最小改动，素材全部来自站内真实词库 */
-function evalGenRhyme(p,c){
-  for(var i=1;i<p.lines.length;i+=2){
-    var line=p.lines[i],len=zhLen(line);if(len<3)continue;
-    var last=line.charAt(line.length-1),pool=(PL.rhyme&&PL.rhyme[String(len)])||'';
-    for(var j=0;j<pool.length;j++){
-      var ch=pool.charAt(j);
-      if(!/[一-龥]/.test(ch)||ch===last||p.lines.join('').indexOf(ch)>=0)continue;
-      var q=evalClone(p);q.lines[i]=line.slice(0,-1)+ch;
-      return {poem:q,merit:'rhyme',detail:'第'+(i+1)+'句句尾「'+last+'」改为真实语料句尾字「'+ch+'」，全篇呼应断开（教学近似，非平水韵判定）。'};
-    }
-  }
-  return null;
-}
-function evalGenEmotion(p,c){
-  var mine=(c.mood||p.mood||'jing'),others=[];
-  for(var m in MOOD)if(m!==mine)others.push(m);
-  var lists=['a','v','t'];
-  for(var L=0;L<lists.length;L++){
-    var own=MOOD[mine][lists[L]];
-    for(var i=0;i<own.length;i++){
-      for(var li=0;li<p.lines.length;li++){
-        if(p.lines[li].indexOf(own[i])<0)continue;
-        for(var oi=0;oi<others.length;oi++){
-          var arr=MOOD[others[oi]][lists[L]];
-          for(var j=0;j<arr.length;j++){
-            if(arr[j].length!==own[i].length||arr[j]===own[i])continue;
-            var q=evalReplace(p,li,own[i],arr[j]);
-            if(q)return {poem:q,merit:'emotion',detail:'第'+(li+1)+'句「'+own[i]+'」（'+MOOD[mine].n+'）改为「'+arr[j]+'」（'+MOOD[others[oi]].n+'），情绪串味。'};
-          }
-        }
-      }
-    }
-  }
-  // 兜底：原诗没有本情感的词时，把寻常双字词换成异情感词，同样造成情绪串味
-  for(var li2=0;li2<p.lines.length;li2++){
-    var line2=p.lines[li2];
-    for(var i2=0;i2<=line2.length-2;i2++){
-      var w2=line2.substr(i2,2);if(!/^[一-龥]{2}$/.test(w2))continue;
-      for(var oi2=0;oi2<others.length;oi2++){
-        var arr2=MOOD[others[oi2]].a;
-        for(var j2=0;j2<arr2.length;j2++){
-          if(arr2[j2].length!==2||arr2[j2]===w2)continue;
-          var q2=evalReplace(p,li2,w2,arr2[j2]);
-          if(q2)return {poem:q2,merit:'emotion',detail:'第'+(li2+1)+'句寻常词「'+w2+'」改为异情感词「'+arr2[j2]+'」（'+MOOD[others[oi2]].n+'），情绪串味。'};
-        }
-      }
-    }
-  }
-  return null;
-}
-function evalGenImagery(p,c){
-  var keys=c.keys||[];
-  for(var li=0;li<p.lines.length;li++){
-    for(var t=0;t<keys.length;t++){
-      var tws=IMG[keys[t]].w;
-      for(var b=0;b<tws.length;b++){
-        var tw=tws[b];if(tw.length<2||p.lines[li].indexOf(tw)<0)continue;
-        for(var k in IMG){
-          if(keys.indexOf(k)>=0)continue;
-          var ws=IMG[k].w;
-          for(var a=0;a<ws.length;a++){
-            var w=ws[a];if(w.length!==tw.length||w===tw)continue;
-            var q=evalReplace(p,li,tw,w);
-            if(q)return {poem:q,merit:'imagery',detail:'第'+(li+1)+'句主题意象「'+tw+'」换成取景外的「'+w+'」，意象断裂。'};
-          }
-        }
-      }
-    }
-  }
-  return null;
-}
-function evalGenStructure(p,c){
-  var p2=(PL.pool&&PL.pool['2'])||[],w2=PL.w2||[];
-  for(var li=0;li<p.lines.length;li++){
-    var line=p.lines[li];
-    for(var i=0;i<line.length-1;i++){
-      var a=line.charAt(i),b=line.charAt(i+1);
-      if(a===b||!/[一-龥]/.test(a)||!/[一-龥]/.test(b))continue;
-      var swap=b+a;
-      if(p2.indexOf(swap)>=0||w2.indexOf(swap)>=0)continue;
-      var q=evalClone(p);q.lines[li]=line.slice(0,i)+swap+line.slice(i+2);
-      return {poem:q,merit:'structure',detail:'第'+(li+1)+'句「'+a+b+'」误置为「'+swap+'」，句法顺序失顺。'};
-    }
-  }
-  return null;
-}
-function evalGenDiction(p,c){
-  for(var li=0;li<p.lines.length;li++){
-    var line=p.lines[li];
-    for(var i=0;i<line.length-1;i++){
-      var w=line.substr(i,2);if(!/^[一-龥]{2}$/.test(w))continue;
-      var bad=w.charAt(0)+w.charAt(0);
-      var q=evalClone(p);q.lines[li]=line.slice(0,i)+bad+line.slice(i+2);
-      return {poem:q,merit:'diction',detail:'第'+(li+1)+'句「'+w+'」改为凑字叠用「'+bad+'」，用词由实转虚。'};
-    }
-  }
-  return null;
-}
-function evalGenImplication(p,c){
-  var explicit=['伤心','断肠','可知','无奈','欲绝','愁绝','泪下','痛绝'];
-  for(var li=p.lines.length-1;li>=0;li--){
-    var line=p.lines[li];
-    for(var i=0;i<=line.length-2;i++){
-      var w=line.substr(i,2);if(!/^[一-龥]{2}$/.test(w))continue;
-      for(var j=0;j<explicit.length;j++){
-        var e=explicit[j];if(e===w)continue;
-        var q=evalReplace(p,li,w,e);
-        if(q)return {poem:q,merit:'implication',detail:'第'+(li+1)+'句「'+w+'」改为直白词「'+e+'」，情绪说破，失去留白。'};
-      }
-    }
-  }
-  return null;
-}
-function evalGenRhetoric(p,c){
-  for(var li=1;li<p.lines.length;li++){
-    var a=p.lines[0],b=p.lines[li];
-    for(var i=0;i<=a.length-2;i++){
-      var w=a.substr(i,2);if(!/^[一-龥]{2}$/.test(w))continue;
-      for(var j=0;j<=b.length-2;j++){
-        var v=b.substr(j,2);if(v===w||!/^[一-龥]{2}$/.test(v))continue;
-        var q=evalReplace(p,li,v,w);
-        if(q)return {poem:q,merit:'rhetoric',detail:'第'+(li+1)+'句「'+v+'」复用首句「'+w+'」，形成生硬重复，修辞少变化。'};
-      }
-    }
-  }
-  return null;
-}
-function evalGenConception(p,c){
-  var last=p.lines[p.lines.length-1],len=zhLen(last),pool=(PL.pool&&PL.pool[String(len)])||[];
-  var tw=[],keys=c.keys||[];
-  for(var i=0;i<keys.length;i++){
-    for(var j=0;j<IMG[keys[i]].w.length;j++)tw.push(IMG[keys[i]].w[j]);
-    tw.push(IMG[keys[i]].n);
-  }
-  for(var pass=0;pass<2;pass++){
-    for(var k=0;k<pool.length;k++){
-      var cand=pool[k];
-      if(!/^[一-龥]+$/.test(cand)||cand.length!==last.length||zhLen(cand)!==len||p.lines.indexOf(cand)>=0)continue;
-      if(pass===0){var clash=false;for(var z=0;z<tw.length;z++)if(cand.indexOf(tw[z])>=0){clash=true;break;}if(clash)continue;}
-      var q=evalClone(p);q.lines[q.lines.length-1]=cand;
-      if(!evalValidEdit(p,q))continue; // 整句换掉在短诗里会超过 15%，只收真正的最小改动
-      return {poem:q,merit:'conception',detail:'末句从真实句库改为「'+cand+'」，与前文意象脱节，收束意境被打散。'};
-    }
-  }
-  return null;
-}
-var EVAL_GENS={rhyme:evalGenRhyme,emotion:evalGenEmotion,imagery:evalGenImagery,structure:evalGenStructure,
-  diction:evalGenDiction,implication:evalGenImplication,rhetoric:evalGenRhetoric,conception:evalGenConception};
-function evalValidEditLoose(parent,child){
-  if(!child||!child.lines||child.lines.length!==parent.lines.length)return false;
-  for(var i=0;i<parent.lines.length;i++)if(zhLen(parent.lines[i])!==zhLen(child.lines[i]))return false;
-  return evalEditRatio(parent,child)<=0.45; // 简单档：放大改动到肉眼可辨
-}
-function evalBuildTree(root,c,level){
-  var easy=level==='easy';
-  var r=rng(hash('evaltree'+Date.now()+Math.random())),avail=EVAL_MERITS.map(function(m){return m.id;});
-  var chain=[{poem:evalClone(root),depth:0,merit:null,detail:'原诗 · 根节点'}],cur=evalClone(root);
-  // 统一按论文口径做 4 步最小改动；简单档隔步取 D1/D3/D5，
-  // 相邻两首差 2 处降级，肉眼更可辨，且不引入额外降级逻辑。
-  for(var d=1;d<=4;d++){
-    var order=evalShuffle(avail,r),made=null;
-    for(var k=0;k<order.length;k++){
-      var out=EVAL_GENS[order[k]](cur,c);
-      if(out&&evalValidEdit(cur,out.poem)){made=out;break;}
-    }
-    if(!made)break;
-    chain.push({poem:made.poem,depth:d,merit:made.merit,detail:made.detail});
-    cur=made.poem;
-    avail=avail.filter(function(x){return x!==made.merit;});
-  }
-  if(!easy)return chain;
-  if(chain.length<5)return chain;
-  return [chain[0],chain[2],chain[4]].map(function(x,i){
-    var cur=chain[2*i],prev=chain[2*i-1];
-    var merit=cur.merit?cur.merit:'',detail=cur.detail||'';
-    if(prev&&prev.merit){merit+=merit?(','+prev.merit):prev.merit;detail=prev.detail+'；'+detail;}
-    return {poem:x.poem,depth:i,merit:merit,detail:detail};
-  });
-}
-/* 简单档提示：与根节点逐字对照，不同的字高亮 */
-function evalDiffHTML(line,base){
-  if(!base)return esc(line);
-  var out='';
-  for(var i=0;i<line.length;i++){
-    var ch=line.charAt(i);
-    out+=(base.charAt(i)&&base.charAt(i)===ch)?esc(ch):('<mark>'+esc(ch)+'</mark>');
-  }
-  return out;
-}
-function evalLetter(i){return String.fromCharCode(65+i);}
-function evalRankOptions(sel,n){var s='';for(var i=1;i<=n;i++)s+='<option value="'+i+'">第 '+i+' 名</option>';return s;}
-function evalRenderTreeCards(){
-  var t=EVAL_STATE.tree;if(!t)return;
-  var root=t.chain[0].poem,baseLines=root.lines;
-  $('evalTreeCards').innerHTML=t.order.map(function(node,i){
-    var showHint=t.level==='easy'&&t.hint;
-    var body=node.poem.lines.map(function(line,j){
-      return showHint?evalDiffHTML(line,baseLines[j]):esc(line);
-    }).join('\n');
-    return '<div class="eval-card"><div class="ec-head">作品 '+evalLetter(i)+'</div>'
-      +'<div class="ec-poem">《'+esc(node.poem.title)+'》\n'+body+'</div>'
-      +'<label class="ec-rank">名次 <select data-eval-rank="'+i+'">'+evalRankOptions(null,t.order.length)+'</select></label></div>';
-  }).join('');
-}
-function evalNewTree(){
-  if(!state.poem)generateOffline();
-  if(!state.poem){toast('请先生成一首诗');return;}
-  var level=EVAL_STATE.level||'easy';
-  var c={keys:state.keys.slice(),mood:state.mood},chain=evalBuildTree(state.poem,c,level);
-  if(chain.length<3){toast('可降级维度不足，请换一首诗再试');return;}
-  var r=rng(hash('evalview'+Date.now()+Math.random()));
-  EVAL_STATE.tree={chain:chain,order:evalShuffle(chain,r),level:level,hint:false};
-  $('evalHintTree').hidden=level!=='easy';
-  $('evalHintTree').textContent='👁 看提示';
-  evalRenderTreeCards();
-  var n=chain.length;
-  $('evalTreeResult').innerHTML='<span style="color:#6f6f90;font-size:12px">'+n+' 首作品已打乱（'+(level==='easy'?'简单':'困难')+'档）。请逐首选名次（不可重复），再提交。</span>';
-}
-function evalSubmitTree(){
-  var t=EVAL_STATE.tree;if(!t){toast('请先生成一组梯度诗');return;}
-  var sels=$('evalTreeCards').querySelectorAll('[data-eval-rank]'),pred=[],seen={};
-  for(var i=0;i<sels.length;i++){
-    var v=parseInt(sels[i].value,10);
-    if(!v||seen[v]){toast('请给每首作品选不同名次');return;}
-    seen[v]=1;pred.push(v);
-  }
-  if(pred.length!==t.order.length)return;
-  var gold=t.order.map(function(node){return node.depth+1;});
-  var rho=evalSpearman(pred,gold),n=t.order.length;
-  var exact=0;for(var k=0;k<n;k++)if(pred[k]===gold[k])exact++;
-  var acc=exact/n,s=evalLoad(),first=!s.treeRounds;
-  s.treeRounds=(s.treeRounds||0)+1;
-  if(first||rho>s.bestRho)s.bestRho=rho;
-  if(first||acc>s.bestAcc)s.bestAcc=acc;
-  evalSave(s);
-  var rows=t.chain.map(function(node){
-    var ids=node.merit?node.merit.split(','):[];
-    var names=ids.map(function(id){for(var i=0;i<EVAL_MERITS.length;i++)if(EVAL_MERITS[i].id===id)return EVAL_MERITS[i].n;return id;});
-    return '<div class="eval-tree-row"><span class="depth">D'+(node.depth+1)+'</span>'
-      +'<span class="merit-tag">'+(names.length?'− '+esc(names.join('+')):'根节点')+'</span><span>'+esc(node.detail)+'</span></div>';
-  }).join('');
-  // 用户排最后的那首 = 最差作品，送进第⑧区改写
-  var worstIdx=0;for(var w=0;w<pred.length;w++)if(pred[w]>pred[worstIdx])worstIdx=w;
-  EVAL_STATE.worst=t.order[worstIdx];
-  var prev=EVAL_STATE.lastRho;
-  var delta=(typeof prev==='number')?(rho-prev):null;
-  var trend=delta===null?'':('　比上次 '+(delta>=0?'↑ +':'↓ ')+delta.toFixed(4));
-  EVAL_STATE.lastRho=rho;
-  $('evalTreeResult').innerHTML='<div class="eval-verdict '+(rho>=0.8?'':'warn')+'">你的排序 ρ = <b>'+rho.toFixed(4)+'</b>　精确命中 '+exact+'/'+n+'（准确率 '+(acc*100).toFixed(1)+'%）'+trend+'</div>'
-    +'<div class="eval-metrics"><span>ρ = 1 − 6Σd² / [n(n²−1)]，此组 n='+n+'</span><span>本机最佳 ρ：<b>'+Number(s.bestRho).toFixed(4)+'</b></span></div>'
-    +'<div class="eval-sub">公理真值 · 从根到叶</div><div class="eval-tree-list">'+rows+'</div>'
-    +'<div class="eval-bar" style="margin-top:12px"><button class="btn sm primary" id="evalToRefine">✎ 把最差那首送进改写 →</button>'
-    +'<span class="eval-hint">改写后回到这里再评一次，看 ρ 有没有提升</span></div>'
-    +'<p class="eval-note">父节点严格优于子节点是「按构造」成立的：简单档每步删两种优点、改动放大到肉眼可辨；困难档每步只删一种、改动 ≤15%（论文口径）。</p>';
-  $('evalToRefine').onclick=evalSendToRefine;
-}
-/* 闭环：把评估里最差的一首送进第⑧区自检 → 改写 */
-function evalSendToRefine(){
-  var w=EVAL_STATE.worst;if(!w){toast('请先完成一次评估');return;}
-  var p=w.poem;
-  // 关键：把被评的诗设为当前作品，并把降级诊断注入第⑧区依赖的 state.checks.poem
-  state.poem={title:p.title,lines:p.lines.slice(),form:p.form,formName:p.formName,
-    tag:p.tag,lang:p.lang,layout:p.layout,mood:p.mood,moodName:p.moodName};
-  state.seed=hash(p.lines.join('')+p.title);
-  renderPoem(state.poem);
-  var items=(w.detail||'').split('；').filter(function(x){return x;}).map(function(x){return {k:'bad',t:'评估发现的优点缺失',d:x};});
-  items.push({k:'warn',t:'改写后回到第 ⑨ 区再评一次',d:'看 Spearman ρ 是否提升，形成「生成 → 评估 → 改写 → 再评估」闭环。'});
-  state.checks.poem={items:items,sum:'来自第 ⑨ 区诗歌评估：'+items.length+' 项待改',bad:items.filter(function(x){return x.k==='bad';}).length};
-  $('poemCheck').innerHTML=chkHTML(items,state.checks.poem.sum);
-  $('poemDiff').innerHTML='';
-  var ref=$('refine');if(ref&&ref.scrollIntoView)ref.scrollIntoView({behavior:'smooth',block:'start'});
-  toast('已把最差那首送进第 ⑧ 区，点「按问题改写」即可');
-}
-function evalNewBatch(){
-  var items=[],t=EVAL_STATE.tree;
-  if(t&&t.chain.length>=4){
-    items=t.chain.slice(0,4).map(function(x){return {poem:x.poem,gold:x.depth+1};});
-  }else{
-    var theme=$('theme').value.trim()||'秋夜江边',keys=parseImages(theme,rng(hash(theme+state.mood+'eval')));
-    for(var i=0;i<4;i++)items.push({poem:makePoem(state.form,state.mood,keys,hash(theme+'|eval|'+i+'|'+Date.now())),gold:null});
-  }
-  var r=rng(hash('evalbatch'+Date.now()+Math.random()));
-  items=evalShuffle(items,r);
-  EVAL_STATE.batch={items:items};
-  $('evalBatchCards').innerHTML=items.map(function(it,i){
-    return '<div class="eval-card"><div class="ec-head">作品 '+evalLetter(i)+'</div>'
-      +'<div class="ec-poem">《'+esc(it.poem.title)+'》\n'+esc(it.poem.lines.join('\n'))+'</div>'
-      +'<label class="ec-rank">整体名次 <select data-eval-batch="'+i+'">'+evalRankOptions(null,items.length)+'</select></label></div>';
-  }).join('');
-  var head='<table class="eval-table"><thead><tr><th>作品</th>'+EVAL_MERITS.map(function(m){return '<th>'+m.n+'</th>';}).join('')+'<th>均分</th></tr></thead><tbody>';
-  var body=items.map(function(it,i){
-    return '<tr><td class="poem-cell">'+evalLetter(i)+' · '+esc(it.poem.lines[0]||'')+'</td>'
-      +EVAL_MERITS.map(function(m){return '<td><select data-eval-dim="'+i+'" data-eval-merit="'+m.id+'">'
-        +'<option value="3">3</option><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="5">5</option></select></td>';}).join('')
-      +'<td data-eval-avg="'+i+'">3.00</td></tr>';
-  }).join('');
-  $('evalScoreWrap').innerHTML=head+body+'</tbody></table>';
-  $('evalScoreWrap').hidden=false;
-  $('evalBatchResult').innerHTML='<span style="color:#6f6f90;font-size:12px">先逐维打分，再给整体名次，然后提交。</span>';
-}
-function evalSubmitBatch(){
-  var b=EVAL_STATE.batch;if(!b){toast('请先开启一场批量评审');return;}
-  var n=b.items.length,sels=$('evalBatchCards').querySelectorAll('[data-eval-batch]'),pred=[],seen={};
-  for(var i=0;i<sels.length;i++){
-    var v=parseInt(sels[i].value,10);if(!v||seen[v]){toast('请给每首作品选不同名次');return;}
-    seen[v]=1;pred.push(v);
-  }
-  var dims={},avgs=[];
-  for(var k=0;k<n;k++){
-    var ss=$('evalScoreWrap').querySelectorAll('[data-eval-dim="'+k+'"]'),sum=0;
-    for(var j=0;j<ss.length;j++)sum+=parseInt(ss[j].value,10)||3;
-    avgs.push(ss.length?sum/ss.length:3);
-    $('evalScoreWrap').querySelector('[data-eval-avg="'+k+'"]').textContent=avgs[k].toFixed(2);
-    for(var q=0;q<ss.length;q++)dims[ss[q].getAttribute('data-eval-merit')]=(dims[ss[q].getAttribute('data-eval-merit')]||0)+(parseInt(ss[q].value,10)||3);
-  }
-  var derived=avgs.map(function(a,i){return {i:i,a:a};}).sort(function(x,y){return y.a-x.a;}).map(function(x){return x.i;});
-  var derivedRank=[];for(var z=0;z<derived.length;z++)derivedRank[derived[z]]=z+1;
-  var consistent=evalSpearman(pred,derivedRank);
-  var out='<div class="eval-verdict">维度均分给出的顺序与你的整体判断 ρ = <b>'+consistent.toFixed(4)+'</b>'
-    +'（1 表示完全一致）。逐维打分与整体排序不一致，正是论文提醒的「机械罗列维度」风险。</div>';
-  var golds=b.items.map(function(it){return it.gold;});
-  if(golds.every(function(g){return typeof g==='number';})){
-    var rho=evalSpearman(pred,golds),exact=0;for(var e=0;e<n;e++)if(pred[e]===golds[e])exact++;
-    out+='<div class="eval-metrics"><span>与公理真值 ρ = <b>'+rho.toFixed(4)+'</b></span><span>精确命中 '+exact+'/'+n+'</span><span>对照：GLM-4.6 批量+专家 ρ=0.8764（论文数据）</span></div>';
-  }else{
-    out+='<p class="eval-note">这一组不是从梯度树取的，没有公理真值可比。点「生成一组梯度诗」后再开批量评审，即可与真值对照。</p>';
-  }
-  $('evalBatchResult').innerHTML=out;
-}
-function evalAIJudge(){
-  var b=EVAL_STATE.batch;if(!b){toast('请先开启一场批量评审');return;}
-  if(EVAL_STATE.aiBusy)return;
-  EVAL_STATE.aiBusy=true;var btn=$('evalAI');btn.disabled=true;btn.textContent='评审中…';
-  var blocks=b.items.map(function(it,i){return evalLetter(i)+'：《'+it.poem.title+'》\n'+it.poem.lines.join('\n');}).join('\n\n');
-  var prompt='你是古典诗词专家评审。请对以下'+b.items.length+'首作品做一次性批量比较评审。\n'
-    +'统一背景：主题「'+($('theme').value.trim()||'秋夜江边')+'」，情感「'+MOOD[state.mood].n+'」，诗体「'+(((FORMS[state.form]||{}).n)||'诗')+'」。\n'
-    +'评审维度：'+EVAL_MERITS.map(function(m){return m.n;}).join('、')+'。像专家那样自然点评，不要机械罗列维度。\n'
-    +'作品：\n'+blocks+'\n\n严格只返回 JSON：{"ranking":["A","B",...],"comments":{"A":"点评文字",...}}，ranking 从最好到最差，不要附加解释。';
-  fetch(AI.base+'/chat/completions',{method:'POST',headers:aiHeaders(),body:JSON.stringify({model:AI.chat,messages:[{role:'user',content:prompt}],max_tokens:1800,temperature:0.3})})
-  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
-  .then(function(d){
-    var ch=d.choices&&d.choices[0]&&d.choices[0].message,txt=(ch&&(ch.content||ch.reasoning_content)||'').trim();
-    if(!txt)throw new Error('模型未返回内容');
-    var a=txt.indexOf('{'),z=txt.lastIndexOf('}');if(a<0||z<=a)throw new Error('返回不是 JSON');
-    var o=JSON.parse(txt.slice(a,z+1)),rank=o.ranking||[],comments=o.comments||{};
-    var html='<div class="eval-verdict">AI 排名：'+(rank.length?rank.map(function(x){return esc(x);}).join(' ＞ '):'未解析出排名')+'</div>';
-    for(var i=0;i<b.items.length;i++){
-      var L=evalLetter(i);html+='<div class="eval-tree-row"><span class="depth">'+L+'</span><span class="merit-tag">点评</span><span>'+esc(comments[L]||comments[i]||'（无点评）')+'</span></div>';
-    }
-    var golds=b.items.map(function(it){return it.gold;});
-    if(rank.length===b.items.length&&golds.every(function(g){return typeof g==='number';})){
-      var gp=b.items.map(function(it){return it.gold;}),pred=rank.map(function(L){return gp[L.charCodeAt(0)-65];});
-      html+='<div class="eval-metrics"><span>与公理真值 ρ = <b>'+evalSpearman(pred,gp).toFixed(4)+'</b></span></div>';
-    }
-    html+='<p class="eval-note">这是角色设定 + 八维量表的简化评审；论文用 5 条真实专家评点做 ICL 示范，本站无该语料，不能等同。</p>';
-    $('evalBatchResult').innerHTML=html;
-  }).catch(function(e){toast('AI 评审失败：'+(e.message||'网络错误'));})
-  .then(function(){EVAL_STATE.aiBusy=false;btn.disabled=false;btn.textContent='✦ AI 专家点评';});
-}
-(function(){
-  if(!$('evalLevelSeg'))return;
-  var seg=$('evalLevelSeg');
-  seg.addEventListener('click',function(e){
-    var b=e.target.closest('[data-v]');if(!b)return;
-    var bs=seg.querySelectorAll('button');
-    for(var i=0;i<bs.length;i++)bs[i].classList.remove('on');
-    b.classList.add('on');
-    EVAL_STATE.level=b.getAttribute('data-v');
-    $('evalHintTree').hidden=EVAL_STATE.level!=='easy';
-  });
-  $('evalHintTree').addEventListener('click',function(){
-    if(!EVAL_STATE.tree)return;
-    EVAL_STATE.tree.hint=!EVAL_STATE.tree.hint;
-    this.textContent=EVAL_STATE.tree.hint?'✕ 隐藏提示':'👁 看提示';
-    evalRenderTreeCards();
-  });
-  $('evalNewTree').addEventListener('click',evalNewTree);
-  $('evalSubmitTree').addEventListener('click',evalSubmitTree);
-  globalThis.__LAB3_EVAL__={buildTree:evalBuildTree,spearman:evalSpearman,validEdit:evalValidEdit,
-    validEditLoose:evalValidEditLoose,renderCards:evalRenderTreeCards,diffHTML:evalDiffHTML,
-    newTree:evalNewTree,submitTree:evalSubmitTree,sendToRefine:evalSendToRefine,
-    newBatch:evalNewBatch,submitBatch:evalSubmitBatch,
-    merits:EVAL_MERITS,state:EVAL_STATE,editors:EVAL_GENS};
-})();
-/* ENH:EVAL-JS-END */
 /* ENH:PLACE-BEGIN */
 /* ===== 地名 → 意象转译（依据 poem_full 全量语料的真实句统计）=====
    候选池认的是 PL.byImg 的 18 个 key，不是 IMG 的 12 个，故映射只落在这 18 个 key 上。 */
@@ -2225,6 +1910,87 @@ function installPlaceGuard(){
 installPlaceGuard();
 window.__PLACE__={map:PLACE_IMG,alias:PLACE_ALIAS,placeOf:placeOfTheme,hit:placeHit,swap:placeSwap};
 /* ENH:PLACE-END */
+/* ENH:DUP-BEGIN */
+/* ===== 全诗无重字（叠词 / 词牌叠句除外）=====
+   只在原诗内部换句：优先用同主题意象的真实句；绝不随机造字。 */
+function dupBad(s, used){
+  var bad=[], seen={};
+  for(var i=0;i<s.length;i++){
+    var c=s.charAt(i);
+    if(i>0 && s.charAt(i-1)===c) continue;      // 叠词放行
+    if(used[c] && !seen[c]){ bad.push(c); seen[c]=1; }
+  }
+  return bad;
+}
+function dupSlot(formId, idx){
+  var F=FORMS[formId]; if(!F||idx<1) return false;
+  return F.lens[idx]===F.lens[idx-1] && F.lens[idx]<=3;
+}
+function cleanAlt(n, used, imgs, r, themeChars){
+  var byImg=(PL.byImg && PL.byImg[String(n)])||{}, cand=[];
+  var all=(PL.pool && PL.pool[String(n)])||[];
+  function ok(s){ return !!s && s.length===n && dupBad(s,used).length===0; }
+  function score(s){
+    var v=0,ks=plKeys(s),k,i;
+    for(k in ks) if(imgs.indexOf(k)>=0) v+=3;
+    if(themeChars) for(i=0;i<s.length;i++) if(themeChars[s.charAt(i)]) v+=2;
+    /* 地名优先：若主题是地名，含地名原字/古称的句必须优先留下，
+       否则去重会把地名守卫刚放进去的句子换掉 */
+    var el=(typeof document!=='undefined')?document.getElementById('theme'):null;
+    if(el && window.__PLACE__ && typeof window.__PLACE__.placeOf==='function'){
+      var p=window.__PLACE__.placeOf(el.value||'');
+      if(p && window.__PLACE__.hit(p,s)) v+=20;
+    }
+    return v;
+  }
+  for(var q=0;q<imgs.length;q++){
+    var arr=byImg[imgs[q]]||[];
+    for(var a=0;a<arr.length;a++) if(ok(arr[a])) cand.push(arr[a]);
+  }
+  if(cand.length<8) for(var b=0;b<all.length;b++) if(ok(all[b])) cand.push(all[b]);
+  if(!cand.length) return null;
+  var best=cand[0],bv=-1e9;
+  for(var c=0;c<cand.length;c++){
+    var v=score(cand[c])+r()*2;
+    if(v>bv){bv=v;best=cand[c];}
+  }
+  return best;
+}
+function dedupPoem(poem, formId, imgs, r, themeChars){
+  if(!poem||!poem.lines) return false;
+  var used={}, changed=false;
+  for(var i=0;i<poem.lines.length;i++){
+    var s=poem.lines[i];
+    if(dupSlot(formId,i) && poem.lines[i-1]===s) continue;  // 词牌叠句
+    if(dupBad(s,used).length){
+      var alt=cleanAlt(s.length,used,imgs,r,themeChars);
+      if(alt){ poem.lines[i]=alt; s=alt; changed=true; }
+    }
+    for(var j=0;j<s.length;j++) used[s.charAt(j)]=1;
+  }
+  if(changed) state.seed=hash(poem.lines.join('')+poem.title);
+  return changed;
+}
+function installDupGuard(){
+  if(typeof generateOffline!=='function') return;
+  // 去重必须是最后一道后处理：其它守卫（季节/地名）已包装好 generateOffline，
+  // 这里再包一层，执行顺序就是 原生成 → 季节 → 地名 → 去重。
+  var original=generateOffline;
+  generateOffline=function(){
+    original.apply(this,arguments);
+    if(!state.poem) return;
+    var el=(typeof document!=='undefined')?document.getElementById('theme'):null;
+    var theme=el?el.value:'';
+    var imgs=(typeof themeImgs==='function')?themeImgs(theme):[];
+    var tc=(typeof themeChars==='function')?themeChars(theme):null;
+    var r=rng((state.nonce||0)*104729 + hash(theme+'|'+(state.form||'')));
+    if(dedupPoem(state.poem,state.form,imgs,r,tc) && typeof renderPoem==='function') renderPoem(state.poem);
+  };
+  window.__DUP_GUARD__=true;
+}
+installDupGuard();
+window.__DUP__={bad:dupBad,slot:dupSlot,dedup:dedupPoem};
+/* ENH:DUP-END */
 buildSelects();
 })();
 </script>
@@ -2259,7 +2025,8 @@ var ITEMS=[
  {t:'🧊 3D 决策空间 · 可旋转置信度曲面',u:'lab2.html#space3d',d:'扩展',k:'3D 曲面 旋转 置信度 决策边界'},
  {t:'📄 实验报告 / 挑战链接',u:'lab2.html#report',d:'扩展',k:'报告 导出 打印 Markdown 挑战 出题 分享'},
  {t:'✨ 星算诗台 · 第三篇交互项目',u:'lab3.html',d:'扩展',k:'诗 生成 格律 词牌 诗人 主题 情感 第三篇'},
- {t:'⚖ 诗歌评估系统 · 星算评审台',u:'lab3.html#evalStudio',d:'扩展',k:'评估 评审 八维 降级树 Spearman 批量 专家 论文 第30章'},
+ {t:'🎭 叙事情境诗会 · 按人物与场景写诗',u:'lab3.html#party',d:'扩展',k:'情境 叙事 人物 诗会 红楼 Honglou 论文 EMNLP'},
+ {t:'🧱 分块写作台 · BIPro 式逐句精修',u:'lab3.html#blockLab',d:'扩展',k:'分块 BIPro 逐句 精修 候选 论文 ACL'},
  {t:'🏅 探索进度 · 跨页成就',u:'index.html#enh-achv',d:'扩展',k:'成就 徽章 进度 探索 导览'},
  {t:'↗ README · 扩展模块说明',u:'https://github.com/he-yikang/homework#enhance',d:'外链',k:'readme 扩展 说明 关联 仓库'},
 /* /ENH:CMD */
@@ -2331,7 +2098,7 @@ window.addEventListener('scroll',function(){var h=document.documentElement.scrol
 #enh-achv .bd.on{color:#2dd4bf;border-color:rgba(45,212,191,.5);background:rgba(45,212,191,.1)}
 @media(max-width:640px){#enh-fab,#enh-tour-fab{left:10px;padding:8px 11px;font-size:11px}#enh-tourbar{bottom:10px}}
 </style>
-<button id="enh-fab" title="扩展能力总览（12 项）">✦ 扩展能力</button>
+<button id="enh-fab" title="扩展能力总览（13 项）">✦ 扩展能力</button>
 <button id="enh-tour-fab" title="自动导览">▶ 带我看一遍</button>
 <div id="enh-toast"></div>
 <div id="enh-panel"><div class="box">
@@ -2432,9 +2199,9 @@ var TOUR={
   {t:'回望前两篇知识',d:'逐章对照：表示、规则、学习、网络结构、多模态、大模型——应用站在基础的肩膀上。',s:'#basis'}]},
  'lab3.html':{next:'atlas.html',steps:[
   {t:'星算诗台 · 创作台',d:'输入主题选诗体（28 种，含 22 种词牌曲牌），现场生成一首紧扣主题与情感的诗。',s:'#studio'},
-  {t:'同一主题，五种情感',d:'静/愁/喜/壮/幽任意切换，看同一主题如何写出不同情绪；主题字与情感基准同时约束选句。',s:'#refine'},
-  {t:'自检 → 改写',d:'讲义第 30 章把形式与表达分开看：先逐项核对字数句数与意象承接，再按问题清单改写并保留前后对照。',s:'#refine'},
-  {t:'诗歌评估系统 · 星算评审台',d:'生成几首质量递减的诗，排个顺序就算 Spearman ρ；最差那首可一键送进第 ⑧ 区改写，再评一次看 ρ 提升，形成闭环。',s:'#evalStudio'}]},
+  {t:'同一主题，五种情感',d:'静/愁/喜/壮/幽任意切换，看同一主题如何写出不同情绪；主题字与情感基准同时约束选句。',s:'#studio'},
+  {t:'叙事情境诗会',d:'按 EMNLP 2026 的三段式上下文写诗：选人物口吻、眼前场景，再写下叙事背景，诗从情境里长出来。',s:'#party'},
+  {t:'分块写作台',d:'按 ACL 2025 BIPro 的做法遮住一句、结合前后文生成候选并逐句精修，把推理规模化变成可点的写作工具。',s:'#blockLab'}]},
  'atlas.html':{next:null,steps:[
   {t:'课程知识地图',d:'把几次作业串成一条概念链，点节点可以直接跳到对应实验室的具体控件。',s:'#map'},
   {t:'📖 课程教材脉络',d:'《人工智能通识》36 章逐章对照（含第三篇人工智能应用）：哪几章在本站有实验、点一下就能回讲义原文。',s:'#course'},
