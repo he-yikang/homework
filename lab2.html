@@ -279,13 +279,18 @@ tr:hover td{background:rgba(168,85,247,.07);cursor:pointer}
 </div>
 
 <div class="enh-sec" id="space3d">
-  <h2>🧊 3D 决策空间 <span class="tag">扩展能力 G · 纯 Canvas 伪 3D</span></h2>
-  <p>把二维决策边界立起来：曲面高度 = 网络对输入 <code>(x,y)</code> 的最大分类置信度，颜色 = 预测的类别。<b style="color:#e8e8f0">按住拖动旋转，滚轮缩放</b>；训练几轮后再点「同步当前网络」，可以看到曲面从平缓逐渐长出清晰的分界。</p>
+  <h2>🧊 3D 决策空间 <span class="tag">扩展能力 G · 动态收敛回放</span></h2>
+  <p>把二维决策边界立起来：曲面高度 = 网络对输入 <code>(x,y)</code> 的最大分类置信度，颜色 = 预测的类别。<b style="color:#e8e8f0">默认自动跟随训练</b>，每训练若干轮留下一次曲面快照；点「回放收敛」即可从初始曲面一路看到分界长出、变锐的过程。按住拖动旋转，滚轮缩放。</p>
   <canvas id="enh3dC" width="460" height="340"></canvas>
   <div style="margin-top:10px">
     <button class="enh-btn" id="enh3dSync">⟳ 同步当前网络</button>
+    <button class="enh-btn on" id="enh3dFollow">自动跟随 · 开</button>
+    <button class="enh-btn" id="enh3dReplay">▶ 回放收敛</button>
     <button class="enh-btn" id="enh3dReset">重置视角</button>
-    <span class="enh-note" id="enh3dInfo" style="margin-left:8px">尚未采样，请先点「同步当前网络」。</span>
+  </div>
+  <div style="margin-top:6px">
+    <input type="range" id="enh3dSeek" min="0" max="100" step="1" value="100" style="width:min(100%,360px);vertical-align:middle">
+    <span class="enh-note" id="enh3dInfo" style="margin-left:8px">等待训练，或点「同步当前网络」。</span>
   </div>
 </div>
 
@@ -1218,13 +1223,15 @@ drawGradBar();
 var c3=document.getElementById('enh3dC'),x3=c3.getContext('2d');
 var COL=['#a855f7','#2dd4bf','#fb923c'];
 var yaw=0.72,pitch=0.62,zoom=78,N=26,Z=null,rot=false,lastP=null;
+var snaps=[],lastNet=null,lastEpoch=-1,lastSnapEpoch=-1,follow=true,replaying=false,pos=0;
+var infoEl=document.getElementById('enh3dInfo'),seekEl=document.getElementById('enh3dSeek');
+var replayBtn=document.getElementById('enh3dReplay'),followBtn=document.getElementById('enh3dFollow');
 function proj(x,y,z){
   var ca=Math.cos(yaw),sa=Math.sin(yaw),rx=x*ca-y*sa,ry=x*sa+y*ca;
   return [c3.width/2+rx*zoom,c3.height/2+ry*zoom*Math.sin(pitch)-z*zoom*0.95*Math.cos(pitch),ry];
 }
-function recompute(){
-  var net=B.net;if(!net){Z=null;return;}
-  Z=[];
+function sampleZ(net){
+  var g=[];
   for(var i=0;i<=N;i++){
     var row=[];
     for(var j=0;j<=N;j++){
@@ -1233,10 +1240,65 @@ function recompute(){
       for(var k=1;k<p.length;k++)if(p[k]>p[best])best=k;
       row.push({z:p[best],c:best});
     }
+    g.push(row);
+  }
+  return g;
+}
+function capture(){
+  var net=B.net;if(!net)return;
+  if(net!==lastNet){snaps=[];lastNet=net;lastEpoch=-1;lastSnapEpoch=-1;}
+  var m=B.metrics||{};
+  snaps.push({epoch:net.epoch||0,acc:m.acc||0,loss:m.loss||0,Z:sampleZ(net)});
+  if(snaps.length>80)snaps.shift();
+  lastSnapEpoch=net.epoch||0;pos=snaps.length-1;
+  updateInfo();
+}
+function updateInfo(){
+  if(!snaps.length){infoEl.textContent='等待训练，或点「同步当前网络」。';return;}
+  var s=snaps[Math.round(pos)];
+  infoEl.textContent=(replaying?'回放 · ':'跟随 · ')+snaps.length+' 帧快照 · 第 '+s.epoch+' 轮 · 准确率 '+(s.acc*100).toFixed(1)+'% · loss '+(+s.loss).toFixed(3)+' · '+((B.net&&B.net.params)||0)+' 参数';
+}
+function renderAt(p){
+  if(!snaps.length)return;
+  var max=snaps.length-1;p=clamp(p,0,max);pos=p;
+  var i0=Math.floor(p),i1=Math.min(i0+1,max),t=p-i0,a=snaps[i0],b=snaps[i1];
+  Z=[];
+  for(var i=0;i<=N;i++){
+    var row=[];
+    for(var j=0;j<=N;j++)row.push({z:a.Z[i][j].z+(b.Z[i][j].z-a.Z[i][j].z)*t,c:a.Z[i][j].c});
     Z.push(row);
   }
-  var info=document.getElementById('enh3dInfo');
-  info.textContent='已同步：'+((N+1)*(N+1))+' 个采样点 · 第 '+(net.epoch||0)+' 轮 · '+((net.params)||0)+' 参数';
+  seekEl.value=max?Math.round(p/max*100):100;
+  updateInfo();draw3d();
+}
+function loop(){
+  var net=B.net;
+  if(net&&net!==lastNet){snaps=[];lastNet=net;lastEpoch=-1;lastSnapEpoch=-1;}
+  var ep=net?(net.epoch||0):0;
+  if(replaying){
+    var max=snaps.length-1;
+    if(max>0){
+      pos+=0.28;
+      if(pos>=max){pos=max;setReplay(false);setFollow(false);}
+      renderAt(pos);
+    }
+  }else if(follow&&ep!==lastEpoch){
+    lastEpoch=ep;
+    if(!snaps.length||ep===0||ep-lastSnapEpoch>=3)capture();
+    renderAt(snaps.length-1);
+  }
+  requestAnimationFrame(loop);
+}
+function setReplay(on){
+  replaying=on;
+  replayBtn.textContent=on?'⏸ 暂停回放':'▶ 回放收敛';
+  replayBtn.classList.toggle('on',on);
+  updateInfo();
+}
+function setFollow(on){
+  follow=on;
+  followBtn.textContent=on?'自动跟随 · 开':'自动跟随 · 关';
+  followBtn.classList.toggle('on',on);
 }
 function draw3d(){
   var W=c3.width,H=c3.height;
@@ -1260,16 +1322,23 @@ function draw3d(){
   }
   x3.globalAlpha=1;
   x3.fillStyle='#9a9ab8';x3.font='11px sans-serif';
-  x3.fillText('拖动旋转 · 滚轮缩放 · 高度 = 最大分类置信度',12,H-12);
+  x3.fillText('拖动旋转 · 滚轮缩放 · 高度 = 最大分类置信度 · 快照可回放',12,H-12);
 }
 function p3(e){var r=c3.getBoundingClientRect();return [(e.clientX-r.left)*c3.width/r.width,(e.clientY-r.top)*c3.height/r.height,e.clientX,e.clientY];}
 c3.addEventListener('mousedown',function(e){rot=true;lastP=p3(e);});
 window.addEventListener('mouseup',function(){rot=false;lastP=null;});
 c3.addEventListener('mousemove',function(e){if(!rot||!lastP)return;var p=p3(e);yaw+=(p[2]-lastP[2])*0.012;pitch=clamp(pitch+(p[3]-lastP[3])*0.008,0.18,1.35);lastP=p;draw3d();});
 c3.addEventListener('wheel',function(e){e.preventDefault();zoom=clamp(zoom*(e.deltaY>0?0.92:1.08),34,140);draw3d();},{passive:false});
-document.getElementById('enh3dSync').addEventListener('click',function(){recompute();draw3d();toast('3D 曲面已同步当前网络');});
+document.getElementById('enh3dSync').addEventListener('click',function(){setReplay(false);capture();renderAt(snaps.length-1);toast('3D 曲面已同步当前网络');});
+followBtn.addEventListener('click',function(){setReplay(false);setFollow(!follow);if(follow){capture();renderAt(snaps.length-1);toast('已开启自动跟随训练');}});
+replayBtn.addEventListener('click',function(){
+  if(snaps.length<2){toast('先训练几轮，积累至少两帧曲面快照');return;}
+  if(replaying){setReplay(false);return;}
+  setFollow(false);setReplay(true);renderAt(0);toast('正在回放收敛过程，可拖动进度条');
+});
+seekEl.addEventListener('input',function(){setReplay(false);setFollow(false);renderAt((+seekEl.value)/100*(snaps.length-1));});
 document.getElementById('enh3dReset').addEventListener('click',function(){yaw=0.72;pitch=0.62;zoom=78;draw3d();});
-draw3d();
+draw3d();loop();
 
 /* ================= E · 实验报告 ================= */
 function collect(){

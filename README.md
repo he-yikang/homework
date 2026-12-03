@@ -347,7 +347,7 @@ AI 把整套流程快速搭了出来，但缺库、API 变动、dtype 这类“�
 | D | 自动导览 | 任一页左下角 **▶ 带我看一遍** | 自动滚动、高亮当前模块、同步旁白字幕，按全站顺序讲完并跨页续播，可随时跳过 |
 | E | 一键实验报告 | [实验室 2 · #report](https://he-yikang.github.io/homework/lab2.html#report) / [实验室 1 · #report](https://he-yikang.github.io/homework/lab1.html#report) | 把当前参数、曲线、决策边界与自动判读的结论排版成可打印的页面，或复制成 Markdown 贴进作业文档 |
 | F | 挑战链接 | [实验室 2 · #challenge](https://he-yikang.github.io/homework/lab2.html#challenge) | 把自画数据集、目标准确率与参数上限打包成一个链接发给同学，达标解锁徽章并记录最少参数 / 最少轮数 |
-| G | 3D 决策空间 | [实验室 2 · #space3d](https://he-yikang.github.io/homework/lab2.html#space3d) | 纯 Canvas 伪 3D：可拖动旋转、滚轮缩放的置信度曲面，直观看到网络如何把输入平面「折」开 |
+| G | 3D 决策空间 | [实验室 2 · #space3d](https://he-yikang.github.io/homework/lab2.html#space3d) | 纯 Canvas 伪 3D：默认自动跟随训练并留下曲面快照，可回放收敛过程，也可拖动旋转、滚轮缩放，直观看到网络如何把输入平面「折」开 |
 | H | 确定性 vs 学习 | [知识地图 · #timeline](https://he-yikang.github.io/homework/atlas.html#timeline) | 同一条可拖动时间轴并排播放幻方 / 筛法与神经网络收敛，标出共同点（迭代、收敛、误差）与分界（规则由人写 vs 规则从数据学） |
 | I | 星算诗台 | [实验室 3](https://he-yikang.github.io/homework/lab3.html) | 输入一句话写诗，紧扣主题、关键词与情感基调；28 种诗体 / 5 大类、真实语料重装、离线可复现 |
 | J | 诗歌评估系统 | [实验室 3 · #evalStudio](https://he-yikang.github.io/homework/lab3.html#evalStudio) | 生成几首质量递减的诗，排个顺序就算 Spearman ρ；最差那首一键送进改写，再评一次看 ρ 提升 |
