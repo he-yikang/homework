@@ -194,6 +194,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
 
 
+
 /* ENH:EVAL-STYLE-BEGIN */
 /* ===== 诗歌评估系统 · 星算评审台 ===== */
 .eval-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 14px}
@@ -1597,7 +1598,7 @@ var EVAL_MERITS=[
   {id:'rhetoric',n:'修辞',en:'Rhetoric',score:0.1980},
   {id:'conception',n:'意境',en:'Artistic conception',score:0.2130}
 ];
-var EVAL_STATE={tree:null,batch:null,aiBusy:false};
+var EVAL_STATE={tree:null,batch:null,aiBusy:false,worst:null,lastRho:null};
 function evalLoad(){try{return JSON.parse(localStorage.getItem(EVAL_KEY)||'{}')||{};}catch(e){return {};}}
 function evalSave(o){try{localStorage.setItem(EVAL_KEY,JSON.stringify(o));}catch(e){}}
 function evalClone(p){return {title:p.title,lines:p.lines.slice(),form:p.form,formName:p.formName,tag:p.tag,lang:p.lang,layout:p.layout,mood:p.mood,moodName:p.moodName};}
@@ -1860,10 +1861,37 @@ function evalSubmitTree(){
     return '<div class="eval-tree-row"><span class="depth">D'+(node.depth+1)+'</span>'
       +'<span class="merit-tag">'+(names.length?'− '+esc(names.join('+')):'根节点')+'</span><span>'+esc(node.detail)+'</span></div>';
   }).join('');
-  $('evalTreeResult').innerHTML='<div class="eval-verdict '+(rho>=0.8?'':'warn')+'">你的排序 ρ = <b>'+rho.toFixed(4)+'</b>　精确命中 '+exact+'/'+n+'（准确率 '+(acc*100).toFixed(1)+'%）</div>'
+  // 用户排最后的那首 = 最差作品，送进第⑧区改写
+  var worstIdx=0;for(var w=0;w<pred.length;w++)if(pred[w]>pred[worstIdx])worstIdx=w;
+  EVAL_STATE.worst=t.order[worstIdx];
+  var prev=EVAL_STATE.lastRho;
+  var delta=(typeof prev==='number')?(rho-prev):null;
+  var trend=delta===null?'':('　比上次 '+(delta>=0?'↑ +':'↓ ')+delta.toFixed(4));
+  EVAL_STATE.lastRho=rho;
+  $('evalTreeResult').innerHTML='<div class="eval-verdict '+(rho>=0.8?'':'warn')+'">你的排序 ρ = <b>'+rho.toFixed(4)+'</b>　精确命中 '+exact+'/'+n+'（准确率 '+(acc*100).toFixed(1)+'%）'+trend+'</div>'
     +'<div class="eval-metrics"><span>ρ = 1 − 6Σd² / [n(n²−1)]，此组 n='+n+'</span><span>本机最佳 ρ：<b>'+Number(s.bestRho).toFixed(4)+'</b></span></div>'
     +'<div class="eval-sub">公理真值 · 从根到叶</div><div class="eval-tree-list">'+rows+'</div>'
-    +'<p class="eval-note">父节点严格优于子节点是「按构造」成立的：简单档每步删两种优点、改动放大到肉眼可辨；困难档每步只删一种、改动 ≤15%（论文口径）。你的 ρ 越低，说明越难察觉这些删改——论文中人类专家与公理顺序的一致率是 86%（κ=0.70，论文数据）。</p>';
+    +'<div class="eval-bar" style="margin-top:12px"><button class="btn sm primary" id="evalToRefine">✎ 把最差那首送进改写 →</button>'
+    +'<span class="eval-hint">改写后回到这里再评一次，看 ρ 有没有提升</span></div>'
+    +'<p class="eval-note">父节点严格优于子节点是「按构造」成立的：简单档每步删两种优点、改动放大到肉眼可辨；困难档每步只删一种、改动 ≤15%（论文口径）。</p>';
+  $('evalToRefine').onclick=evalSendToRefine;
+}
+/* 闭环：把评估里最差的一首送进第⑧区自检 → 改写 */
+function evalSendToRefine(){
+  var w=EVAL_STATE.worst;if(!w){toast('请先完成一次评估');return;}
+  var p=w.poem;
+  // 关键：把被评的诗设为当前作品，并把降级诊断注入第⑧区依赖的 state.checks.poem
+  state.poem={title:p.title,lines:p.lines.slice(),form:p.form,formName:p.formName,
+    tag:p.tag,lang:p.lang,layout:p.layout,mood:p.mood,moodName:p.moodName};
+  state.seed=hash(p.lines.join('')+p.title);
+  renderPoem(state.poem);
+  var items=(w.detail||'').split('；').filter(function(x){return x;}).map(function(x){return {k:'bad',t:'评估发现的优点缺失',d:x};});
+  items.push({k:'warn',t:'改写后回到第 ⑨ 区再评一次',d:'看 Spearman ρ 是否提升，形成「生成 → 评估 → 改写 → 再评估」闭环。'});
+  state.checks.poem={items:items,sum:'来自第 ⑨ 区诗歌评估：'+items.length+' 项待改',bad:items.filter(function(x){return x.k==='bad';}).length};
+  $('poemCheck').innerHTML=chkHTML(items,state.checks.poem.sum);
+  $('poemDiff').innerHTML='';
+  var ref=$('refine');if(ref&&ref.scrollIntoView)ref.scrollIntoView({behavior:'smooth',block:'start'});
+  toast('已把最差那首送进第 ⑧ 区，点「按问题改写」即可');
 }
 function evalNewBatch(){
   var items=[],t=EVAL_STATE.tree;
@@ -1972,7 +2000,8 @@ function evalAIJudge(){
   $('evalSubmitTree').addEventListener('click',evalSubmitTree);
   globalThis.__LAB3_EVAL__={buildTree:evalBuildTree,spearman:evalSpearman,validEdit:evalValidEdit,
     validEditLoose:evalValidEditLoose,renderCards:evalRenderTreeCards,diffHTML:evalDiffHTML,
-    newTree:evalNewTree,submitTree:evalSubmitTree,newBatch:evalNewBatch,submitBatch:evalSubmitBatch,
+    newTree:evalNewTree,submitTree:evalSubmitTree,sendToRefine:evalSendToRefine,
+    newBatch:evalNewBatch,submitBatch:evalSubmitBatch,
     merits:EVAL_MERITS,state:EVAL_STATE,editors:EVAL_GENS};
 })();
 /* ENH:EVAL-JS-END */
@@ -2185,7 +2214,7 @@ var TOUR={
   {t:'星算诗台 · 创作台',d:'输入主题选诗体（28 种，含 22 种词牌曲牌），现场生成一首紧扣主题与情感的诗。',s:'#studio'},
   {t:'同一主题，五种情感',d:'静/愁/喜/壮/幽任意切换，看同一主题如何写出不同情绪；主题字与情感基准同时约束选句。',s:'#refine'},
   {t:'自检 → 改写',d:'讲义第 30 章把形式与表达分开看：先逐项核对字数句数与意象承接，再按问题清单改写并保留前后对照。',s:'#refine'},
-  {t:'诗歌评估系统 · 星算评审台',d:'生成几首质量递减的诗，排个好坏顺序就算 Spearman ρ，一步到位；可看提示、可深挖论文基线。',s:'#evalStudio'}]},
+  {t:'诗歌评估系统 · 星算评审台',d:'生成几首质量递减的诗，排个顺序就算 Spearman ρ；最差那首可一键送进第 ⑧ 区改写，再评一次看 ρ 提升，形成闭环。',s:'#evalStudio'}]},
  'atlas.html':{next:null,steps:[
   {t:'课程知识地图',d:'把几次作业串成一条概念链，点节点可以直接跳到对应实验室的具体控件。',s:'#map'},
   {t:'📖 课程教材脉络',d:'《人工智能通识》36 章逐章对照（含第三篇人工智能应用）：哪几章在本站有实验、点一下就能回讲义原文。',s:'#course'},

@@ -243,6 +243,24 @@ if (tree) {
   const verdict = B.els['evalTreeResult'].innerHTML;
   ok(/ρ = <b>1\.0000<\/b>/.test(verdict), '按真值排序 → ρ=1.0000', verdict.slice(0, 120));
   ok(B.ctx.localStorage.getItem('hw_lab3_eval_v1') !== null, '成绩已写入本机存储');
+  ok(/id="evalToRefine"/.test(verdict), '结果页含「送进改写」闭环按钮');
+  ok(E.state.worst && E.state.worst.depth===tree.order.length-1,
+     '最差作品 = 用户排最后那首', E.state.worst?('depth '+E.state.worst.depth):'null');
+}
+
+console.log('\n五之一、评估 → 改写闭环');
+{
+  const w=E.state.worst;
+  if(w){
+    const before=w.poem.lines.join('');
+    E.sendToRefine();
+    const L3=B.ctx.__L3;
+    ok(L3.state.poem && L3.state.poem.lines.join('')===before,
+       '最差诗已设为当前作品（送进第⑧区）');
+    ok(L3.state.checks.poem && L3.state.checks.poem.items.length>0,
+       '降级诊断已注入 state.checks.poem', L3.state.checks.poem?L3.state.checks.poem.items.length+' 项':'null');
+    ok(/evalToRefine/.test(B.els['evalTreeResult'].innerHTML), '闭环按钮仍在，可再评一次');
+  }
 }
 
 console.log('\n五之二、批量评审提交流程');
