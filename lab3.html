@@ -136,6 +136,34 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 @media print{.paper-grid{break-inside:avoid}.paper-row,.block-cand input{display:none}}
 /* PAPER:CSS-END */
 
+
+/* PROV:CSS-BEGIN */
+.prov-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+@media(max-width:980px){.prov-grid{grid-template-columns:1fr}}
+.prov-card{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:rgba(255,255,255,.02);min-width:0}
+.prov-card h3{font-size:14px;margin:0 0 10px;color:var(--text)}
+.prov-card h3 small{font-size:11px;color:var(--gold);font-weight:400;margin-left:6px}
+.prov-line{border-left:2px solid var(--line);padding:6px 10px;margin-top:7px;font-size:12px;line-height:1.7;color:#d8d8ea}
+.prov-line .pl-t{font-family:'KaiTi','STKaiti',serif;font-size:14px;color:#e8e8f0}
+.prov-line .pl-h{font-size:11px;color:#8a8aa8;margin-top:2px}
+.prov-badge{display:inline-block;font-size:10px;border-radius:99px;border:1px solid var(--line);padding:1px 7px;margin-right:6px;vertical-align:1px}
+.prov-badge.quote{color:#2dd4bf;border-color:rgba(45,212,191,.45);background:rgba(45,212,191,.08)}
+.prov-badge.near{color:#e8c07d;border-color:rgba(232,192,125,.45);background:rgba(232,192,125,.08)}
+.prov-badge.none{color:#8a8aa8}
+.prov-src a{color:#2dd4bf;text-decoration:none}
+.prov-src a:hover{text-decoration:underline}
+.prov-chip{display:inline-block;font-size:11px;border:1px solid rgba(168,85,247,.35);background:rgba(168,85,247,.08);color:#c4a4f8;border-radius:99px;padding:3px 9px;margin:3px 5px 3px 0}
+.prov-chip em{font-style:normal;color:#8a8aa8;margin-left:4px}
+.prov-kv{font-size:12px;color:#b9b9d4;line-height:1.9}
+.prov-kv b{color:#e8e8f0;font-weight:600}
+.prov-kv .gold{color:var(--gold)}
+.prov-seq{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.prov-seq span{font-size:11px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:#b9b9d4}
+.prov-seq span b{color:var(--gold);font-weight:600;margin-right:4px}
+.prov-note{font-size:11px;color:#8a8aa8;line-height:1.8;margin-top:8px}
+@media print{.prov-grid{break-inside:avoid}}
+/* PROV:CSS-END */
+
 /* ===== 情感基调图谱 ===== */
 .mood-atlas{display:grid;gap:8px}
 .mood-atlas details{border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.015);overflow:hidden}
@@ -218,7 +246,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
   <a href="homework3.html">作业 3</a>
   <a href="lab3.html" class="active">实验室 3</a>
   <span class="spacer"></span>
-  <a href="#studio">创作台</a><a href="#how">原理</a><a href="#party">情境诗会</a><a href="#blockLab">分块写作</a><a href="#collection" style="color:#e8c07d">📖 我的诗集</a>
+  <a href="#studio">创作台</a><a href="#how">原理</a><a href="#party">情境诗会</a><a href="#blockLab">分块写作</a><a href="#provenance">来源赏析</a><a href="#collection" style="color:#e8c07d">📖 我的诗集</a>
   <a href="https://github.com/he-yikang/homework" target="_blank" rel="noopener" style="color:#2dd4bf;border:1px solid rgba(45,212,191,.4);background:rgba(45,212,191,.10)">↗ GitHub 仓库</a>
 </nav>
 <div class="wrap" id="main-content">
@@ -428,9 +456,28 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
   </section>
   <!-- PAPER:HTML-END -->
 
+  
+  <!-- PROV:HTML-BEGIN -->
+  <section class="panel" id="provenance" style="max-width:1440px">
+    <h2>⑩ 来源与系统性赏析 <span style="font-size:11px;color:var(--gold);font-weight:400">逐句出处 · 可解释赏析</span></h2>
+    <p class="tip" style="margin:0 0 12px">生成完后，这里会逐句查回原诗：逐字命中标「引用」，只改一字的标「疑似化用」，规则生成或 AI 新写的标「无古典出处」。赏析不靠玄学打分，而是把<b style="color:#c4a4f8">题材、意象、情感词、章法、对举、句尾字</b>逐项摊开，让你自己判断好不好。</p>
+    <div class="row no-print" style="margin:0">
+      <select id="provPick" class="enh-in" style="width:auto;min-width:190px">
+        <option value="main">第 ④ 区 · 主诗台的诗</option>
+        <option value="party">第 ⑧ 区 · 情境诗会的诗</option>
+        <option value="block">第 ⑨ 区 · 分块写作台的诗</option>
+      </select>
+      <button class="btn sm primary" id="provRun">🔍 解析当前诗</button>
+      <span class="eval-hint" id="provStatus">出处索引按需加载，首次点击会稍慢一点。</span>
+    </div>
+    <div class="prov-grid" id="provOut"><span style="color:#6f6f90;font-size:12px">先生成一首诗，再点「解析当前诗」。</span></div>
+    <div class="notice" style="margin-top:12px">边界说明：本站只做<b style="color:#c4a4f8">逐字匹配与改 1 字的近似匹配</b>，不推断深层典故；「疑似化用」只表示文字高度接近，不代表作者确有取法意图。句尾字统计不是平水韵 106 部判定，对举观察也不是严格对仗校验。出处索引来自 18.9 万首真实古诗词语料，共 22,959 句可回溯。</div>
+  </section>
+  <!-- PROV:HTML-END -->
+
   <!-- 我的诗集 -->
   <section class="panel" id="collection" style="max-width:1440px">
-    <h2>⑩ 我的诗集 <span style="font-size:11px;color:var(--gold);font-weight:400" id="collCount">— 共 1 本 · 0 首</span></h2>
+    <h2>⑪ 我的诗集 <span style="font-size:11px;color:var(--gold);font-weight:400" id="collCount">— 共 1 本 · 0 首</span></h2>
     <p class="tip" style="margin:0 0 12px">可以创建<strong style="color:#e8e8f0">多本诗集</strong>（如「秋夜集」「七言集」），作品按当前选中的诗集收藏。数据保存在这台设备上。每本诗集可独立命名、写序言、导出打印或备份。</p>
     <div class="coll-toolbar no-print">
       <label style="font-size:12px;color:var(--dim);display:inline-flex;align-items:center;gap:6px;white-space:nowrap">当前诗集
@@ -1611,6 +1658,163 @@ if(state.poem)blockTake();
 globalThis.__LAB3_PAPERS__={party:PARTY_STATE,block:BLOCK,partyGenerate:partyGenerate,blockTake:blockTake,blockCand:blockCand,blockAuto:blockAuto};
 /* PAPER:JS-END */
 
+
+/* PROV:JS-BEGIN */
+/* ===== 逐句出处 + 系统性赏析 ===== */
+var PROV={loaded:false,loading:false,src:null,idx:null,queue:[]};
+function provLoad(cb){
+  if(PROV.loaded){cb();return;}
+  PROV.queue.push(cb);
+  if(PROV.loading)return;
+  PROV.loading=true;
+  $('provStatus').textContent='正在加载出处索引（约 3 MB，只加载一次）…';
+  var sc=document.createElement('script');sc.src='poem_sources.js';
+  sc.onload=function(){
+    PROV.src=globalThis.POEM_SOURCES||{};
+    PROV.idx={};
+    for(var u in PROV.src){
+      var key=u.length+'_'+u.charAt(0);
+      (PROV.idx[key]||(PROV.idx[key]=[])).push(u);
+    }
+    PROV.loaded=true;PROV.loading=false;
+    $('provStatus').textContent='出处索引已加载：'+Object.keys(PROV.src).length+' 句可回溯';
+    var q=PROV.queue.slice();PROV.queue=[];q.forEach(function(f){f();});
+  };
+  sc.onerror=function(){
+    PROV.loading=false;PROV.queue=[];
+    $('provStatus').textContent='出处索引加载失败；仍可做不含出处的赏析。';
+    PROV.src={};PROV.idx={};PROV.loaded=true;cb();
+  };
+  document.head.appendChild(sc);
+}
+function provOneChar(a,b){
+  if(a.length!==b.length||a.length<4)return 99;
+  var d=0;
+  for(var i=0;i<a.length;i++)if(a.charAt(i)!==b.charAt(i)&&++d>1)return 99;
+  return d;
+}
+function provMatch(line){
+  var s=(line||'').replace(/[，。？！、；：]/g,'');
+  if(PROV.src&&PROV.src[s])return {kind:'quote',meta:PROV.src[s],unit:s,diff:0};
+  var cand=(PROV.idx&&PROV.idx[s.length+'_'+s.charAt(0)])||[];
+  for(var i=0;i<cand.length;i++){
+    var d=provOneChar(s,cand[i]);
+    if(d===1)return {kind:'near',meta:PROV.src[cand[i]],unit:cand[i],diff:1};
+  }
+  return {kind:'none',meta:null,unit:'',diff:0};
+}
+function provPoem(){
+  var w=$('provPick').value;
+  if(w==='party')return PARTY_STATE.poem;
+  if(w==='block')return BLOCK.poem||PARTY_STATE.poem;
+  return state.poem||PARTY_STATE.poem||BLOCK.poem;
+}
+function provPhase(i,n){
+  if(n<=2)return i===0?'起':'合';
+  if(n===3)return ['起','承','合'][i];
+  if(n===4)return ['起','承','转','合'][i];
+  var q=i/(n-1);
+  return q<.25?'起':(q<.5?'承':(q<.8?'转':'合'));
+}
+function provAnalyze(p){
+  var lines=p.lines||[],mood=p.mood||state.mood||'jing',M=MOOD[mood]||MOOD.jing;
+  var items=lines.map(function(line,i){
+    var m=provMatch(line);
+    return {line:line,i:i,phase:provPhase(i,lines.length),m:m};
+  });
+  var stat={quote:0,near:0,none:0},bySrc={};
+  items.forEach(function(it){
+    stat[it.m.kind]++;
+    if(it.m.meta){var k=it.m.meta[0]+'|'+it.m.meta[1];(bySrc[k]||(bySrc[k]={meta:it.m.meta,n:0})).n++;}
+  });
+  var sources=Object.keys(bySrc).map(function(k){return bySrc[k];}).sort(function(a,b){return b.n-a.n;});
+  var img={},imgHit=[],moodWords={},space=[],time=[],verbs={},tails=[];
+  lines.forEach(function(line){
+    for(var k in IMG){
+      var hit=null;
+      for(var j=0;j<IMG[k].w.length;j++)if(line.indexOf(IMG[k].w[j])>=0){hit=IMG[k].w[j];break;}
+      if(hit){img[k]=(img[k]||0)+1;imgHit.push(hit);}
+    }
+    M.v.concat(M.a,M.t).forEach(function(w){if(line.indexOf(w)>=0)moodWords[w]=(moodWords[w]||0)+1;});
+    V2.forEach(function(w){if(line.indexOf(w)>=0)verbs[w]=(verbs[w]||0)+1;});
+    SPACE.forEach(function(w){if(line.indexOf(w)>=0)space.push(w);});
+    TIME.forEach(function(w){if(line.indexOf(w)>=0)time.push(w);});
+    tails.push(line.slice(-1));
+  });
+  var antithesis=[];
+  for(var i=0;i<lines.length-1;i++){
+    for(var key in ANTITHESIS){
+      var ab=ANTITHESIS[key],a=ab[0],b=ab[1];
+      if(lines[i].indexOf(a)>=0&&lines[i+1].indexOf(b)>=0)antithesis.push((i+1)+'·'+(i+2)+' '+a+'↔'+b);
+      if(lines[i].indexOf(b)>=0&&lines[i+1].indexOf(a)>=0)antithesis.push((i+1)+'·'+(i+2)+' '+b+'↔'+a);
+    }
+  }
+  return {p:p,items:items,stat:stat,sources:sources,img:img,imgHit:imgHit,moodWords:moodWords,
+          space:space,time:time,verbs:verbs,tails:tails,antithesis:antithesis,mood:mood,M:M};
+}
+function provSourceHTML(m){
+  if(!m)return '<span style="color:#6f6f90">—</span>';
+  var t=esc(m[0]),a=esc(m[1]),d=esc(m[2]||''),u=m[4];
+  return (d?d+' · ':'')+'《'+t+'》 '+a+(u?' · <a href="'+esc(u)+'" target="_blank" rel="noopener">原文 ↗</a>':'');
+}
+function provRender(a){
+  var p=a.p,total=a.items.length;
+  var h='';
+  h+='<div class="prov-card"><h3>① 逐句出处 <small>引用 / 疑似化用 / 无出处</small></h3>';
+  a.items.forEach(function(it){
+    var badge=it.m.kind==='quote'?'<span class="prov-badge quote">逐字引用</span>'
+      :(it.m.kind==='near'?'<span class="prov-badge near">疑似化用 · 改 1 字</span>':'<span class="prov-badge none">无古典出处</span>');
+    var src=it.m.kind==='none'?'规则 / AI 新写，未命中真实句库'
+      :(it.m.kind==='near'?'近似句：'+esc(it.m.unit)+'<br>来源：'+provSourceHTML(it.m.meta):provSourceHTML(it.m.meta));
+    h+='<div class="prov-line"><div class="pl-t">'+badge+esc(it.line)+'</div>'
+      +'<div class="pl-h">'+it.phase+' · 第 '+(it.i+1)+' 句 · '+src+'</div></div>';
+  });
+  h+='<div class="prov-note">逐字引用 '+a.stat.quote+' 句 · 疑似化用 '+a.stat.near+' 句 · 无出处 '+a.stat.none+' 句（合计 '+total+'）。</div></div>';
+
+  h+='<div class="prov-card"><h3>② 来源汇总 <small>按取用次数</small></h3>';
+  if(!a.sources.length)h+='<div class="prov-kv">没有命中可回溯的真实句；这首更接近规则重组或 AI 新写。</div>';
+  else h+=a.sources.slice(0,6).map(function(s){
+    return '<div class="prov-line"><div class="pl-h">取用 '+s.n+' 句 · '+provSourceHTML(s.meta)+'</div></div>';
+  }).join('');
+  var subj=inferSubject(($('theme').value||'')+(p.title||''),Object.keys(a.img));
+  h+='<div class="prov-kv" style="margin-top:10px"><b>题材推断</b>：'+(subj?esc(subj):'未明确（写景/抒情之间）')
+    +'<br><b>诗体</b>：'+esc(p.formName||'—')+' · <b>情感</b>：'+esc(a.M.n)+'</div>';
+  h+='<div class="prov-note">题材由主题文字与已命中意象推断，不是原诗的分类标签。</div></div>';
+
+  h+='<div class="prov-card"><h3>③ 意象与情感 <small>从字面证据出发</small></h3>';
+  var imgs=Object.keys(a.img).sort(function(x,y){return a.img[y]-a.img[x];});
+  h+='<div>'+(imgs.length?imgs.map(function(k){return '<span class="prov-chip">'+esc(IMG[k].n)+'<em>×'+a.img[k]+'</em></span>';}).join(''):'<span class="prov-kv">未命中内置意象词。</span>')+'</div>';
+  var mw=Object.keys(a.moodWords).sort(function(x,y){return a.moodWords[y]-a.moodWords[x];});
+  h+='<div class="prov-kv" style="margin-top:8px"><b>情感词</b>：'+(mw.length?mw.map(function(w){return esc(w)+'×'+a.moodWords[w];}).join('、'):'未见明显情感词，情绪靠意象烘托')
+    +'<br><b>动态词</b>：'+(Object.keys(a.verbs).length?Object.keys(a.verbs).map(function(w){return esc(w)+'×'+a.verbs[w];}).join('、'):'较少')
+    +'<br><b>空间</b>：'+(a.space.length?esc(a.space.join('、')):'未显式出现')
+    +'<br><b>时间</b>：'+(a.time.length?esc(a.time.join('、')):'未显式出现')+'</div>';
+  h+='<div class="prov-note">意象命中来自本站 12 类意象词表；情感词来自当前基调词表，统计的是字面证据，不等于审美判断。</div></div>';
+
+  h+='<div class="prov-card"><h3>④ 章法与句法 <small>起承转合 · 对举 · 句尾</small></h3>';
+  h+='<div class="prov-seq">'+a.items.map(function(it){return '<span><b>'+it.phase+'</b>'+(it.i+1)+'</span>';}).join('')+'</div>';
+  h+='<div class="prov-kv" style="margin-top:8px"><b>对举观察</b>：'+(a.antithesis.length?esc(a.antithesis.join('；')):'相邻句未见明显天地/古今等对立词')
+    +'<br><b>句尾字</b>：'+esc(a.tails.join(' / '))
+    +'<br><b>偶数句尾</b>：'+esc(a.tails.filter(function(_,i){return i%2===1;}).join(' / ')||'—')+'</div>';
+  var quoteRate=total?Math.round(a.stat.quote/total*100):0;
+  var verdict='全诗 '+total+' 句，其中 '+a.stat.quote+' 句可逐字回溯到真实古诗（'+quoteRate+'%）';
+  verdict+=a.stat.near?'，另有 '+a.stat.near+' 句仅改一字，可能是化用':'';
+  verdict+='；意象以「'+(imgs.length?imgs.slice(0,3).map(function(k){return IMG[k].n;}).join('、'):'—')+'」为主，情感基调偏「'+a.M.n+'」。';
+  h+='<div class="prov-kv" style="margin-top:10px"><b>综合判读</b>：'+esc(verdict)+'</div>';
+  h+='<div class="prov-note">章法标签按句数均分，只是阅读提示；句尾字统计不作平水韵判定，对举观察也不替代严格对仗校验。</div></div>';
+
+  $('provOut').innerHTML=h;
+}
+function provRun(){
+  var p=provPoem();
+  if(!p){toast('请先生成一首诗');return;}
+  provLoad(function(){provRender(provAnalyze(p));});
+}
+$('provRun').addEventListener('click',provRun);
+globalThis.__LAB3_PROV__={analyze:provAnalyze,match:provMatch,render:provRender,run:provRun,load:provLoad,
+  get:function(){return PROV;}};
+/* PROV:JS-END */
+
 /* ENH:SEASON-BEGIN */
 /* ===== 季节硬约束 =====
    主题明确写出春/夏/秋/冬时，成品诗不得出现其他季节的专属景物。
@@ -1911,13 +2115,12 @@ installPlaceGuard();
 window.__PLACE__={map:PLACE_IMG,alias:PLACE_ALIAS,placeOf:placeOfTheme,hit:placeHit,swap:placeSwap};
 /* ENH:PLACE-END */
 /* ENH:DUP-BEGIN */
-/* ===== 全诗无重字（叠词 / 词牌叠句除外）=====
-   只在原诗内部换句：优先用同主题意象的真实句；绝不随机造字。 */
+/* ===== 全诗无重字（叠词 / 词牌叠句除外）· 选句阶段拦截 ===== */
 function dupBad(s, used){
   var bad=[], seen={};
   for(var i=0;i<s.length;i++){
     var c=s.charAt(i);
-    if(i>0 && s.charAt(i-1)===c) continue;      // 叠词放行
+    if(i>0 && s.charAt(i-1)===c) continue;   // 叠词
     if(used[c] && !seen[c]){ bad.push(c); seen[c]=1; }
   }
   return bad;
@@ -1926,70 +2129,84 @@ function dupSlot(formId, idx){
   var F=FORMS[formId]; if(!F||idx<1) return false;
   return F.lens[idx]===F.lens[idx-1] && F.lens[idx]<=3;
 }
-function cleanAlt(n, used, imgs, r, themeChars){
-  var byImg=(PL.byImg && PL.byImg[String(n)])||{}, cand=[];
-  var all=(PL.pool && PL.pool[String(n)])||[];
-  function ok(s){ return !!s && s.length===n && dupBad(s,used).length===0; }
-  function score(s){
-    var v=0,ks=plKeys(s),k,i;
-    for(k in ks) if(imgs.indexOf(k)>=0) v+=3;
-    if(themeChars) for(i=0;i<s.length;i++) if(themeChars[s.charAt(i)]) v+=2;
-    /* 地名优先：若主题是地名，含地名原字/古称的句必须优先留下，
-       否则去重会把地名守卫刚放进去的句子换掉 */
-    var el=(typeof document!=='undefined')?document.getElementById('theme'):null;
-    if(el && window.__PLACE__ && typeof window.__PLACE__.placeOf==='function'){
-      var p=window.__PLACE__.placeOf(el.value||'');
-      if(p && window.__PLACE__.hit(p,s)) v+=20;
+/* 覆盖 factoryPoem：仅新增 usedChars 检查，其余逐字照搬原实现 */
+function factoryPoem(formId, mood, subject, themeKeys, seed){
+  if(!FACTORY_READY) return null;
+  var F = FORMS[formId];
+  if(!F) return null;
+  var r = rng(seed), lens = F.lens;
+  var want = (themeKeys && themeKeys.length) ? themeKeys : (PL.subjects[subject] || ['moon','water','mountain']);
+  var dominant = want[0], lines = [], used = {}, usedChars = {}, domCount = 0;
+  for(var i=0;i<lens.length;i++){
+    var n = lens[i], cand = plCandidate(n, want, r, mood);
+    if(!cand.groups.length && !cand.rest.length) return null;
+    var sample = [], idx, t, gi = 0, guard = 0;
+    for(t=0;t<cand.cross.length && sample.length<TUNE.qCross;t++){
+      idx=Math.floor(r()*cand.cross.length); sample.push(cand.cross.splice(idx,1)[0]);
     }
-    return v;
-  }
-  for(var q=0;q<imgs.length;q++){
-    var arr=byImg[imgs[q]]||[];
-    for(var a=0;a<arr.length;a++) if(ok(arr[a])) cand.push(arr[a]);
-  }
-  if(cand.length<8) for(var b=0;b<all.length;b++) if(ok(all[b])) cand.push(all[b]);
-  if(!cand.length) return null;
-  var best=cand[0],bv=-1e9;
-  for(var c=0;c<cand.length;c++){
-    var v=score(cand[c])+r()*2;
-    if(v>bv){bv=v;best=cand[c];}
-  }
-  return best;
-}
-function dedupPoem(poem, formId, imgs, r, themeChars){
-  if(!poem||!poem.lines) return false;
-  var used={}, changed=false;
-  for(var i=0;i<poem.lines.length;i++){
-    var s=poem.lines[i];
-    if(dupSlot(formId,i) && poem.lines[i-1]===s) continue;  // 词牌叠句
-    if(dupBad(s,used).length){
-      var alt=cleanAlt(s.length,used,imgs,r,themeChars);
-      if(alt){ poem.lines[i]=alt; s=alt; changed=true; }
+    var mainGroups = Math.max(1, Math.min(cand.groups.length, state.wantMain||cand.groups.length));
+    while(sample.length<TUNE.qMain && guard++<240){
+      var g = cand.groups[gi % mainGroups];
+      if(g && g.length){ idx=Math.floor(r()*g.length); sample.push(g.splice(idx,1)[0]); }
+      gi++;
     }
-    for(var j=0;j<s.length;j++) used[s.charAt(j)]=1;
+    if(!TUNE.strict){
+      while(sample.length<TUNE.qAux && guard++<400){
+        var g2 = cand.groups[gi % cand.groups.length];
+        if(g2 && g2.length){ idx=Math.floor(r()*g2.length); sample.push(g2.splice(idx,1)[0]); }
+        gi++;
+      }
+    }
+    if(sample.length<TUNE.qMain){
+      var nRest = Math.min(TUNE.qRest-sample.length, cand.rest.length);
+      for(t=0;t<nRest;t++){ idx=Math.floor(r()*cand.rest.length); sample.push(cand.rest.splice(idx,1)[0]); }
+    }
+    var quota = Math.max(1, Math.floor(lens.length/2));
+    var over = domCount >= quota, prev = lines.length?plKeys(lines[lines.length-1]):null;
+    var best = null, bestV = -1e9, fallback = null, fbV = -1e9;
+    /* 先按原逻辑完整打分（含主题/意象/情感/地名/季节硬约束） */
+    for(var q=0;q<sample.length;q++){
+      var s = sample[q]; if(used[s]) continue;
+      var v = plScore(s, want, mood, i, lens.length, prev, over, dominant, r);
+      if(lines.length && s.slice(0,2)===lines[lines.length-1].slice(0,2)) v -= 4;
+      if(v<-1e7){ if(v>fbV){fbV=v;fallback=s;} continue; }
+      if(v>bestV){bestV=v;best=s;}
+    }
+    if(!best) best = fallback || sample[0];
+    /* 仅在最终选中的句子重字时，才在同分候选里挑无冲突句；不干扰打分 */
+    if(best && !dupSlot(formId,i) && dupBad(best,usedChars).length){
+      var alt=null, altV=-1e9;
+      for(var q2=0;q2<sample.length;q2++){
+        var s2=sample[q2]; if(used[s2]||s2===best) continue;
+        if(dupBad(s2,usedChars).length) continue;
+        var v2=plScore(s2,want,mood,i,lens.length,prev,over,dominant,r);
+        if(v2<-1e7) continue;
+        /* 主题字优先：替换句必须尽量保住用户写的字 */
+        var tc=state.themeChars, hit=0;
+        if(tc) for(var ci=0;ci<s2.length;ci++) if(tc[s2.charAt(ci)]) hit++;
+        v2 += hit*3;
+        if(v2>altV){altV=v2;alt=s2;}
+      }
+      if(alt) best=alt;
+    }
+    lines.push(best); used[best]=1;
+    if(!dupSlot(formId,i)) for(var z=0;z<best.length;z++) usedChars[best.charAt(z)]=1;
+    if(plKeys(best)[dominant]) domCount++;
   }
-  if(changed) state.seed=hash(poem.lines.join('')+poem.title);
-  return changed;
+  var tw = '', wk, th=($('theme').value||'').replace(/[\s,，。、；;：:]+/g,'');
+  if(th){
+    for(wk in IMG){ var ws2=IMG[wk].w; for(var z=0;z<ws2.length;z++) if(th.indexOf(ws2[z])>=0){tw=ws2[z];break;} if(tw)break; }
+    if(!tw) tw = th.slice(0,2);
+  }
+  if(!tw){
+    for(wk in IMG){ var ws3=IMG[wk].w; for(var z=0;z<ws3.length;z++) if(lines[0].indexOf(ws3[z])>=0){tw=ws3[z];break;} if(tw)break; }
+  }
+  if(!tw) tw = PL.keyCN[want[0]]||'杂';
+  return {title:tw+'·'+F.n.slice(0,2), lines:lines, form:formId, formName:F.n,
+          tag:F.g, lang:F.lang, layout:state.layout, mood:mood, moodName:MOOD[mood].n,
+          crafted:false, factory:true};
 }
-function installDupGuard(){
-  if(typeof generateOffline!=='function') return;
-  // 去重必须是最后一道后处理：其它守卫（季节/地名）已包装好 generateOffline，
-  // 这里再包一层，执行顺序就是 原生成 → 季节 → 地名 → 去重。
-  var original=generateOffline;
-  generateOffline=function(){
-    original.apply(this,arguments);
-    if(!state.poem) return;
-    var el=(typeof document!=='undefined')?document.getElementById('theme'):null;
-    var theme=el?el.value:'';
-    var imgs=(typeof themeImgs==='function')?themeImgs(theme):[];
-    var tc=(typeof themeChars==='function')?themeChars(theme):null;
-    var r=rng((state.nonce||0)*104729 + hash(theme+'|'+(state.form||'')));
-    if(dedupPoem(state.poem,state.form,imgs,r,tc) && typeof renderPoem==='function') renderPoem(state.poem);
-  };
-  window.__DUP_GUARD__=true;
-}
-installDupGuard();
-window.__DUP__={bad:dupBad,slot:dupSlot,dedup:dedupPoem};
+window.__DUP__={bad:dupBad,slot:dupSlot};
 /* ENH:DUP-END */
 buildSelects();
 })();
@@ -2027,6 +2244,7 @@ var ITEMS=[
  {t:'✨ 星算诗台 · 第三篇交互项目',u:'lab3.html',d:'扩展',k:'诗 生成 格律 词牌 诗人 主题 情感 第三篇'},
  {t:'🎭 叙事情境诗会 · 按人物与场景写诗',u:'lab3.html#party',d:'扩展',k:'情境 叙事 人物 诗会 红楼 Honglou 论文 EMNLP'},
  {t:'🧱 分块写作台 · BIPro 式逐句精修',u:'lab3.html#blockLab',d:'扩展',k:'分块 BIPro 逐句 精修 候选 论文 ACL'},
+ {t:'📜 来源与系统性赏析 · 逐句查原诗',u:'lab3.html#provenance',d:'扩展',k:'出处 引用 化用 赏析 意象 情感 章法 作者 诗题'},
  {t:'🏅 探索进度 · 跨页成就',u:'index.html#enh-achv',d:'扩展',k:'成就 徽章 进度 探索 导览'},
  {t:'↗ README · 扩展模块说明',u:'https://github.com/he-yikang/homework#enhance',d:'外链',k:'readme 扩展 说明 关联 仓库'},
 /* /ENH:CMD */
@@ -2098,7 +2316,7 @@ window.addEventListener('scroll',function(){var h=document.documentElement.scrol
 #enh-achv .bd.on{color:#2dd4bf;border-color:rgba(45,212,191,.5);background:rgba(45,212,191,.1)}
 @media(max-width:640px){#enh-fab,#enh-tour-fab{left:10px;padding:8px 11px;font-size:11px}#enh-tourbar{bottom:10px}}
 </style>
-<button id="enh-fab" title="扩展能力总览（13 项）">✦ 扩展能力</button>
+<button id="enh-fab" title="扩展能力总览（14 项）">✦ 扩展能力</button>
 <button id="enh-tour-fab" title="自动导览">▶ 带我看一遍</button>
 <div id="enh-toast"></div>
 <div id="enh-panel"><div class="box">
@@ -2201,7 +2419,8 @@ var TOUR={
   {t:'星算诗台 · 创作台',d:'输入主题选诗体（28 种，含 22 种词牌曲牌），现场生成一首紧扣主题与情感的诗。',s:'#studio'},
   {t:'同一主题，五种情感',d:'静/愁/喜/壮/幽任意切换，看同一主题如何写出不同情绪；主题字与情感基准同时约束选句。',s:'#studio'},
   {t:'叙事情境诗会',d:'按 EMNLP 2026 的三段式上下文写诗：选人物口吻、眼前场景，再写下叙事背景，诗从情境里长出来。',s:'#party'},
-  {t:'分块写作台',d:'按 ACL 2025 BIPro 的做法遮住一句、结合前后文生成候选并逐句精修，把推理规模化变成可点的写作工具。',s:'#blockLab'}]},
+  {t:'分块写作台',d:'按 ACL 2025 BIPro 的做法遮住一句、结合前后文生成候选并逐句精修，把推理规模化变成可点的写作工具。',s:'#blockLab'},
+  {t:'来源与系统性赏析',d:'逐句查回原诗：逐字引用、疑似化用、无出处分开标注，再从题材、意象、情感词、章法与句尾字逐项赏析。',s:'#provenance'}]},
  'atlas.html':{next:null,steps:[
   {t:'课程知识地图',d:'把几次作业串成一条概念链，点节点可以直接跳到对应实验室的具体控件。',s:'#map'},
   {t:'📖 课程教材脉络',d:'《人工智能通识》36 章逐章对照（含第三篇人工智能应用）：哪几章在本站有实验、点一下就能回讲义原文。',s:'#course'},
