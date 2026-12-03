@@ -2009,6 +2009,7 @@ function evalAIJudge(){
 /* ===== 地名 → 意象转译（依据 poem_full 全量语料的真实句统计）=====
    候选池认的是 PL.byImg 的 18 个 key，不是 IMG 的 12 个，故映射只落在这 18 个 key 上。 */
 var PLACE_IMG={
+  /* —— 历史名城 / 原有 —— */
   '杭州':['water','willow','mountain','moon','pavilion','cloud'],
   '西湖':['water','wind','mountain','moon','rain','pavilion'],
   '苏州':['water','willow','pavilion','moon','mountain','wind'],
@@ -2030,18 +2031,123 @@ var PLACE_IMG={
   '黄河':['water','mountain','cloud','moon','rain'],
   '大海':['water','boat','cloud','moon','wind'],
   '故乡':['moon','boat','cloud','water','autumn'],
-  '家乡':['moon','boat','cloud','water','autumn']
+  '家乡':['moon','boat','cloud','water','autumn'],
+  /* —— 名山大川 / 湖泊 —— */
+  '庐山':['mountain','cloud','water','rain','pavilion'],
+  '华山':['mountain','cloud','sun','wind','star'],
+  '嵩山':['mountain','cloud','pavilion','sun','rain'],
+  '衡山':['mountain','cloud','rain','pavilion','moon'],
+  '峨眉':['mountain','cloud','moon','rain','snow'],
+  '雁荡':['mountain','cloud','water','rain','moon'],
+  '天台山':['mountain','cloud','pavilion','moon','bamboo'],
+  '武夷山':['mountain','water','cloud','bamboo','boat'],
+  '桂林':['mountain','water','cloud','bamboo','boat'],
+  '阳朔':['mountain','water','bamboo','boat','cloud'],
+  '三峡':['water','mountain','cloud','boat','rain'],
+  '洞庭':['water','moon','boat','wind','bird'],
+  '太湖':['water','boat','moon','wind','pavilion'],
+  '鄱阳湖':['water','boat','bird','cloud','rain'],
+  '长江':['water','boat','mountain','wind','moon'],
+  '珠江':['water','boat','flower','wind','moon'],
+  '湘江':['water','boat','willow','rain','moon'],
+  '渭水':['water','mountain','wind','autumn','moon'],
+  '漓江':['water','mountain','bamboo','boat','cloud'],
+  '昆仑':['mountain','snow','cloud','sun','wind'],
+  '天山':['mountain','snow','cloud','wind','moon'],
+  '阴山':['mountain','wind','snow','cloud','sun'],
+  '太行':['mountain','cloud','wind','sun','rain'],
+  /* —— 历史名城 / 古称 —— */
+  '西安':['moon','wind','flower','mountain','night','pavilion'],
+  '咸阳':['water','mountain','wind','autumn','pavilion'],
+  '开封':['wind','flower','rain','pavilion','moon'],
+  '汴京':['wind','flower','rain','pavilion','moon'],
+  '武汉':['water','boat','wind','moon','rain'],
+  '武昌':['water','boat','wind','moon','rain'],
+  '江城':['water','boat','wind','moon','rain'],
+  '长沙':['water','mountain','wind','autumn','moon'],
+  '南昌':['water','pavilion','moon','wind','rain'],
+  '豫章':['water','pavilion','moon','wind','rain'],
+  '福州':['mountain','water','moon','flower','cloud'],
+  '厦门':['water','boat','moon','cloud','flower'],
+  '济南':['water','mountain','spring','flower','willow'],
+  '青岛':['water','moon','cloud','boat','wind'],
+  '郑州':['mountain','water','wind','cloud','flower'],
+  '太原':['mountain','wind','cloud','pavilion','autumn'],
+  '沈阳':['mountain','wind','snow','cloud','moon'],
+  '哈尔滨':['snow','wind','moon','cloud','mountain'],
+  '天津':['water','wind','boat','cloud','moon'],
+  '重庆':['mountain','water','cloud','rain','night'],
+  '昆明':['flower','spring','moon','cloud','water'],
+  '贵阳':['mountain','rain','cloud','water','wind'],
+  '南宁':['water','flower','wind','cloud','moon'],
+  '兰州':['water','mountain','wind','moon','sun'],
+  '银川':['mountain','wind','snow','moon','cloud'],
+  '西宁':['mountain','snow','cloud','wind','moon'],
+  '拉萨':['mountain','snow','sun','cloud','moon'],
+  '敦煌':['snow','wind','mountain','moon','star'],
+  '阳关':['wind','snow','moon','mountain','cloud'],
+  '玉门':['wind','snow','moon','mountain','cloud'],
+  '楼兰':['wind','snow','moon','mountain','star'],
+  '襄阳':['water','mountain','wind','autumn','boat'],
+  '镇江':['water','boat','moon','wind','pavilion'],
+  '绍兴':['water','boat','willow','moon','bamboo'],
+  '宁波':['water','boat','moon','cloud','wind'],
+  '温州':['mountain','water','cloud','rain','moon'],
+  '九江':['water','mountain','boat','rain','moon'],
+  '岳阳':['water','moon','boat','wind','bird'],
+  '常州':['water','willow','pavilion','moon','spring'],
+  '徐州':['mountain','wind','cloud','moon','autumn'],
+  '洛阳城':['flower','spring','water','wind','moon'],
+  /* —— 区域 / 意境地名 —— */
+  '塞北':['wind','snow','mountain','cloud','moon'],
+  '塞外':['wind','snow','mountain','cloud','moon'],
+  '江南水乡':['water','willow','boat','pavilion','moon'],
+  '水乡':['water','willow','boat','pavilion','moon'],
+  '边塞':['wind','snow','mountain','moon','star'],
+  '西域':['wind','snow','mountain','moon','star'],
+  '巴蜀':['mountain','water','cloud','rain','bamboo'],
+  '蜀中':['mountain','water','cloud','rain','flower'],
+  '岭南':['flower','rain','wind','mountain','moon'],
+  '中原':['mountain','water','wind','cloud','pavilion'],
+  '关中':['mountain','water','wind','autumn','pavilion'],
+  '齐鲁':['mountain','cloud','wind','sun','water'],
+  '荆楚':['water','rain','willow','cloud','boat'],
+  '吴越':['water','willow','boat','moon','pavilion']
 };
 /* 古称 / 别称：地名句可能用旧称，如「姑苏」即苏州、「金陵」即南京 */
 var PLACE_ALIAS={
   '姑苏':['姑苏','苏州','吴门','吴江','吴山','吴侬','吴苑','吴岫'],
-  '金陵':['金陵','南京','建康'],
-  '杭州':['杭州','钱塘','临安','西湖','苏堤'],
+  '金陵':['金陵','南京','建康','白下','江宁'],
+  '杭州':['杭州','钱塘','临安','西湖','苏堤','西子'],
   '长安':['长安','西安','都门'],
-  '北京':['北京','燕京','幽州'],
+  '北京':['北京','燕京','幽州','大都','蓟门'],
   '苏州':['苏州','姑苏','吴门','吴江','吴山','吴侬','吴苑','吴岫'],
   '洛阳':['洛阳','洛城','洛水','东都','洛中'],
-  '南京':['南京','金陵','建康']
+  '南京':['南京','金陵','建康'],
+  '开封':['开封','汴京','汴梁','大梁','东京'],
+  '成都':['成都','锦城','锦官城','蜀都'],
+  '武汉':['武汉','江城','武昌','夏口','汉阳'],
+  '重庆':['重庆','渝州','巴渝','恭州'],
+  '广州':['广州','番禺','羊城'],
+  '南昌':['南昌','洪都','豫章'],
+  '长沙':['长沙','潭州'],
+  '福州':['福州','闽都','榕城','三山'],
+  '济南':['济南','齐州','历下'],
+  '太原':['太原','并州','晋阳'],
+  '镇江':['镇江','润州','京口'],
+  '绍兴':['绍兴','会稽','越州','山阴'],
+  '扬州':['扬州','广陵','江都'],
+  '桂林':['桂林','桂州','静江'],
+  '昆明':['昆明','滇池'],
+  '襄阳':['襄阳','汉水'],
+  '九江':['九江','浔阳','江州'],
+  '敦煌':['敦煌','阳关','玉门'],
+  '西域':['西域','楼兰','龟兹','于阗'],
+  '海南':['海南','琼州','儋州','崖州'],
+  '巴蜀':['巴蜀','蜀中','剑南'],
+  '江南':['江南','江左','江东'],
+  '黄河':['黄河','大河'],
+  '长江':['长江','大江']
 };
 function placeOfTheme(theme){
   if(!theme) return null;
@@ -2079,15 +2185,24 @@ plScore=function(s,want,mood,pos,total,prev,over,dominant,r){
    替换掉一句，让诗里实实在在出现地名；没有就保持景物意象贴合，不硬塞。 */
 function placeSwap(poem, place){
   if(!poem||!poem.lines||!place) return false;
-  var changed=false;
-  for(var j=0;j<poem.lines.length;j++){
-    var n=poem.lines[j].length, pool=PL.pool[String(n)]||[], cands=[];
-    for(var k=0;k<pool.length;k++) if(placeHit(place,pool[k]) && pool[k].length===n) cands.push(pool[k]);
-    if(!cands.length) continue;
-    // 优先换非首句，尽量保留原诗起句
-    var idx=j===0?0:j, pick=cands[Math.floor(Math.random()*cands.length)%cands.length];
-    if(poem.lines.indexOf(pick)>=0) continue;
-    poem.lines[idx]=pick; changed=true; break;
+  var imgs=PLACE_IMG[place]||[], changed=false;
+  // 确定性随机：同输入必得同诗（与 generateOffline 的哈希种子口径一致）
+  var r=rng((state.nonce||0)*7919 + hash(place+'|'+(poem.title||'')));
+  // 从后往前换，尽量保留起句；只换一句
+  for(var j=poem.lines.length-1;j>=0;j--){
+    var n=poem.lines[j].length, pool=PL.pool[String(n)]||[], cands=[], best=[];
+    for(var k=0;k<pool.length;k++){
+      var s=pool[k];
+      if(!placeHit(place,s) || s.length!==n || poem.lines.indexOf(s)>=0) continue;
+      cands.push(s);
+      var ks=plKeys(s), ok=false;
+      for(var kk in ks) if(imgs.indexOf(kk)>=0){ ok=true; break; }
+      if(ok) best.push(s);   // 既含地名又命中该地意象的优先
+    }
+    var use=best.length?best:cands;
+    if(!use.length) continue;
+    poem.lines[j]=use[Math.floor(r()*use.length)%use.length];
+    changed=true; break;
   }
   if(changed){
     poem.title=poem.title||place;
