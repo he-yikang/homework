@@ -2005,6 +2005,111 @@ function evalAIJudge(){
     merits:EVAL_MERITS,state:EVAL_STATE,editors:EVAL_GENS};
 })();
 /* ENH:EVAL-JS-END */
+/* ENH:PLACE-BEGIN */
+/* ===== 地名 → 意象转译（依据 poem_full 全量语料的真实句统计）=====
+   候选池认的是 PL.byImg 的 18 个 key，不是 IMG 的 12 个，故映射只落在这 18 个 key 上。 */
+var PLACE_IMG={
+  '杭州':['water','willow','mountain','moon','pavilion','cloud'],
+  '西湖':['water','wind','mountain','moon','rain','pavilion'],
+  '苏州':['water','willow','pavilion','moon','mountain','wind'],
+  '姑苏':['water','willow','pavilion','moon','mountain','wind'],
+  '长安':['water','night','wind','flower','mountain','moon'],
+  '洛阳':['flower','spring','water','wind','sun','rain'],
+  '黄山':['mountain','cloud','water','sun','flower','moon'],
+  '泰山':['mountain','cloud','sun','water','rain'],
+  '金陵':['water','willow','wind','spring','moon','mountain'],
+  '扬州':['moon','willow','wind','cloud','water','flower'],
+  '江南':['water','mountain','moon','wind','flower','spring'],
+  '北京':['wind','mountain','cloud','moon','pavilion'],
+  '上海':['water','boat','moon','flower','cloud','mountain'],
+  '南京':['mountain','water','wind','spring','moon','pavilion'],
+  '成都':['flower','moon','rain','wind','autumn'],
+  '广州':['flower','moon','water','wind','cloud'],
+  '海南':['water','boat','moon','cloud','flower'],
+  '草原':['spring','wind','flower','cloud','sun'],
+  '黄河':['water','mountain','cloud','moon','rain'],
+  '大海':['water','boat','cloud','moon','wind'],
+  '故乡':['moon','boat','cloud','water','autumn'],
+  '家乡':['moon','boat','cloud','water','autumn']
+};
+/* 古称 / 别称：地名句可能用旧称，如「姑苏」即苏州、「金陵」即南京 */
+var PLACE_ALIAS={
+  '姑苏':['姑苏','苏州','吴门','吴江','吴山','吴侬','吴苑','吴岫'],
+  '金陵':['金陵','南京','建康'],
+  '杭州':['杭州','钱塘','临安','西湖','苏堤'],
+  '长安':['长安','西安','都门'],
+  '北京':['北京','燕京','幽州'],
+  '苏州':['苏州','姑苏','吴门','吴江','吴山','吴侬','吴苑','吴岫'],
+  '洛阳':['洛阳','洛城','洛水','东都','洛中'],
+  '南京':['南京','金陵','建康']
+};
+function placeOfTheme(theme){
+  if(!theme) return null;
+  var names=Object.keys(PLACE_IMG).sort(function(a,b){return b.length-a.length;});
+  for(var i=0;i<names.length;i++) if(theme.indexOf(names[i])>=0) return names[i];
+  return null;
+}
+function placeHit(place,s){
+  if(!place||!s) return false;
+  var alias=PLACE_ALIAS[place]||[place];
+  for(var i=0;i<alias.length;i++) if(s.indexOf(alias[i])>=0) return true;
+  return false;
+}
+var _placeThemeImgs=themeImgs;
+themeImgs=function(theme){
+  var out=_placeThemeImgs(theme)||[], p=placeOfTheme(theme);
+  if(p) PLACE_IMG[p].forEach(function(k){ if(out.indexOf(k)<0) out.push(k); });
+  return out;
+};
+var _placeParseImages=parseImages;
+parseImages=function(theme,r){
+  var p=placeOfTheme(theme), keys=_placeParseImages(theme,r)||[];
+  if(p) PLACE_IMG[p].forEach(function(k){ if(keys.indexOf(k)<0 && keys.length<6) keys.push(k); });
+  return keys;
+};
+var _placePlScore=plScore;
+plScore=function(s,want,mood,pos,total,prev,over,dominant,r){
+  var v=_placePlScore(s,want,mood,pos,total,prev,over,dominant,r);
+  var el=(typeof document!=='undefined')?document.getElementById('theme'):null;
+  var p=placeOfTheme(el?el.value:'');
+  if(p && placeHit(p,s)) v+=30;   // 含地名原字/古称的真实句优先
+  return v;
+};
+/* 生成后兜底：若该诗体的全量句池里有含地名原字/古称的真实句，
+   替换掉一句，让诗里实实在在出现地名；没有就保持景物意象贴合，不硬塞。 */
+function placeSwap(poem, place){
+  if(!poem||!poem.lines||!place) return false;
+  var changed=false;
+  for(var j=0;j<poem.lines.length;j++){
+    var n=poem.lines[j].length, pool=PL.pool[String(n)]||[], cands=[];
+    for(var k=0;k<pool.length;k++) if(placeHit(place,pool[k]) && pool[k].length===n) cands.push(pool[k]);
+    if(!cands.length) continue;
+    // 优先换非首句，尽量保留原诗起句
+    var idx=j===0?0:j, pick=cands[Math.floor(Math.random()*cands.length)%cands.length];
+    if(poem.lines.indexOf(pick)>=0) continue;
+    poem.lines[idx]=pick; changed=true; break;
+  }
+  if(changed){
+    poem.title=poem.title||place;
+    state.seed=hash(poem.lines.join('')+poem.title);
+    if(typeof renderPoem==='function') renderPoem(poem);
+  }
+  return changed;
+}
+function installPlaceGuard(){
+  if(typeof generateOffline!=='function'||window.__PLACE_GUARD__) return;
+  window.__PLACE_GUARD__=true;
+  var original=generateOffline;
+  generateOffline=function(){
+    original.apply(this,arguments);
+    var el=(typeof document!=='undefined')?document.getElementById('theme'):null;
+    var p=placeOfTheme(el?el.value:'');
+    if(p && state.poem) placeSwap(state.poem,p);
+  };
+}
+installPlaceGuard();
+window.__PLACE__={map:PLACE_IMG,alias:PLACE_ALIAS,placeOf:placeOfTheme,hit:placeHit,swap:placeSwap};
+/* ENH:PLACE-END */
 buildSelects();
 })();
 </script>
