@@ -2329,6 +2329,135 @@ function installDupFinish(){
 installDupFinish();
 window.__DUP__={bad:dupBad,slot:dupSlot,chars:formChars,clean:plCandidateClean,fix:fixGuardDup};
 /* ENH:DUP-END */
+/* ENH:HUAYONG-BEGIN */
+/* ===== 化用：换词不改骨架（保留句式/虚词/节奏，只换意象词）=====
+   每句古诗原句里的意象词换成同类词，使「明月松间照」→「孤月松间照」。
+   只有替换后【不是语料原句 + 全诗仍无重字 + 仍贴题 + 地名句不换】才接受。 */
+var HY_TABLE = {"moon": ["明月", "孤月", "皓月", "凉月", "残月", "秋月", "寒月", "夜月", "月色", "月华", "月明", "风月", "月下", "月上", "新月", "月照", "月中", "月满", "月落", "花月", "山月"], "mountain": ["青山", "远山", "空山", "孤峰", "层峦", "秋山", "寒山", "山色", "山影", "云山", "江山", "山中", "南山", "山川", "西山", "关山", "山下", "湖山", "家山", "春山", "东山", "山林", "溪山", "山头"], "water": ["江水", "流水", "秋水", "寒江", "碧波", "烟波", "清流", "远水", "春水", "溪水", "江上", "江湖", "山水", "烟水", "湖上", "山河", "流光", "江头", "东流", "水流"], "willow": ["垂柳", "杨柳", "疏柳", "青柳", "柳岸", "柳丝", "柳色", "烟柳", "柳影", "垂杨", "绿杨", "柳絮", "柳外", "柳阴", "柳条", "花柳", "柳枝", "细柳", "杨枝", "衰柳", "柳边", "柳梢", "柳风", "白杨"], "snow": ["飞雪", "白雪", "残雪", "暮雪", "寒雪", "霜雪", "风雪", "落雪", "雪色", "冰雪", "风霜", "霜风", "雪满", "霜天", "霜华", "秋霜", "冰霜", "清霜", "雪里", "香雪", "积雪", "雪中", "似雪", "霜露"], "flower": ["落花", "梅花", "桃花", "飞花", "繁花", "黄花", "梨花", "繁英", "芳丛", "芳草", "花开", "花落", "桃李", "花枝", "花前", "花飞", "看花", "花影", "芳菲", "杏花", "杨花", "花下", "花时"], "bird": ["归鸟", "孤雁", "飞鸟", "寒鸦", "白鹭", "啼鸟", "青鸟", "鸿雁", "莺燕", "燕子", "流莺", "莺啼", "双燕", "莺声", "鸥鹭", "飞燕", "飞鸿", "雁声", "燕语", "莺语", "征鸿", "啼莺", "鸟啼", "惊鸿"], "boat": ["孤舟", "轻舟", "扁舟", "渔舟", "行舟", "兰舟", "归舟", "客舟", "舟楫", "画船", "片帆", "楼船", "船头", "征帆", "帆影", "孤帆", "小舟", "风帆", "归帆", "画舸", "轻帆", "舟人", "帆风", "维舟"], "bamboo": ["修竹", "翠竹", "疏竹", "青竹", "幽篁", "松竹", "竹林", "竹影", "丝竹", "竹外", "竹枝", "竹里", "竹叶", "竹篱", "竹间", "竹径", "水竹", "竹杖", "竹树", "竹声", "竹风", "竹西"], "cloud": ["白云", "浮云", "暮云", "寒云", "流云", "碧云", "青云", "烟云", "云影", "烟霞", "烟雨", "行云", "云深", "风云", "云中", "水云", "云飞", "云间", "风烟", "云外", "烟树", "彩云", "云雨", "云烟"], "pavilion": ["孤亭", "长亭", "小亭", "山亭", "水亭", "旗亭", "兰亭", "亭台", "高阁", "楼台", "高楼", "楼上", "小楼", "亭亭", "登楼", "瑶台", "红楼", "画楼", "楼头", "玉楼", "楼阁", "西楼", "楼前"], "star": ["星河", "疏星", "繁星", "寒星", "晨星", "星辰", "星斗", "双星", "星星", "明星", "星明", "天星", "零星", "星光", "星汉", "星稀", "星移"]};
+/* 单字同义替换（用于没有 2 字意象词的句子）；只收自然用法，剔除生僻字 */
+var HY_SINGLE={
+ '山':['峰','岭'],'水':['江','溪'],'柳':['杨'],'竹':['篁'],
+ '雁':['鸿'],'舟':['船'],'亭':['台'],'夜':['宵'],'江':['河']
+};
+function huayongBuildExact(){
+  var set={}, pools=PL.pool||{};
+  for(var n in pools){ var a=pools[n]||[]; for(var i=0;i<a.length;i++) set[a[i]]=1; }
+  return set;
+}
+var HY_EXACT=null;
+/* 主题贴合判定：含主题意象 key 或主题实义字 */
+function hyOnTheme(s, want, tc){
+  var ks=plKeys(s), k;
+  for(k in ks) if(want.indexOf(k)>=0) return true;
+  if(tc) for(var i=0;i<s.length;i++) if(tc[s.charAt(i)]) return true;
+  return false;
+}
+/* 对单句做化用；usedChars 为全诗已用字（含本句原字，替换后需重算） */
+function hyValid(out, want, tc, usedOthers){
+  // ① 必须是全新的句子（不是语料里任何一首的原句）
+  if(HY_EXACT[out]) return false;
+  // ② 必须仍贴题
+  if(!hyOnTheme(out,want,tc)) return false;
+  // ③ 必须全诗无重字（叠词放行）
+  var u2={};
+  for(var c=0;c<out.length;c++){
+    var ch=out.charAt(c);
+    if(c>0 && out.charAt(c-1)===ch) continue;
+    if(u2[ch]||usedOthers[ch]) return false;
+    u2[ch]=1;
+  }
+  return true;
+}
+function huayongLine(line, r, want, tc, usedOthers, isPlaceLine){
+  if(isPlaceLine) return line;             // 地名句不动
+  var best=null, bestScore=-1e9, at, gi, gj, out, ks, kk, sc;
+  // 路径一：意象词（2 字）替换——优先，意境最自然
+  var keys=Object.keys(HY_TABLE);
+  for(var ki=0;ki<keys.length;ki++){
+    var group=HY_TABLE[keys[ki]];
+    for(gi=0;gi<group.length;gi++){
+      var old=group[gi]; at=line.indexOf(old);
+      if(at<0) continue;
+      for(gj=0;gj<group.length;gj++){
+        var neu=group[gj];
+        if(neu===old) continue;
+        out=line.slice(0,at)+neu+line.slice(at+old.length);
+        if(!hyValid(out,want,tc,usedOthers)) continue;
+        sc=0; ks=plKeys(out);
+        for(kk in ks) if(want.indexOf(kk)>=0) sc+=4;   // 2字词替换加分
+        if(want.indexOf(keys[ki])>=0) sc+=4;           // 保持主题意象
+        sc+=r()*2;
+        if(sc>bestScore){bestScore=sc;best=out;}
+      }
+    }
+  }
+  // 路径二：单字意象替换（没有 2 字词可选时）
+  if(!best){
+    var skeys=Object.keys(HY_SINGLE);
+    for(var si=0;si<skeys.length;si++){
+      var ch=skeys[si], alts=HY_SINGLE[ch], pos=line.indexOf(ch);
+      if(pos<0) continue;
+      for(var ai=0;ai<alts.length;ai++){
+        var nc=alts[ai];
+        if(nc===ch) continue;
+        out=line.slice(0,pos)+nc+line.slice(pos+1);
+        if(!hyValid(out,want,tc,usedOthers)) continue;
+        sc=0; ks=plKeys(out);
+        for(kk in ks) if(want.indexOf(kk)>=0) sc+=3;
+        sc+=r()*1.5;
+        if(sc>bestScore){bestScore=sc;best=out;}
+      }
+    }
+  }
+  return best || line;
+}
+function huayongPoem(){
+  if(!state.poem || !state.poem.lines) return;
+  var poem=state.poem, formId=state.form;
+  var el=(typeof document!=='undefined')?document.getElementById('theme'):null;
+  var theme=el?el.value:'';
+  var want=(typeof themeImgs==='function')?themeImgs(theme):[];
+  var tc=state.themeChars||{};
+  var PH=window.__PLACE__;
+  var place=(PH&&typeof PH.placeOf==='function')?PH.placeOf(theme):null;
+  if(!HY_EXACT) HY_EXACT=huayongBuildExact();
+  var r=rng((state.nonce||0)*104729 + hash(theme+'|hy'));
+  var changed=false;
+  for(var i=0;i<poem.lines.length;i++){
+    var line=poem.lines[i];
+    // 词牌叠句位：与前句相同则跳过（保持叠句）
+    if(typeof dupSlot==='function' && dupSlot(formId,i) && poem.lines[i-1]===line) continue;
+    // 地名句不换
+    var isPlace=!!(place && PH.hit && PH.hit(place,line));
+    // 全诗其它句已用字
+    var usedOther={};
+    for(var j=0;j<poem.lines.length;j++){
+      if(j===i) continue;
+      var s2=poem.lines[j];
+      for(var z=0;z<s2.length;z++) usedOther[s2.charAt(z)]=1;
+    }
+    var out=huayongLine(line,r,want,tc,usedOther,isPlace);
+    if(out!==line){ poem.lines[i]=out; changed=true; }
+  }
+  if(changed){
+    state.seed=hash(poem.lines.join('')+poem.title);
+    if(typeof renderPoem==='function') renderPoem(poem);
+  }
+}
+function installHuayong(){
+  if(window.__HUAYONG__) return;
+  window.__HUAYONG__=true;
+  var original=generateOffline;
+  generateOffline=function(){
+    original.apply(this,arguments);
+    huayongPoem();
+  };
+}
+installHuayong();
+window.__HUAYONG_API__={apply:huayongPoem,exact:huayongBuildExact};
+/* ENH:HUAYONG-END */
+
+
 buildSelects();
 })();
 </script>
