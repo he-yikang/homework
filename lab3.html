@@ -123,17 +123,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 .paper-poem{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:12px;background:rgba(45,212,191,.03);font-family:'KaiTi','STKaiti',serif;font-size:15px;line-height:2;color:#e8e8f0;white-space:pre-wrap;min-height:96px}
 .paper-poem em{font-style:normal;color:#6f6f90}
 .paper-meta{font-size:11px;color:#8a8aa8;margin-top:8px;line-height:1.7}
-.block-lines{display:grid;gap:5px;margin-top:9px}
-.block-line{font-family:'KaiTi','STKaiti',serif;font-size:14px;color:#d8d8ea;border-left:2px solid transparent;padding:3px 9px;border-radius:5px}
-.block-line.on{border-left-color:var(--gold);background:rgba(232,192,125,.08);color:#ffe6b0}
-.block-cand{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:7px;background:rgba(255,255,255,.015);cursor:pointer;font-size:12px;line-height:1.7}
-.block-cand:hover{border-color:rgba(45,212,191,.45)}
-.block-cand input{margin-top:4px;accent-color:var(--teal)}
-.block-cand .txt{flex:1;color:#d8d8ea;font-family:'KaiTi','STKaiti',serif;font-size:14px}
-.block-cand .why{color:#6f6f90;font-size:11px}
-.block-log{margin-top:9px;max-height:130px;overflow:auto;font-size:11px;color:#8a8aa8;line-height:1.8;border-top:1px solid var(--line);padding-top:7px}
-.block-log b{color:var(--teal)}
-@media print{.paper-grid{break-inside:avoid}.paper-row,.block-cand input{display:none}}
+@media print{.paper-grid{break-inside:avoid}.paper-row{display:none}}
 /* PAPER:CSS-END */
 
 
@@ -246,7 +236,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
   <a href="homework3.html">作业 3</a>
   <a href="lab3.html" class="active">实验室 3</a>
   <span class="spacer"></span>
-  <a href="#studio">创作台</a><a href="#how">原理</a><a href="#party">情境诗会</a><a href="#blockLab">分块写作</a><a href="#provenance">来源赏析</a><a href="#collection" style="color:#e8c07d">📖 我的诗集</a>
+  <a href="#studio">创作台</a><a href="#how">原理</a><a href="#party">情境诗会</a><a href="#provenance">来源赏析</a><a href="#collection" style="color:#e8c07d">📖 我的诗集</a>
   <a href="https://github.com/he-yikang/homework" target="_blank" rel="noopener" style="color:#2dd4bf;border:1px solid rgba(45,212,191,.4);background:rgba(45,212,191,.10)">↗ GitHub 仓库</a>
 </nav>
 <div class="wrap" id="main-content">
@@ -361,14 +351,14 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
       <div class="tb-ref">
         <div class="tb-item">
           <div class="tb-h">第 30 章 · 人工智能诗人</div>
-          <p>「押韵容易，写出意味难」：形式（字数/句数/押韵，可逐项核对）与意境（意象连贯、情感、新意）要分开看；看图作诗先从画面提取对象与氛围；BIPro（ACL 2025）让模型生成后多轮修订，比一次成型更受偏好。</p>
-          <p style="color:#bbf7d0">↔ 本实验室：离线模式逐句精确对齐格律＝形式层；AI 模式按主题条件生成＝意境层；下面的「⑧ 叙事情境诗会」把人物/背景/场景作为生成条件，「⑨ 分块写作台」按 BIPro 式做逐句候选与精修。</p>
+          <p>「押韵容易，写出意味难」：形式（字数/句数/押韵，可逐项核对）与意境（意象连贯、情感、新意）要分开看；看图作诗先从画面提取对象与氛围。</p>
+          <p style="color:#bbf7d0">↔ 本实验室：离线模式逐句精确对齐格律＝形式层；AI 模式按主题条件生成＝意境层；下面的「⑧ 叙事情境诗会」把人物/背景/场景作为生成条件。</p>
           <a href="https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-30" target="_blank" rel="noopener">↗ 读讲义第 30 章</a>
         </div>
         <div class="tb-item">
           <div class="tb-h">第 10 / 11 章 · 基于知识与基于学习</div>
           <p>格律是<b style="color:#c4a4f8">人写死的规则</b>（第 10 章）：几句、每句几字，逐条可核对；意象搭配、情感选词却是从 18.9 万首真实诗词里<b style="color:#c4a4f8">统计出来的规律</b>（第 11 章）。两条路在本实验室是叠加的，不是二选一。</p>
-          <p style="color:#bbf7d0">↔ 本实验室：第 ⑥ 区「格律速查」由真实诗体库生成，点诗体即切换硬约束；离线生成则按语料统计做择优。第 ⑨ 区的评估把这两层拆开：形式可逐项核对，表达要看读者判断。</p>
+          <p style="color:#bbf7d0">↔ 本实验室：第 ⑥ 区「格律速查」由真实诗体库生成，点诗体即切换硬约束；离线生成则按语料统计做择优。第 ⑨ 区的「来源与系统性赏析」把这两层拆开：形式可逐项核对，表达要看读者判断。</p>
           <a href="https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-10" target="_blank" rel="noopener">↗ 读讲义第 10 章</a>
         </div>
       </div>
@@ -428,44 +418,17 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
     <div class="notice" style="margin-top:12px">诚实边界：本站<b style="color:#c4a4f8">没有《红楼梦》160 首原诗及专家评点语料</b>，人物口吻是关键词化的风格设定，不等于论文的人物角色条件；论文评测的 12 个模型、1920 首输出与 160 条情境均为原文数据，不代表本站实测。</div>
   </section>
 
-  <section class="panel" id="blockLab" style="max-width:1440px">
-    <h2>⑨ 分块写作台 <span style="font-size:11px;color:var(--gold);font-weight:400">对照 ACL 2025 · BIPro</span></h2>
-    <p class="tip" style="margin:0 0 12px">ACL 2025 的 BIPro 不让模型一口气写完：先把一句遮住，结合前后文重新生成候选，择优替换；整首诗出来后再逐句多轮精修。本站用真实词库 + 确定性规则把这条<b style="color:#c4a4f8">推理规模化</b>路径做成一个能实际改句子的写作台。</p>
-    <div class="paper-grid">
-      <div class="paper-card">
-        <h3>① 选一句来分块改写</h3>
-        <div class="paper-row"><label>当前诗</label><select id="blockLine"></select></div>
-        <div class="paper-row"><label>候选数量</label><select id="blockN"><option value="3">3 句</option><option value="5" selected>5 句</option><option value="8">8 句</option></select></div>
-        <div class="row no-print" style="margin:0">
-          <button class="btn sm" id="blockTake">⤓ 取第 ④ 区的诗</button>
-          <button class="btn sm primary" id="blockCand">🎲 生成候选句</button>
-          <button class="btn sm" id="blockReplace">⇄ 替换本句</button>
-          <button class="btn sm" id="blockAuto">⚙ 自动精修 3 轮</button>
-          <button class="btn sm" id="blockReset">↺ 还原</button>
-        </div>
-        <div class="block-log" id="blockLog">先从第 ④ 区取一首诗，或先在主诗台生成一首。</div>
-      </div>
-      <div class="paper-card">
-        <h3>② 当前作品与候选 <small>高亮行 = 正在分块遮挡的位置</small></h3>
-        <div class="block-lines" id="blockPoem"><span style="color:#6f6f90;font-size:12px">尚未载入作品。</span></div>
-        <div id="blockCands"></div>
-        <div class="paper-meta">上下文契合依据：候选句与前后句的共享意象、情感词命中、句尾呼应。论文口径下，BIPro 生成一首诗约 7000 tokens，直接生成约 50 tokens；本站是本地规则模拟，不调用 GLM-10B。</div>
-      </div>
-    </div>
-    <div class="notice" style="margin-top:12px">论文中 GLM-10B + BIPro 在人类评审的总均分 5.27、AR 5.22（原文报告值）；本站没有块生成模型与平水韵验证器，候选句来自真实词库重组，展示的是<b style="color:#c4a4f8">分块—评分—替换</b>的方法流程，不声称复现论文结果。</div>
-  </section>
   <!-- PAPER:HTML-END -->
 
   
   <!-- PROV:HTML-BEGIN -->
   <section class="panel" id="provenance" style="max-width:1440px">
-    <h2>⑩ 来源与系统性赏析 <span style="font-size:11px;color:var(--gold);font-weight:400">逐句出处 · 可解释赏析</span></h2>
+    <h2>⑨ 来源与系统性赏析 <span style="font-size:11px;color:var(--gold);font-weight:400">逐句出处 · 可解释赏析</span></h2>
     <p class="tip" style="margin:0 0 12px">生成完后，这里会逐句查回原诗：逐字命中标「引用」，只改一字的标「疑似化用」，规则生成或 AI 新写的标「无古典出处」。赏析不靠玄学打分，而是把<b style="color:#c4a4f8">题材、意象、情感词、章法、对举、句尾字</b>逐项摊开，让你自己判断好不好。</p>
     <div class="row no-print" style="margin:0">
       <select id="provPick" class="enh-in" style="width:auto;min-width:190px">
         <option value="main">第 ④ 区 · 主诗台的诗</option>
         <option value="party">第 ⑧ 区 · 情境诗会的诗</option>
-        <option value="block">第 ⑨ 区 · 分块写作台的诗</option>
       </select>
       <button class="btn sm primary" id="provRun">🔍 解析当前诗</button>
       <span class="eval-hint" id="provStatus">出处索引按需加载，首次点击会稍慢一点。</span>
@@ -477,7 +440,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
   <!-- 我的诗集 -->
   <section class="panel" id="collection" style="max-width:1440px">
-    <h2>⑪ 我的诗集 <span style="font-size:11px;color:var(--gold);font-weight:400" id="collCount">— 共 1 本 · 0 首</span></h2>
+    <h2>⑩ 我的诗集 <span style="font-size:11px;color:var(--gold);font-weight:400" id="collCount">— 共 1 本 · 0 首</span></h2>
     <p class="tip" style="margin:0 0 12px">可以创建<strong style="color:#e8e8f0">多本诗集</strong>（如「秋夜集」「七言集」），作品按当前选中的诗集收藏。数据保存在这台设备上。每本诗集可独立命名、写序言、导出打印或备份。</p>
     <div class="coll-toolbar no-print">
       <label style="font-size:12px;color:var(--dim);display:inline-flex;align-items:center;gap:6px;white-space:nowrap">当前诗集
@@ -1551,111 +1514,7 @@ $('partyToMain').addEventListener('click',function(){
   toast('已送入第 ④ 区，可继续复制或收藏');
 });
 
-/* ===== ⑨ 分块写作台 · BIPro 式 ===== */
-var BLOCK={poem:null,base:null,round:0,seed:0,history:[],cands:[]};
-function blockClone(p){return JSON.parse(JSON.stringify(p));}
-function blockLines(){return $('blockPoem');}
-function blockRenderLines(){
-  if(!BLOCK.poem){blockLines().innerHTML='<span style="color:#6f6f90;font-size:12px">尚未载入作品。</span>';return;}
-  var sel=$('blockLine'),cur=+(sel.value||0);
-  sel.innerHTML=BLOCK.poem.lines.map(function(l,i){return '<option value="'+i+'">'+(i+1)+'. '+esc(l)+'</option>';}).join('');
-  if(cur<sel.options.length)sel.value=cur;
-  blockLines().innerHTML=BLOCK.poem.lines.map(function(l,i){
-    return '<div class="block-line'+(+sel.value===i?' on':'')+'">'+esc(l)+'</div>';
-  }).join('');
-}
-function blockTake(){
-  var src=state.poem||PARTY_STATE.poem;
-  if(!src){toast('请先在第 ④ 区或第 ⑧ 区生成一首诗');return;}
-  BLOCK.poem=blockClone(src);BLOCK.base=blockClone(src);BLOCK.round=0;BLOCK.history=[];
-  BLOCK.seed=hash(BLOCK.poem.lines.join('')+'|block');
-  $('blockLog').innerHTML='已载入《'+esc(BLOCK.poem.title)+'》 · '+BLOCK.poem.lines.length+' 句 · 可逐句生成候选。';
-  blockRenderLines();blockRenderCands();
-}
-function blockCtxKeys(lines,idx){
-  var out=[],near=(lines[idx-1]||'')+(lines[idx+1]||'');
-  for(var k in IMG){for(var i=0;i<IMG[k].w.length;i++){if(near.indexOf(IMG[k].w[i])>=0){out.push(k);break;}}}
-  return out.slice(0,6);
-}
-function blockScore(line,lines,idx,mood,keys){
-  var near=(lines[idx-1]||'')+(lines[idx+1]||''),M=MOOD[mood]||MOOD.jing,s=0,shared=0;
-  keys.forEach(function(k){IMG[k].w.forEach(function(w){
-    if(line.indexOf(w)>=0){s+=1;if(near.indexOf(w)>=0){s+=2;shared++;}}
-  });});
-  M.v.concat(M.a,M.t).forEach(function(w){if(line.indexOf(w)>=0)s+=1;});
-  var tail=line.slice(-1);if(tail&&near.indexOf(tail)>=0)s+=1;
-  return {s:s,shared:shared};
-}
-function blockMakeCands(idx,count){
-  if(!BLOCK.poem)return [];
-  var lines=BLOCK.poem.lines,n=FORMS[BLOCK.poem.form].lens[idx],mood=BLOCK.poem.mood||state.mood;
-  var keys=(PARTY_STATE.keys.length?PARTY_STATE.keys:state.keys||[]).concat(blockCtxKeys(lines,idx)).slice(0,8);
-  var out=[],seen={};seen[lines.join(' ')]=1;
-  for(var i=0;i<count*4&&out.length<count;i++){
-    var r=rng(BLOCK.seed+idx*1009+i*37+state.nonce);
-    var c=genLine(n,mood,keys,(idx===2||idx===4)&&lines.length>=6,r);
-    if(c.length!==n)c=(c+'　　　　　').slice(0,n);
-    if(seen[c])continue;seen[c]=1;
-    var sc=blockScore(c,lines,idx,mood,keys);
-    out.push({line:c,score:sc.s,shared:sc.shared});
-  }
-  out.sort(function(a,b){return b.score-a.score;});
-  return out.slice(0,count);
-}
-function blockRenderCands(){
-  if(!BLOCK.cands.length){$('blockCands').innerHTML='<span style="color:#6f6f90;font-size:12px">点「生成候选句」，这里会列出结合前后文的备选句。</span>';return;}
-  $('blockCands').innerHTML=BLOCK.cands.map(function(c,i){
-    return '<label class="block-cand"><input type="radio" name="blockCand" value="'+i+'"'+(i===0?' checked':'')+'><span class="txt">'+esc(c.line)+'</span><span class="why">共享意象 '+c.shared+' · 契合 '+c.score+'</span></label>';
-  }).join('');
-}
-function blockLog(msg){$('blockLog').innerHTML=BLOCK.history.map(function(h){return '<div>第 <b>'+h.round+'</b> 轮 · 第 '+(h.idx+1)+' 句：<b>'+esc(h.from)+'</b> → '+esc(h.to)+'</div>';}).join('')+msg;blockLog._msg=msg;}
-function blockCand(){
-  if(!BLOCK.poem){toast('请先取一首诗');return;}
-  var idx=+$('blockLine').value,count=+$('blockN').value;
-  BLOCK.cands=blockMakeCands(idx,count);
-  blockRenderCands();
-  $('blockLog').textContent='第 '+(idx+1)+' 句已遮住：'+BLOCK.poem.lines[idx]+'；生成 '+BLOCK.cands.length+' 个结合前后文的候选。';
-}
-function blockReplace(){
-  if(!BLOCK.poem||!BLOCK.cands.length){toast('请先生成候选句');return;}
-  var checked=$('blockCands').querySelector('input[name="blockCand"]:checked');
-  if(!checked){toast('请选一个候选句');return;}
-  var idx=+$('blockLine').value,c=BLOCK.cands[+checked.value],old=BLOCK.poem.lines[idx];
-  BLOCK.poem.lines[idx]=c.line;BLOCK.history.push({round:BLOCK.round,idx:idx,from:old,to:c.line});
-  BLOCK.cands=[];blockRenderLines();blockRenderCands();blockLog('<div style="color:#2dd4bf">已替换为：'+esc(c.line)+'</div>');
-  toast('⇄ 已替换第 '+(idx+1)+' 句');
-}
-function blockBest(idx){
-  var cs=blockMakeCands(idx,+$('blockN').value);
-  return cs.length?cs[0]:null;
-}
-function blockAuto(){
-  if(!BLOCK.poem){toast('请先取一首诗');return;}
-  for(var r=1;r<=3;r++){
-    var changed=0;
-    for(var i=0;i<BLOCK.poem.lines.length;i++){
-      var best=blockBest(i),old=BLOCK.poem.lines[i];
-      if(best&&best.line!==old){BLOCK.poem.lines[i]=best.line;BLOCK.history.push({round:r,idx:i,from:old,to:best.line});changed++;}
-    }
-    if(!changed)break;
-  }
-  BLOCK.round=3;BLOCK.cands=[];blockRenderLines();blockRenderCands();
-  blockLog('<div style="color:#2dd4bf">3 轮逐句精修完成，共替换 '+BLOCK.history.length+' 句。</div>');
-  toast('⚙ 已完成 3 轮分块精修');
-}
-function blockReset(){
-  if(!BLOCK.base){toast('还没有可还原的作品');return;}
-  BLOCK.poem=blockClone(BLOCK.base);BLOCK.round=0;BLOCK.history=[];BLOCK.cands=[];
-  blockRenderLines();blockRenderCands();blockLog('<div style="color:#8a8aa8">已还原到载入时的版本。</div>');
-}
-$('blockTake').addEventListener('click',blockTake);
-$('blockCand').addEventListener('click',blockCand);
-$('blockReplace').addEventListener('click',blockReplace);
-$('blockAuto').addEventListener('click',blockAuto);
-$('blockReset').addEventListener('click',blockReset);
-$('blockLine').addEventListener('change',function(){blockRenderLines();BLOCK.cands=[];blockRenderCands();});
-if(state.poem)blockTake();
-globalThis.__LAB3_PAPERS__={party:PARTY_STATE,block:BLOCK,partyGenerate:partyGenerate,blockTake:blockTake,blockCand:blockCand,blockAuto:blockAuto};
+globalThis.__LAB3_PAPERS__={party:PARTY_STATE,partyGenerate:partyGenerate};
 /* PAPER:JS-END */
 
 
@@ -1706,8 +1565,7 @@ function provMatch(line){
 function provPoem(){
   var w=$('provPick').value;
   if(w==='party')return PARTY_STATE.poem;
-  if(w==='block')return BLOCK.poem||PARTY_STATE.poem;
-  return state.poem||PARTY_STATE.poem||BLOCK.poem;
+  return state.poem||PARTY_STATE.poem;
 }
 function provPhase(i,n){
   if(n<=2)return i===0?'起':'合';
@@ -2493,7 +2351,6 @@ var ITEMS=[
  {t:'📄 实验报告 / 挑战链接',u:'lab2.html#report',d:'扩展',k:'报告 导出 打印 Markdown 挑战 出题 分享'},
  {t:'✨ 星算诗台 · 第三篇交互项目',u:'lab3.html',d:'扩展',k:'诗 生成 格律 词牌 诗人 主题 情感 第三篇'},
  {t:'🎭 叙事情境诗会 · 按人物与场景写诗',u:'lab3.html#party',d:'扩展',k:'情境 叙事 人物 诗会 红楼 Honglou 论文 EMNLP'},
- {t:'🧱 分块写作台 · BIPro 式逐句精修',u:'lab3.html#blockLab',d:'扩展',k:'分块 BIPro 逐句 精修 候选 论文 ACL'},
  {t:'📜 来源与系统性赏析 · 逐句查原诗',u:'lab3.html#provenance',d:'扩展',k:'出处 引用 化用 赏析 意象 情感 章法 作者 诗题'},
  {t:'🏅 探索进度 · 跨页成就',u:'index.html#enh-achv',d:'扩展',k:'成就 徽章 进度 探索 导览'},
  {t:'↗ README · 扩展模块说明',u:'https://github.com/he-yikang/homework#enhance',d:'外链',k:'readme 扩展 说明 关联 仓库'},
@@ -2669,7 +2526,6 @@ var TOUR={
   {t:'星算诗台 · 创作台',d:'输入主题选诗体（28 种，含 22 种词牌曲牌），现场生成一首紧扣主题与情感的诗。',s:'#studio'},
   {t:'同一主题，五种情感',d:'静/愁/喜/壮/幽任意切换，看同一主题如何写出不同情绪；主题字与情感基准同时约束选句。',s:'#studio'},
   {t:'叙事情境诗会',d:'按 EMNLP 2026 的三段式上下文写诗：选人物口吻、眼前场景，再写下叙事背景，诗从情境里长出来。',s:'#party'},
-  {t:'分块写作台',d:'按 ACL 2025 BIPro 的做法遮住一句、结合前后文生成候选并逐句精修，把推理规模化变成可点的写作工具。',s:'#blockLab'},
   {t:'来源与系统性赏析',d:'逐句查回原诗：逐字引用、疑似化用、无出处分开标注，再从题材、意象、情感词、章法与句尾字逐项赏析。',s:'#provenance'}]},
  'atlas.html':{next:null,steps:[
   {t:'课程知识地图',d:'把几次作业串成一条概念链，点节点可以直接跳到对应实验室的具体控件。',s:'#map'},
