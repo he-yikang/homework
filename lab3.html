@@ -127,6 +127,10 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 /* PAPER:CSS-END */
 
 
+
+
+
+
 /* PROV:CSS-BEGIN */
 .prov-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
 @media(max-width:980px){.prov-grid{grid-template-columns:1fr}}
@@ -358,7 +362,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
         <div class="tb-item">
           <div class="tb-h">第 10 / 11 章 · 基于知识与基于学习</div>
           <p>格律是<b style="color:#c4a4f8">人写死的规则</b>（第 10 章）：几句、每句几字，逐条可核对；意象搭配、情感选词却是从 18.9 万首真实诗词里<b style="color:#c4a4f8">统计出来的规律</b>（第 11 章）。两条路在本实验室是叠加的，不是二选一。</p>
-          <p style="color:#bbf7d0">↔ 本实验室：第 ⑥ 区「格律速查」由真实诗体库生成，点诗体即切换硬约束；离线生成则按语料统计做择优。第 ⑨ 区的「来源与系统性赏析」把这两层拆开：形式可逐项核对，表达要看读者判断。</p>
+          <p style="color:#bbf7d0">↔ 本实验室：第 ⑥ 区「格律速查」由真实诗体库生成，点诗体即切换硬约束；离线生成则按语料统计做择优。第 ⑨ 区的「来源与赏析」把这两层拆开：形式可逐项核对，表达要看读者判断。</p>
           <a href="https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-10" target="_blank" rel="noopener">↗ 读讲义第 10 章</a>
         </div>
       </div>
@@ -421,10 +425,14 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
   <!-- PAPER:HTML-END -->
 
   
+  
+  
+  
+  
   <!-- PROV:HTML-BEGIN -->
   <section class="panel" id="provenance" style="max-width:1440px">
-    <h2>⑨ 来源与系统性赏析 <span style="font-size:11px;color:var(--gold);font-weight:400">逐句出处 · 可解释赏析</span></h2>
-    <p class="tip" style="margin:0 0 12px">生成完后，这里会逐句查回原诗：逐字命中标「引用」，只改一字的标「疑似化用」，规则生成或 AI 新写的标「无古典出处」。赏析不靠玄学打分，而是把<b style="color:#c4a4f8">题材、意象、情感词、章法、对举、句尾字</b>逐项摊开，让你自己判断好不好。</p>
+    <h2>⑨ 来源与赏析 <span style="font-size:11px;color:var(--gold);font-weight:400">逐句出处 · 可解释赏析</span></h2>
+    <p class="tip" style="margin:0 0 12px">生成完后，这里会逐句查回原诗：逐字命中标「引用」，只改一字的标「化用」，规则生成或 AI 新写的标「无古典出处」。赏析不靠玄学打分，而是把<b style="color:#c4a4f8">题材、意象、情感词、章法、对举、句尾字</b>逐项摊开，让你自己判断好不好。</p>
     <div class="row no-print" style="margin:0">
       <select id="provPick" class="enh-in" style="width:auto;min-width:190px">
         <option value="main">第 ④ 区 · 主诗台的诗</option>
@@ -434,7 +442,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
       <span class="eval-hint" id="provStatus">出处索引按需加载，首次点击会稍慢一点。</span>
     </div>
     <div class="prov-grid" id="provOut"><span style="color:#6f6f90;font-size:12px">先生成一首诗，再点「解析当前诗」。</span></div>
-    <div class="notice" style="margin-top:12px">边界说明：本站只做<b style="color:#c4a4f8">逐字匹配与改 1 字的近似匹配</b>，不推断深层典故；「疑似化用」只表示文字高度接近，不代表作者确有取法意图。句尾字统计不是平水韵 106 部判定，对举观察也不是严格对仗校验。出处索引来自 18.9 万首真实古诗词语料，共 22,959 句可回溯。</div>
+    <div class="notice" style="margin-top:12px">边界说明：本站只做<b style="color:#c4a4f8">逐字匹配与改 1 字的近似匹配</b>，不推断深层典故；「化用」只表示文字高度接近，不代表作者确有取法意图。句尾字统计不是平水韵 106 部判定，对举观察也不是严格对仗校验。出处索引来自 18.9 万首真实古诗词语料，共 22,959 句可回溯。</div>
   </section>
   <!-- PROV:HTML-END -->
 
@@ -1518,8 +1526,12 @@ globalThis.__LAB3_PAPERS__={party:PARTY_STATE,partyGenerate:partyGenerate};
 /* PAPER:JS-END */
 
 
+
+
+
+
 /* PROV:JS-BEGIN */
-/* ===== 逐句出处 + 系统性赏析 ===== */
+/* ===== 逐句出处 + 赏析 ===== */
 var PROV={loaded:false,loading:false,src:null,idx:null,queue:[]};
 function provLoad(cb){
   if(PROV.loaded){cb();return;}
@@ -1565,7 +1577,8 @@ function provMatch(line){
 function provPoem(){
   var w=$('provPick').value;
   if(w==='party')return PARTY_STATE.poem;
-  return state.poem||PARTY_STATE.poem;
+  if(w==='block')return BLOCK.poem||PARTY_STATE.poem;
+  return state.poem||PARTY_STATE.poem||BLOCK.poem;
 }
 function provPhase(i,n){
   if(n<=2)return i===0?'起':'合';
@@ -1615,19 +1628,110 @@ function provSourceHTML(m){
   var t=esc(m[0]),a=esc(m[1]),d=esc(m[2]||''),u=m[4];
   return (d?d+' · ':'')+'《'+t+'》 '+a+(u?' · <a href="'+esc(u)+'" target="_blank" rel="noopener">原文 ↗</a>':'');
 }
+
+/* ===== 细读：基于本诗数据生成连贯分析，而非罗列统计 ===== */
+function provInsight(a){
+  var lines=a.items.map(function(it){return it.line;}), n=lines.length;
+  if(!n) return [];
+  var imgs=Object.keys(a.img).sort(function(x,y){return a.img[y]-a.img[x];});
+  var imgNames=imgs.map(function(k){return IMG[k].n;});
+  var main=imgNames.slice(0,3).join('、')||'常见实景';
+  var out=[];
+  /* ① 起句：它定了什么调 */
+  var first=lines[0], fk=plKeys(first), fhit=[];
+  for(var k in fk) if(IMG[fk[k]]) fhit.push(IMG[fk[k]].n);
+  var fSpace=SPACE.filter(function(w){return first.indexOf(w)>=0;});
+  var fTime=TIME.filter(function(w){return first.indexOf(w)>=0;});
+  var s1='开篇「'+first+'」';
+  if(fhit.length) s1+='以「'+fhit.join('、')+'」起笔';
+  else if(fSpace.length) s1+='先摆出「'+fSpace.join('、')+'」的空间';
+  else if(fTime.length) s1+='先点明「'+fTime.join('、')+'」的时间';
+  else s1+='直接入题';
+    s1+='，'+(fhit.length?'先把画面立住，':(fSpace.length||fTime.length?'先交代时地，':'以情领起，'))+'随后各句围绕它展开。';
+  out.push({k:'起句',t:s1});
+  /* ② 意象脉络：把意象按其出现顺序串成线 */
+  var seq=[];
+  for(var i=0;i<n;i++){
+    var hit='';
+    for(var ik=0;ik<imgs.length;ik++){
+      var kk=imgs[ik], found=false;
+      for(var j=0;j<IMG[kk].w.length;j++) if(lines[i].indexOf(IMG[kk].w[j])>=0){found=true;break;}
+      if(found){hit=IMG[kk].n;break;}
+    }
+    if(hit) seq.push((i+1)+'.'+hit);
+  }
+  var s2=imgs.length>1?('意象以 '+main+' 为主。'):('意象集中在「'+main+'」。');
+  if(seq.length>=2) s2+='按句看依次落在「'+seq.join(' → ')+'」，'+
+    (seq.length>=n*0.7?'几乎句句有景，走的是以景贯串的路子；':'景与情交替，留出呼吸；');
+  else if(imgs.length) s2+='景语集中在一两处，其余靠语气和虚词托住，读来偏清淡。';
+  else {
+    // 内置词表没命中时，从 w2 高频词里找句中的实景词，避免说"未命中"
+    var real=[];
+    lines.forEach(function(L2){ for(var q=0;q+1<L2.length;q++){var w=L2.slice(q,q+2);
+      if(PL.w2&&PL.w2.indexOf(w)>=0&&real.indexOf(w)<0) real.push(w); }});
+    s2+=real.length?('虽未落入内置 12 类，但句中有「'+real.slice(0,4).join('、')+'」等实景词，取景仍具体。'):'景语不多，偏写意。';
+  }
+  out.push({k:'意象脉络',t:s2});
+  /* ③ 章法承接：起承转合具体怎么接 */
+  var last=lines[n-1], mid=lines[Math.floor(n/2)];
+  var turnLine=n>=3?lines[n-2]:mid;
+  var s3='章法上，';
+  if(n===4) s3+='首句起、次句承，第三句「'+turnLine+'」转开一笔，末句「'+last+'」收住；';
+  else if(n===2) s3+='两句一呼一应，前句铺陈、后句点题；';
+  else s3+='前段铺陈（'+lines[0]+'），中段「'+mid+'」承接，后段「'+turnLine+'」转，末句「'+last+'」合；';
+  var ant=a.antithesis.length?a.antithesis[0]:'';
+  if(ant) s3+='其中「'+ant+'」形成对举，把两句钉在一起，读起来有张力。';
+  else s3+='相邻句没有明显的对举词，靠意象递进而非对称取胜。';
+  out.push({k:'章法',t:s3});
+  /* ④ 结句：落在什么上，余味在哪 */
+  var hk=plKeys(last), hhit=[];
+  for(var h in hk) if(IMG[hk[h]]) hhit.push(IMG[hk[h]].n);
+  var tail=a.tails[n-1];
+  var s4='结句「'+last+'」';
+  if(hhit.length) s4+='收在「'+hhit.join('、')+'」上，把前面的铺陈拢到一个具体物象里';
+  else s4+='没有再举新景，而是把情绪压在一句里';
+  s4+='，句尾用「'+tail+'」字。'+
+    (n>=4?'偶数句尾 '+a.tails.filter(function(_,i){return i%2===1;}).join('、')+' 读来'+
+      (a.tails.filter(function(_,i){return i%2===1;}).length>1?'有回环之感。':'较疏朗。'):'短章不求多转，收得干净。');
+  out.push({k:'结句',t:s4});
+  /* ⑤ 情感走向：从词到调 */
+  var mw=Object.keys(a.moodWords);
+  var s5='情感上，基调是「'+a.M.n+'」';
+  if(mw.length) s5+='，字面有「'+mw.slice(0,4).join('、')+'」这类情感词显性地托住';
+  else s5+='，全诗没有直白的情绪词，情绪是从景里渗出来的';
+  if(a.verbs&&Object.keys(a.verbs).length) s5+='；动态词「'+Object.keys(a.verbs).slice(0,3).join('、')+'」让画面动起来，不至于静止。';
+  else s5+='；动词少，画面偏静态，像一幅定格的画。';
+  out.push({k:'情感',t:s5});
+  /* ⑥ 老实说可斟酌处：基于数据，不空夸 */
+  var notes=[];
+  var dupTail={};
+  a.tails.forEach(function(t){dupTail[t]=(dupTail[t]||0)+1;});
+  for(var d in dupTail) if(dupTail[d]>1) notes.push('句尾「'+d+'」出现 '+dupTail[d]+' 次，读来略重复');
+  if(imgs.length>0&&a.img[imgs[0]]>=3) notes.push('「'+IMG[imgs[0]].n+'」出现 '+a.img[imgs[0]]+' 次，是全篇主意象，若想更含蓄可减一次');
+  if(a.stat.quote>=n*0.6) notes.push('多数句子能逐字回溯到原诗，化用痕迹偏重，可再改几处字面');
+  if(!a.antithesis.length&&n>=4) notes.push('中二联没有对举，若求工稳可让三四句词性相对');
+  out.push({k:'可斟酌',t:notes.length?notes.join('；')+'。':'从字面证据看没有明显重复或失衡；语感上的取舍仍要自己读。'});
+  /* ⑦ 出处与取法 */
+  var s7='出处上，'+a.stat.quote+' 句逐字可回溯'+((a.stat.near)?('、'+a.stat.near+' 句是改字化用'):'')+'。'+
+    (a.stat.quote+a.stat.near>=n*0.5?'这首诗与古典句子的字面联系较紧，更像把名句重新组织成新章；':'多数句子是重新组织的，古典只是素材之一；')+
+    '本站只做文字比对，不能据此断言作者确有取法意图。';
+  out.push({k:'出处',t:s7});
+  return out;
+}
+
 function provRender(a){
   var p=a.p,total=a.items.length;
   var h='';
-  h+='<div class="prov-card"><h3>① 逐句出处 <small>引用 / 疑似化用 / 无出处</small></h3>';
+  h+='<div class="prov-card"><h3>① 逐句出处 <small>引用 / 化用 / 无出处</small></h3>';
   a.items.forEach(function(it){
     var badge=it.m.kind==='quote'?'<span class="prov-badge quote">逐字引用</span>'
-      :(it.m.kind==='near'?'<span class="prov-badge near">疑似化用 · 改 1 字</span>':'<span class="prov-badge none">无古典出处</span>');
+      :(it.m.kind==='near'?'<span class="prov-badge near">化用 · 改 1 字</span>':'<span class="prov-badge none">无古典出处</span>');
     var src=it.m.kind==='none'?'规则 / AI 新写，未命中真实句库'
       :(it.m.kind==='near'?'近似句：'+esc(it.m.unit)+'<br>来源：'+provSourceHTML(it.m.meta):provSourceHTML(it.m.meta));
     h+='<div class="prov-line"><div class="pl-t">'+badge+esc(it.line)+'</div>'
       +'<div class="pl-h">'+it.phase+' · 第 '+(it.i+1)+' 句 · '+src+'</div></div>';
   });
-  h+='<div class="prov-note">逐字引用 '+a.stat.quote+' 句 · 疑似化用 '+a.stat.near+' 句 · 无出处 '+a.stat.none+' 句（合计 '+total+'）。</div></div>';
+  h+='<div class="prov-note">逐字引用 '+a.stat.quote+' 句 · 化用 '+a.stat.near+' 句 · 无出处 '+a.stat.none+' 句（合计 '+total+'）。</div></div>';
 
   h+='<div class="prov-card"><h3>② 来源汇总 <small>按取用次数</small></h3>';
   if(!a.sources.length)h+='<div class="prov-kv">没有命中可回溯的真实句；这首更接近规则重组或 AI 新写。</div>';
@@ -1661,6 +1765,12 @@ function provRender(a){
   h+='<div class="prov-kv" style="margin-top:10px"><b>综合判读</b>：'+esc(verdict)+'</div>';
   h+='<div class="prov-note">章法标签按句数均分，只是阅读提示；句尾字统计不作平水韵判定，对举观察也不替代严格对仗校验。</div></div>';
 
+  /* ⑤ 细读：真正分析这首诗 */
+  h+='<div class="prov-card" style="grid-column:1/-1"><h3>⑤ 细读 <small>逐句读下来，讲清它怎么写</small></h3>';
+  provInsight(a).forEach(function(x){
+    h+='<div class="prov-line"><div class="pl-t" style="color:var(--gold);font-size:12px">'+esc(x.k)+'</div><div class="pl-h" style="font-size:12px;color:#d8d8ea;line-height:1.9">'+esc(x.t)+'</div></div>';
+  });
+  h+='</div>';
   $('provOut').innerHTML=h;
 }
 function provRun(){
@@ -1669,7 +1779,7 @@ function provRun(){
   provLoad(function(){provRender(provAnalyze(p));});
 }
 $('provRun').addEventListener('click',provRun);
-globalThis.__LAB3_PROV__={analyze:provAnalyze,match:provMatch,render:provRender,run:provRun,load:provLoad,
+globalThis.__LAB3_PROV__={analyze:provAnalyze,insight:provInsight,match:provMatch,render:provRender,run:provRun,load:provLoad,
   get:function(){return PROV;}};
 /* PROV:JS-END */
 
@@ -2192,6 +2302,8 @@ window.__DUP__={bad:dupBad,slot:dupSlot,chars:formChars,clean:plCandidateClean,f
    每句古诗原句里的意象词换成同类词，使「明月松间照」→「孤月松间照」。
    只有替换后【不是语料原句 + 全诗仍无重字 + 仍贴题 + 地名句不换】才接受。 */
 var HY_TABLE = {"moon": ["明月", "孤月", "皓月", "凉月", "残月", "秋月", "寒月", "夜月", "月色", "月华", "月明", "风月", "月下", "月上", "新月", "月照", "月中", "月满", "月落", "花月", "山月"], "mountain": ["青山", "远山", "空山", "孤峰", "层峦", "秋山", "寒山", "山色", "山影", "云山", "江山", "山中", "南山", "山川", "西山", "关山", "山下", "湖山", "家山", "春山", "东山", "山林", "溪山", "山头"], "water": ["江水", "流水", "秋水", "寒江", "碧波", "烟波", "清流", "远水", "春水", "溪水", "江上", "江湖", "山水", "烟水", "湖上", "山河", "流光", "江头", "东流", "水流"], "willow": ["垂柳", "杨柳", "疏柳", "青柳", "柳岸", "柳丝", "柳色", "烟柳", "柳影", "垂杨", "绿杨", "柳絮", "柳外", "柳阴", "柳条", "花柳", "柳枝", "细柳", "杨枝", "衰柳", "柳边", "柳梢", "柳风", "白杨"], "snow": ["飞雪", "白雪", "残雪", "暮雪", "寒雪", "霜雪", "风雪", "落雪", "雪色", "冰雪", "风霜", "霜风", "雪满", "霜天", "霜华", "秋霜", "冰霜", "清霜", "雪里", "香雪", "积雪", "雪中", "似雪", "霜露"], "flower": ["落花", "梅花", "桃花", "飞花", "繁花", "黄花", "梨花", "繁英", "芳丛", "芳草", "花开", "花落", "桃李", "花枝", "花前", "花飞", "看花", "花影", "芳菲", "杏花", "杨花", "花下", "花时"], "bird": ["归鸟", "孤雁", "飞鸟", "寒鸦", "白鹭", "啼鸟", "青鸟", "鸿雁", "莺燕", "燕子", "流莺", "莺啼", "双燕", "莺声", "鸥鹭", "飞燕", "飞鸿", "雁声", "燕语", "莺语", "征鸿", "啼莺", "鸟啼", "惊鸿"], "boat": ["孤舟", "轻舟", "扁舟", "渔舟", "行舟", "兰舟", "归舟", "客舟", "舟楫", "画船", "片帆", "楼船", "船头", "征帆", "帆影", "孤帆", "小舟", "风帆", "归帆", "画舸", "轻帆", "舟人", "帆风", "维舟"], "bamboo": ["修竹", "翠竹", "疏竹", "青竹", "幽篁", "松竹", "竹林", "竹影", "丝竹", "竹外", "竹枝", "竹里", "竹叶", "竹篱", "竹间", "竹径", "水竹", "竹杖", "竹树", "竹声", "竹风", "竹西"], "cloud": ["白云", "浮云", "暮云", "寒云", "流云", "碧云", "青云", "烟云", "云影", "烟霞", "烟雨", "行云", "云深", "风云", "云中", "水云", "云飞", "云间", "风烟", "云外", "烟树", "彩云", "云雨", "云烟"], "pavilion": ["孤亭", "长亭", "小亭", "山亭", "水亭", "旗亭", "兰亭", "亭台", "高阁", "楼台", "高楼", "楼上", "小楼", "亭亭", "登楼", "瑶台", "红楼", "画楼", "楼头", "玉楼", "楼阁", "西楼", "楼前"], "star": ["星河", "疏星", "繁星", "寒星", "晨星", "星辰", "星斗", "双星", "星星", "明星", "星明", "天星", "零星", "星光", "星汉", "星稀", "星移"]};
+/* 词族：共享尾字的同类二字词（来自全量 172 万二字词，按频次取前 24） */
+var HY_FAM = {"云": ["白云", "浮云", "碧云", "青云", "暮云", "行云", "风云", "山云", "孤云", "断云", "朝云", "春云", "烟云", "寒云", "乱云", "秋云"], "月": ["明月", "风月", "夜月", "残月", "新月", "秋月", "花月", "山月", "凉月", "上月", "淡月", "斜月", "皓月", "江月", "霜月", "烟月"], "山": ["青山", "江山", "南山", "西山", "关山", "空山", "云山", "远山", "湖山", "春山", "东山", "溪山", "孤山", "乱山", "北山", "小山"], "花": ["落花", "飞花", "春花", "庭花", "残花", "风花", "山花", "柳花", "烟花", "雪花", "上花", "野花", "寒花", "秋花", "幽花"], "柳": ["垂柳", "花柳", "烟柳", "细柳", "疏柳", "高柳", "岸柳", "上柳", "风柳", "新柳", "前柳", "门柳", "翠柳", "外柳", "残柳", "古柳"], "舟": ["孤舟", "归舟", "渔舟", "轻舟", "行舟", "小舟", "上舟", "湖舟", "浮舟", "夜舟", "里舟", "飞舟", "溪舟", "岸舟", "江舟", "空舟"], "雁": ["归雁", "白雁", "孤雁", "新雁", "落雁", "断雁", "飞雁", "寒雁", "秋雁", "南雁", "北雁", "空雁", "云雁", "行雁", "风雁", "春雁"], "亭": ["长亭", "新亭", "江亭", "小亭", "山亭", "孤亭", "风亭", "云亭", "湖亭", "西亭", "高亭", "野亭", "荒亭", "溪亭", "空亭"], "风": ["东风", "春风", "西风", "秋风", "清风", "晚风", "北风", "微风", "花风", "晓风", "凉风", "南风", "长风", "霜风", "江风", "高风"], "雨": ["风雨", "细雨", "烟雨", "夜雨", "春雨", "微雨", "疏雨", "暮雨", "秋雨", "花雨", "云雨", "山雨", "小雨", "新雨", "寒雨", "飞雨"], "星": ["疏星", "明星", "落星", "繁星", "残星", "晓星", "寒星", "春星", "上星", "夜星", "台星", "飞星", "微星", "秋星", "小星"], "竹": ["修竹", "翠竹", "风竹", "花竹", "深竹", "疏竹", "新竹", "孤竹", "青竹", "窗竹", "寒竹", "野竹", "庭竹", "前竹", "外竹", "上竹"], "江": ["长江", "春江", "西江", "清江", "秋江", "空江", "寒江", "落江", "里江", "南江", "北江", "月江", "断江", "暮江", "下江", "上江"], "溪": ["清溪", "青溪", "前溪", "花溪", "南溪", "西溪", "小溪", "碧溪", "云溪", "寒溪", "东溪", "山溪", "竹溪", "深溪", "月溪"], "树": ["烟树", "高树", "云树", "碧树", "庭树", "远树", "花树", "古树", "春树", "江树", "竹树", "深树", "秋树", "前树", "柳树"], "林": ["山林", "上林", "竹林", "疏林", "东林", "空林", "云林", "深林", "青林", "长林", "霜林", "寒林", "高林", "西林", "树林", "风林"], "霜": ["风霜", "秋霜", "清霜", "雪霜", "新霜", "飞霜", "晓霜", "繁霜", "微霜", "星霜", "寒霜", "夜霜", "上霜", "落霜", "月霜", "庭霜"], "雪": ["白雪", "风雪", "残雪", "霜雪", "飞雪", "山雪", "春雪", "花雪", "夜雪", "上雪", "寒雪", "暮雪", "微雪", "前雪", "深雪", "秋雪"], "枝": ["花枝", "南枝", "柳枝", "竹枝", "高枝", "树枝", "繁枝", "疏枝", "风枝", "寒枝", "北枝", "空枝", "残枝", "霜枝", "新枝", "青枝"], "桥": ["小桥", "溪桥", "断桥", "长桥", "野桥", "星桥", "柳桥", "斜桥", "里桥", "山桥", "花桥", "浮桥", "月桥", "飞桥", "江桥"], "岸": ["柳岸", "断岸", "江岸", "南岸", "古岸", "野岸", "高岸", "远岸", "西岸", "花岸", "溪岸", "北岸", "东岸", "春岸", "湖岸", "风岸"], "汀": ["寒汀", "烟汀", "前汀", "花汀", "长汀", "远汀", "渔汀", "柳汀", "下汀", "晚汀", "江汀", "南汀", "秋汀", "云汀", "小汀", "上汀"], "洲": ["汀洲", "长洲", "花洲", "中洲", "西洲", "江洲", "荒洲", "空洲", "春洲", "远洲", "南洲", "前洲", "落洲", "柳洲", "上洲", "竹洲"], "村": ["前村", "江村", "孤村", "荒村", "烟村", "花村", "山村", "渔村", "南村", "远村", "西村", "深村", "上村", "北村", "东村"], "城": ["江城", "孤城", "长城", "山城", "高城", "春城", "荒城", "东城", "古城", "台城", "空城", "西城", "碧城", "南城", "青城", "寒城"], "关": ["江关", "门关", "里关", "云关", "落关", "北关", "月关", "花关", "上关", "断关", "西关", "南关", "东关", "城关", "雪关"], "路": ["归路", "行路", "山路", "云路", "前路", "南路", "江路", "上路", "台路", "溪路", "下路", "中路", "长路", "桥路", "西路", "城路"], "门": ["青门", "长门", "东门", "白门", "关门", "高门", "云门", "雁门", "空门", "山门", "北门", "城门", "西门", "江门", "小门", "花门"], "窗": ["小窗", "西窗", "北窗", "寒窗", "夜窗", "南窗", "明窗", "幽窗", "云窗", "碧窗", "竹窗", "晓窗", "东窗", "疏窗", "秋窗", "山窗"], "帘": ["疏帘", "风帘", "翠帘", "青帘", "下帘", "垂帘", "上帘", "小帘", "花帘", "空帘", "月帘", "寒帘", "明帘", "轻帘", "深帘", "飞帘"], "阶": ["空阶", "下阶", "庭阶", "云阶", "上阶", "台阶", "幽阶", "落阶", "花阶", "荒阶", "寒阶", "前阶", "霜阶", "碧阶", "秋阶", "凉阶"], "庭": ["空庭", "中庭", "后庭", "小庭", "门庭", "花庭", "风庭", "阶庭", "深庭", "前庭", "明庭", "荒庭", "下庭", "秋庭", "寒庭", "凉庭"], "阁": ["高阁", "小阁", "东阁", "飞阁", "台阁", "云阁", "山阁", "江阁", "烟阁", "翠阁", "暖阁", "西阁", "竹阁", "深阁", "帘阁"], "台": ["高台", "亭台", "云台", "荒台", "夜台", "春台", "古台", "上台", "花台", "西台", "中台", "风台", "霜台", "南台", "孤台", "行台"], "波": ["烟波", "风波", "微波", "清波", "春波", "秋波", "碧波", "江波", "湖波", "帘波", "庭波", "寒波", "白波", "月波", "凉波", "荒波"], "烟": ["风烟", "云烟", "寒烟", "轻烟", "淡烟", "暮烟", "湖烟", "荒烟", "晚烟", "江烟", "柳烟", "山烟", "冷烟", "翠烟", "青烟", "春烟"], "霞": ["烟霞", "云霞", "落霞", "明霞", "朝霞", "残霞", "晚霞", "断霞", "青霞", "暮霞", "飞霞", "城霞", "晓霞", "碧霞", "轻霞", "翠霞"], "露": ["风露", "白露", "清露", "霜露", "花露", "朝露", "晓露", "秋露", "凉露", "寒露", "微露", "月露", "冷露", "上露", "垂露", "春露"], "禽": ["翠禽", "幽禽", "青禽", "山禽", "春禽", "野禽", "飞禽", "归禽", "霜禽", "新禽", "寒禽", "暮禽", "孤禽", "细禽", "中禽", "微禽"], "帆": ["孤帆", "风帆", "归帆", "轻帆", "云帆", "落帆", "江帆", "春帆", "飞帆", "乱帆", "暮帆", "远帆", "高帆", "烟帆", "秋帆", "里帆"]};
 /* 单字同义替换（用于没有 2 字意象词的句子）；只收自然用法，剔除生僻字 */
 var HY_SINGLE={
  '山':['峰','岭'],'水':['江','溪'],'柳':['杨'],'竹':['篁'],
@@ -2267,6 +2379,26 @@ function huayongLine(line, r, want, tc, usedOthers, isPlaceLine){
       }
     }
   }
+  // 路径三：词族替换（共享尾字 = 同类名词，覆盖前面两条没命中的句子）
+  if(!best){
+    var famKeys=Object.keys(HY_FAM);
+    for(var i=0;i+1<line.length;i++){
+      var w=line.slice(i,i+2), tail=w.charAt(1), fam=HY_FAM[tail];
+      if(!fam) continue;
+      for(var fi=0;fi<fam.length;fi++){
+        var nw=fam[fi];
+        if(nw===w || nw.charAt(1)!==tail) continue;
+        if(w===''+nw) continue;
+        var o3=line.slice(0,i)+nw+line.slice(i+2);
+        if(o3.length!==line.length||!hyValid(o3,want,tc,usedOthers)) continue;
+        var sc3=0,ks3=plKeys(o3),kk3;
+        for(kk3 in ks3) if(want.indexOf(kk3)>=0) sc3+=3;
+        if(want.indexOf(tail)>=0) sc3+=2;
+        sc3+=r()*1.2;
+        if(sc3>bestScore){bestScore=sc3;best=o3;}
+      }
+    }
+  }
   return best || line;
 }
 function huayongPoem(){
@@ -2316,6 +2448,8 @@ window.__HUAYONG_API__={apply:huayongPoem,exact:huayongBuildExact};
 /* ENH:HUAYONG-END */
 
 
+
+
 buildSelects();
 })();
 </script>
@@ -2351,7 +2485,7 @@ var ITEMS=[
  {t:'📄 实验报告 / 挑战链接',u:'lab2.html#report',d:'扩展',k:'报告 导出 打印 Markdown 挑战 出题 分享'},
  {t:'✨ 星算诗台 · 第三篇交互项目',u:'lab3.html',d:'扩展',k:'诗 生成 格律 词牌 诗人 主题 情感 第三篇'},
  {t:'🎭 叙事情境诗会 · 按人物与场景写诗',u:'lab3.html#party',d:'扩展',k:'情境 叙事 人物 诗会 红楼 Honglou 论文 EMNLP'},
- {t:'📜 来源与系统性赏析 · 逐句查原诗',u:'lab3.html#provenance',d:'扩展',k:'出处 引用 化用 赏析 意象 情感 章法 作者 诗题'},
+ {t:'📜 来源与赏析 · 逐句查原诗',u:'lab3.html#provenance',d:'扩展',k:'出处 引用 化用 赏析 意象 情感 章法 作者 诗题'},
  {t:'🏅 探索进度 · 跨页成就',u:'index.html#enh-achv',d:'扩展',k:'成就 徽章 进度 探索 导览'},
  {t:'↗ README · 扩展模块说明',u:'https://github.com/he-yikang/homework#enhance',d:'外链',k:'readme 扩展 说明 关联 仓库'},
 /* /ENH:CMD */
@@ -2526,7 +2660,7 @@ var TOUR={
   {t:'星算诗台 · 创作台',d:'输入主题选诗体（28 种，含 22 种词牌曲牌），现场生成一首紧扣主题与情感的诗。',s:'#studio'},
   {t:'同一主题，五种情感',d:'静/愁/喜/壮/幽任意切换，看同一主题如何写出不同情绪；主题字与情感基准同时约束选句。',s:'#studio'},
   {t:'叙事情境诗会',d:'按 EMNLP 2026 的三段式上下文写诗：选人物口吻、眼前场景，再写下叙事背景，诗从情境里长出来。',s:'#party'},
-  {t:'来源与系统性赏析',d:'逐句查回原诗：逐字引用、疑似化用、无出处分开标注，再从题材、意象、情感词、章法与句尾字逐项赏析。',s:'#provenance'}]},
+  {t:'来源与赏析',d:'逐句查回原诗：逐字引用、化用、无出处分开标注，再从题材、意象、情感词、章法与句尾字逐项赏析。',s:'#provenance'}]},
  'atlas.html':{next:null,steps:[
   {t:'课程知识地图',d:'把几次作业串成一条概念链，点节点可以直接跳到对应实验室的具体控件。',s:'#map'},
   {t:'📖 课程教材脉络',d:'《人工智能通识》36 章逐章对照（含第三篇人工智能应用）：哪几章在本站有实验、点一下就能回讲义原文。',s:'#course'},
