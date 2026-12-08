@@ -131,6 +131,8 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
 
 
+
+
 /* PROV:CSS-BEGIN */
 .prov-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
 @media(max-width:980px){.prov-grid{grid-template-columns:1fr}}
@@ -424,6 +426,8 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
   <!-- PAPER:HTML-END -->
 
+  
+  
   
   
   
@@ -1530,6 +1534,8 @@ globalThis.__LAB3_PAPERS__={party:PARTY_STATE,partyGenerate:partyGenerate};
 
 
 
+
+
 /* PROV:JS-BEGIN */
 /* ===== 逐句出处 + 赏析 ===== */
 var PROV={loaded:false,loading:false,src:null,idx:null,queue:[]};
@@ -1629,6 +1635,23 @@ function provSourceHTML(m){
   return (d?d+' · ':'')+'《'+t+'》 '+a+(u?' · <a href="'+esc(u)+'" target="_blank" rel="noopener">原文 ↗</a>':'');
 }
 
+
+/* 非景物维度词表：赏析不只数景物，还要读人事、情感、修辞、色彩、感官 */
+var PROV_DIM={
+ person:['看','望','忆','思','问','语','笑','泣','听','坐','立','行','归','来','去','别','送','逢','寻','访','念','知','觉','梦','叹','吟','酌','饮','醉','眠','醒','倚','凭','登','临','游','赏','相伴','相','逢'],
+ emo:['愁','悲','欢','喜','恨','怨','怜','爱','怅','惘','寂','寞','孤','独','苦','乐','忧','伤','感','慨','慵','闲','倦','羞','怯','惊','怕'],
+ rhetoric:['如','似','若','犹','疑','恰似','分明','不似','浑如','岂知','安得','何事','为谁','谁与','空','徒','枉','漫'],
+ color:['青','红','白','黄','绿','翠','碧','苍','素','紫','金','银','玉','霜','霞','黛','朱','丹','粉'],
+ sense:['声','响','鸣','叫','啼','啸','歌','笛','钟','鼓','琴','香','芳','芬','凉','寒','暖','冷','湿','清']
+};
+function provDim(lines, key){
+  var hits=[], words=PROV_DIM[key];
+  lines.forEach(function(L,i){
+    words.forEach(function(w){ if(L.indexOf(w)>=0 && hits.indexOf(w)<0) hits.push(w); });
+  });
+  return hits;
+}
+
 /* ===== 细读：基于本诗数据生成连贯分析，而非罗列统计 ===== */
 function provInsight(a){
   var lines=a.items.map(function(it){return it.line;}), n=lines.length;
@@ -1643,11 +1666,15 @@ function provInsight(a){
   var fSpace=SPACE.filter(function(w){return first.indexOf(w)>=0;});
   var fTime=TIME.filter(function(w){return first.indexOf(w)>=0;});
   var s1='开篇「'+first+'」';
+  var fReal=[];
+  for(var q=0;q+1<first.length;q++){var fw=first.slice(q,q+2);
+    if(PL.w2&&PL.w2.indexOf(fw)>=0&&fReal.indexOf(fw)<0) fReal.push(fw);}
   if(fhit.length) s1+='以「'+fhit.join('、')+'」起笔';
   else if(fSpace.length) s1+='先摆出「'+fSpace.join('、')+'」的空间';
   else if(fTime.length) s1+='先点明「'+fTime.join('、')+'」的时间';
+  else if(fReal.length) s1+='以「'+fReal.slice(0,2).join('、')+'」起笔';
   else s1+='直接入题';
-    s1+='，'+(fhit.length?'先把画面立住，':(fSpace.length||fTime.length?'先交代时地，':'以情领起，'))+'随后各句围绕它展开。';
+  s1+='，'+(fhit.length||fSpace.length||fTime.length||fReal.length?'先把画面立住，':'以情领起，')+'随后各句围绕它展开。';
   out.push({k:'起句',t:s1});
   /* ② 意象脉络：把意象按其出现顺序串成线 */
   var seq=[];
@@ -1694,15 +1721,45 @@ function provInsight(a){
     (n>=4?'偶数句尾 '+a.tails.filter(function(_,i){return i%2===1;}).join('、')+' 读来'+
       (a.tails.filter(function(_,i){return i%2===1;}).length>1?'有回环之感。':'较疏朗。'):'短章不求多转，收得干净。');
   out.push({k:'结句',t:s4});
-  /* ⑤ 情感走向：从词到调 */
-  var mw=Object.keys(a.moodWords);
-  var s5='情感上，基调是「'+a.M.n+'」';
-  if(mw.length) s5+='，字面有「'+mw.slice(0,4).join('、')+'」这类情感词显性地托住';
-  else s5+='，全诗没有直白的情绪词，情绪是从景里渗出来的';
-  if(a.verbs&&Object.keys(a.verbs).length) s5+='；动态词「'+Object.keys(a.verbs).slice(0,3).join('、')+'」让画面动起来，不至于静止。';
-  else s5+='；动词少，画面偏静态，像一幅定格的画。';
-  out.push({k:'情感',t:s5});
-  /* ⑥ 老实说可斟酌处：基于数据，不空夸 */
+  /* ⑤ 人事：谁在做什么——诗里不只有景，还有人 */
+  var person=provDim(lines,'person'), emo=provDim(lines,'emo');
+  var s5='人事上，';
+  if(person.length) s5+='句中有「'+person.slice(0,5).join('、')+'」等人的动作与姿态，'+
+    (person.indexOf('忆')>=0||person.indexOf('思')>=0||person.indexOf('念')>=0?
+     '尤其「忆/思」一类词把镜头从眼前拉回心里，景就带上了人的痕迹。':'人在景中活动，画面因此不空。');
+  else s5+='通篇不见明确的人物动作，纯以景物自陈，是偏静的写法。';
+  out.push({k:'人事',t:s5});
+  /* ⑥ 情感：不贴标签，讲清情绪从哪来 */
+  var mw=Object.keys(a.moodWords), s6='情感上，基调标为「'+a.M.n+'」';
+  if(emo.length) s6+='，字面直说「'+emo.slice(0,4).join('、')+'」，情绪是明写的';
+  else if(mw.length) s6+='，字面有「'+mw.slice(0,4).join('、')+'」这类词托住，情绪半显半隐';
+  else s6+='，没有直白情绪词，情绪是从景和动作里渗出来的';
+  if(person.length) s6+='；结合「'+person.slice(0,3).join('、')+'」这些动作看，情绪是随人的行为一层层浮出来的。';
+  else s6+='；无人事介入，情绪更多靠景物自身的冷暖来暗示。';
+  out.push({k:'情感',t:s6});
+  /* ⑦ 修辞与句法 */
+  var rhe=provDim(lines,'rhetoric'), s7='修辞上，';
+  if(rhe.length) s7+='出现「'+rhe.slice(0,4).join('、')+'」等虚字，'+
+    (rhe.indexOf('如')>=0||rhe.indexOf('似')>=0||rhe.indexOf('若')>=0?'带比兴或假设的口气，句子不只是直陈。':'靠虚字转折呼应，语气有起伏。');
+  else s7+='少用比兴与假设，以直陈白描为主，好处是干净，缺点是少一层余味。';
+  if(a.antithesis.length) s7+='「'+a.antithesis[0]+'」的对举又给句子添了一组对称。';
+  out.push({k:'修辞',t:s7});
+  /* ⑧ 色彩与感官 */
+  var color=provDim(lines,'color'), sense=provDim(lines,'sense');
+  var s8='色彩与感官上，';
+  if(color.length) s8+='用了「'+color.slice(0,4).join('、')+'」等颜色字，画面有明确的色调';
+  else s8+='不著颜色字，靠物象本身带出色感';
+  var hear=['声','响','鸣','叫','啼','啸','歌','笛','钟','鼓','琴'].filter(function(w){return sense.indexOf(w)>=0;});
+  var smell=['香','芳','芬'].filter(function(w){return sense.indexOf(w)>=0;});
+  var touch=['凉','寒','暖','冷','湿','清'].filter(function(w){return sense.indexOf(w)>=0;});
+  var senses=[];
+  if(hear.length) senses.push('听觉（'+hear.join('、')+'）');
+  if(smell.length) senses.push('嗅觉（'+smell.join('、')+'）');
+  if(touch.length) senses.push('体感（'+touch.join('、')+'）');
+  if(senses.length) s8+='；'+senses.join('与')+'一并进入，读时不只是看画。';
+  else s8+='；感官描写较少，主要诉诸视觉。';
+  out.push({k:'色彩感官',t:s8});
+  /* ⑨ 老实说可斟酌处：基于数据，不空夸 */
   var notes=[];
   var dupTail={};
   a.tails.forEach(function(t){dupTail[t]=(dupTail[t]||0)+1;});
@@ -1711,7 +1768,7 @@ function provInsight(a){
   if(a.stat.quote>=n*0.6) notes.push('多数句子能逐字回溯到原诗，化用痕迹偏重，可再改几处字面');
   if(!a.antithesis.length&&n>=4) notes.push('中二联没有对举，若求工稳可让三四句词性相对');
   out.push({k:'可斟酌',t:notes.length?notes.join('；')+'。':'从字面证据看没有明显重复或失衡；语感上的取舍仍要自己读。'});
-  /* ⑦ 出处与取法 */
+  /* ⑩ 出处与取法 */
   var s7='出处上，'+a.stat.quote+' 句逐字可回溯'+((a.stat.near)?('、'+a.stat.near+' 句是改字化用'):'')+'。'+
     (a.stat.quote+a.stat.near>=n*0.5?'这首诗与古典句子的字面联系较紧，更像把名句重新组织成新章；':'多数句子是重新组织的，古典只是素材之一；')+
     '本站只做文字比对，不能据此断言作者确有取法意图。';
