@@ -1,7 +1,7 @@
 /* 化用回归：直接引用率应显著下降，且不破坏无重字/地名/贴题 */
 const fs=require('fs'),path=require('path');
 const H=require('./harness_full.js');
-const B=H.bootFull(path.resolve(__dirname,'..','lab3.html'));
+const B=H.bootFull(process.env.LAB3||path.resolve(__dirname,'..','lab3.html'));
 const L=B.ctx.__L3,ctx=B.ctx,PH=ctx.__PLACE__;
 if(!ctx.__HUAYONG_API__){console.log('FAIL: ENH:HUAYONG 未注入');process.exit(1);}
 const exact=new Set();for(const n in L.PL.pool)for(const s of L.PL.pool[n])exact.add(s);

@@ -8,12 +8,15 @@ function bootFull(file){
   const {sandbox,els}=sb.makeEnv();
   const ctx=vm.createContext(sandbox);
   vm.runInContext(fs.readFileSync(path.join(REPO,'poem_lib.js'),'utf8'),ctx);
+  if(fs.existsSync(path.join(REPO,'theme_library.js'))) vm.runInContext(fs.readFileSync(path.join(REPO,'theme_library.js'),'utf8'),ctx);
   sandbox.PL=sandbox.PL;
   for(const f of fs.readdirSync('poem_full')) vm.runInContext(fs.readFileSync(path.join(REPO,'poem_full/')+f,'utf8'),ctx);
   const api="window.__L3={state:state,generateOffline:generateOffline,factoryPoem:factoryPoem,plKeys:plKeys,IMG:IMG,THEME:THEME,PL:PL,MOOD:MOOD,FORMS:FORMS};\n"
    +"if(typeof emoIndex==='function')window.__L3.emoIndex=emoIndex;\n"
    +"if(typeof themeChars==='function')window.__L3.themeChars=themeChars;\n"
    +"if(typeof themeImgs==='function')window.__L3.themeImgs=themeImgs;\n"
+   +"if(typeof provAnalyze==='function')window.__L3.provAnalyze=provAnalyze;\n"
+   +"if(typeof provInsight==='function')window.__L3.provInsight=provInsight;\n"
    +"window.__ACT__=function(){fullActivate();};\n"
    +"window.__SEASONFW__={seasonClashWord:(typeof seasonClashWord==='function'?seasonClashWord:null),seasonOfTheme:(typeof seasonOfTheme==='function'?seasonOfTheme:null),poemSeasonClash:(typeof poemSeasonClash==='function'?poemSeasonClash:null),themeChars:(typeof themeChars==='function'?themeChars:null)};\n";
   const nl=html.indexOf('\r\nbuildSelects();')>=0?'\r\n':'\n';

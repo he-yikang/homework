@@ -18,7 +18,8 @@ const head = src.split('const STOP=')[0];
 const sb = { require, console, __dirname: path.join(REPO, 'tools'), process, Date, Math, JSON };
 vm.createContext(sb);
 vm.runInContext(head, sb);
-const B = sb.boot(fs.readFileSync(path.join(REPO, 'lab3.html'), 'utf8'));
+const LAB3 = process.env.LAB3 || path.join(REPO, 'lab3.html');
+const B = sb.boot(fs.readFileSync(LAB3, 'utf8'));
 const L = B.ctx.__L3, PH = B.ctx.__PLACE__;
 if (!PH) { console.log('FAIL: ENH:PLACE 守卫未注入'); process.exit(1); }
 

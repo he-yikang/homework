@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const REPO=path.resolve(__dirname,'..');
 const H=require('./harness_full.js');
-const B=H.bootFull(path.join(REPO,'lab3.html'));
+const B=H.bootFull(process.env.LAB3||path.join(REPO,'lab3.html'));
 const L=B.ctx.__L3,D=B.ctx.__DUP__;
 if(!D){console.log('FAIL: ENH:DUP 未注入');process.exit(1);}
 function bad(lines,form){
@@ -25,7 +25,7 @@ function bad(lines,form){
 }
 const THEMES=['秋夜江边','苏州','杭州'];
 const MOODS=['jing','bei'];
-const FORMS=Object.keys(L.FORMS);
+const FORMS=process.env.DUP_FORMS?process.env.DUP_FORMS.split(','):Object.keys(L.FORMS);
 let shortN=0,shortBad=0,shortChars=0,longN=0;
 const samples=[];
 for(const th of THEMES)for(const mo of MOODS)for(let k=0;k<FORMS.length;k++){
