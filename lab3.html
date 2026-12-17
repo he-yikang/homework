@@ -110,6 +110,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
 /* PAPER:CSS-BEGIN */
 .paper-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paper-inline .paper-grid{grid-template-columns:1fr;gap:10px}
 @media(max-width:980px){.paper-grid{grid-template-columns:1fr}}
 .paper-card{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:rgba(255,255,255,.02);min-width:0}
 .paper-card h3{font-size:14px;margin:0 0 10px;color:var(--text)}
@@ -280,7 +281,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
   <a href="homework3.html">作业 3</a>
   <a href="lab3.html" class="active">实验室 3</a>
   <span class="spacer"></span>
-  <a href="#studio">创作台</a><a href="#how">原理</a><a href="#party">情境诗会</a><a href="#provenance">来源赏析</a><a href="#collection" style="color:#e8c07d">📖 我的诗集</a>
+  <a href="#studio">创作台</a><a href="#party">情境诗会</a><a href="#provenance">来源赏析</a><a href="#collection" style="color:#e8c07d">📖 我的诗集</a>
   <a href="https://github.com/he-yikang/homework" target="_blank" rel="noopener" style="color:#2dd4bf;border:1px solid rgba(45,212,191,.4);background:rgba(45,212,191,.10)">↗ GitHub 仓库</a>
 </nav>
 <div class="wrap" id="main-content">
@@ -328,45 +329,9 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
         <p class="tip">主题里的字会自动匹配意象（月/山/水/柳/雪/花/鸟/舟/竹/云/亭/星）；留空则按情感随机取景。生成的诗会<b>紧扣你写的主题、关键词与情感基调</b>：主题里的字会直接进入选句，情感基调决定选哪些情绪词与句式。诗体见下拉分组，可随时切换。</p>
       </section>
 
-      <section class="panel" id="how">
-        <h2>② 它怎么工作</h2>
-        <details open>
-          <summary>需求 → 诗：规则 + 意象</summary>
-          <p>先由主题匹配一组<b style="color:#c4a4f8">意象</b>（月、山、水、舟…），再按所选诗体的<b style="color:#c4a4f8">格律</b>（句数、字数、韵脚）逐句拼装；词曲用长短句模板。对应教材第 10 章<b>基于知识</b>的方法。</p>
-        </details>
-        <details>
-          <summary>离线 / AI 实时：两种模式</summary>
-          <p><b style="color:#c4a4f8">离线</b>：从古诗词网 18.9 万首真实诗词原文中，提取意象搭配、章法（起承转合／以景结情）、句法与情感用词，再按诗体格律<b>排列组合重装</b>成新诗——每句都来自真实诗句，整首是新组合，每次生成都不同；少量穿插精选原创诗，未覆盖文体回退规则生成。纯静态前端，断网可用。<b style="color:#c4a4f8">AI 实时</b>：把诗体、主题、情感交给大语言模型（deepseek-flash）现场写诗，<b>每次都不同</b>。两种模式对照，正好看出「检索重组」与「模型生成」的差别。原理见 <a href="homework3.html#principle" style="color:#2dd4bf">作业 3</a>。</p>
-        </details>
-        <div class="notice">API 调用直接在浏览器发起（OpenAI 兼容接口，CORS 开放），Key 公开写在本页源码中，<b>仅供课程作业演示</b>，请勿用于生产环境。若 AI 调用失败会自动降级回离线模式。</div>
-      </section>
-
-    </div>
-
-    <!-- 诗歌 -->
-    <div>
-    <section class="panel">
-      <h2>③ 人工智能诗人 <span style="font-size:11px;color:var(--gold);font-weight:400" id="poemFormTag">— 生成的诗</span></h2>
-      <div class="poem-box poem-paper" id="poemBox"><div class="poem-empty">点击左侧「生成诗」<br>这里会出现一首为你而作的诗</div></div>
-      <div class="row no-print">
-        <button class="btn sm" id="copyPoem">复制诗</button>
-        <button class="btn sm" id="dlPoem">下载 .txt</button>
-        <button class="btn sm" id="favPoem" style="border-color:rgba(232,192,125,.5);color:var(--gold)">♡ 收入诗集</button>
-        <button class="btn sm" id="reportBtn">📄 实验报告</button>
-      </div>
-      <div class="stat" id="poemStat" aria-live="polite"></div>
-    </section>
-
-
-
-    </div>
-
-  </div>
-
-  
   <!-- PAPER:HTML-BEGIN -->
-  <section class="panel" id="party" style="max-width:1440px">
-    <h2>④ 叙事情境诗会 <span style="font-size:11px;color:var(--gold);font-weight:400">对照 EMNLP 2026 · Honglou-Poem</span></h2>
+  <section class="panel paper-inline" id="party">
+    <h2>② 叙事情境诗会 <span style="font-size:11px;color:var(--gold);font-weight:400">对照 EMNLP 2026 · Honglou-Poem</span></h2>
     <p class="tip" style="margin:0 0 12px">只给一个关键词写诗，往往写成「泛泛山水」。EMNLP 2026 的 Honglou-Poem 把<b style="color:#c4a4f8">人物口吻 + 叙事背景 + 眼前场景</b>三层上下文同时交给模型；这里把这三层做成一个直接能用的写诗台——写贺卡、配图、给故事补一首诗，都从情境出发，而不是从一个词出发。</p>
     <div class="paper-grid">
       <div class="paper-card">
@@ -415,6 +380,30 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
   <!-- PAPER:HTML-END -->
 
+    </div>
+
+    <!-- 诗歌 -->
+    <div>
+    <section class="panel">
+      <h2>③ 人工智能诗人 <span style="font-size:11px;color:var(--gold);font-weight:400" id="poemFormTag">— 生成的诗</span></h2>
+      <div class="poem-box poem-paper" id="poemBox"><div class="poem-empty">点击左侧「生成诗」<br>这里会出现一首为你而作的诗</div></div>
+      <div class="row no-print">
+        <button class="btn sm" id="copyPoem">复制诗</button>
+        <button class="btn sm" id="dlPoem">下载 .txt</button>
+        <button class="btn sm" id="favPoem" style="border-color:rgba(232,192,125,.5);color:var(--gold)">♡ 收入诗集</button>
+        <button class="btn sm" id="reportBtn">📄 实验报告</button>
+      </div>
+      <div class="stat" id="poemStat" aria-live="polite"></div>
+    </section>
+
+
+
+    </div>
+
+  </div>
+
+  
+
   
   
   
@@ -426,12 +415,12 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
   
   <!-- PROV:HTML-BEGIN -->
   <section class="panel" id="provenance" style="max-width:1440px">
-    <h2>⑤ 来源与赏析 <span style="font-size:11px;color:var(--gold);font-weight:400">逐句出处 · 可解释赏析</span></h2>
+    <h2>④ 来源与赏析 <span style="font-size:11px;color:var(--gold);font-weight:400">逐句出处 · 可解释赏析</span></h2>
     <p class="tip" style="margin:0 0 12px">生成完后，这里会逐句查回原诗：逐字命中标「引用」，只改一字的标「化用」，规则生成或 AI 新写的标「无古典出处」。赏析不靠玄学打分，而是把<b style="color:#c4a4f8">题材、意象、情感词、章法、对举、句尾字</b>逐项摊开，让你自己判断好不好。</p>
     <div class="row no-print" style="margin:0">
       <select id="provPick" class="enh-in" style="width:auto;min-width:190px">
         <option value="main">第 ③ 区 · 主诗台的诗</option>
-        <option value="party">第 ④ 区 · 情境诗会的诗</option>
+        <option value="party">第 ② 区 · 情境诗会的诗</option>
       </select>
       <button class="btn sm primary" id="provRun">🔍 解析当前诗</button>
       <span class="eval-hint" id="provStatus">出处索引按需加载，首次点击会稍慢一点。</span>
@@ -443,7 +432,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
   <!-- CF:HTML-BEGIN -->
   <section class="panel" id="counterfactual" style="max-width:1440px">
-    <h2>⑥ 诗境推演台 <span style="font-size:11px;color:var(--gold);font-weight:400">反事实决策树 · 开源诗歌系统尚未做到</span></h2>
+    <h2>⑤ 诗境推演台 <span style="font-size:11px;color:var(--gold);font-weight:400">反事实决策树 · 开源诗歌系统尚未做到</span></h2>
     <p class="tip" style="margin:0 0 12px">一般的写诗 AI 只给你<b style="color:#c4a4f8">一首定稿</b>，你无从知道它放弃了什么。这里把生成过程<b style="color:#2dd4bf">摊开成一棵可推演的树</b>：每一句都保留当时的高分备选，点一下就能换，右侧六维雷达实时重算——你会亲眼看到，<b style="color:#e8e8f0">换一个字，整首诗的重心就挪了</b>。所有备选都是从 217.8 万句真实语料里现算的合法句，仍贴题、仍无重字。</p>
     <div class="cf-bar no-print">
       <button class="btn sm primary" id="cfBuild">✦ 展开推演树</button>
@@ -472,7 +461,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
   <!-- 我的诗集 -->
   <section class="panel" id="collection" style="max-width:1440px">
-    <h2>⑦ 我的诗集 <span style="font-size:11px;color:var(--gold);font-weight:400" id="collCount">— 共 1 本 · 0 首</span></h2>
+    <h2>⑥ 我的诗集 <span style="font-size:11px;color:var(--gold);font-weight:400" id="collCount">— 共 1 本 · 0 首</span></h2>
     <p class="tip" style="margin:0 0 12px">可以创建<strong style="color:#e8e8f0">多本诗集</strong>（如「秋夜集」「七言集」），作品按当前选中的诗集收藏。数据保存在这台设备上。每本诗集可独立命名、写序言、导出打印或备份。</p>
     <div class="coll-toolbar no-print">
       <label style="font-size:12px;color:var(--dim);display:inline-flex;align-items:center;gap:6px;white-space:nowrap">当前诗集
