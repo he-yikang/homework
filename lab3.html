@@ -22,9 +22,9 @@ body{font-family:system-ui,'Microsoft YaHei',sans-serif;background:radial-gradie
 .hero .badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:1px;color:var(--gold);border:1px solid rgba(232,192,125,.35);background:rgba(232,192,125,.08);padding:5px 14px;border-radius:99px;margin-bottom:12px}
 .hero h1{font-size:clamp(26px,4vw,40px);letter-spacing:1px;background:linear-gradient(100deg,#fff 10%,var(--purple) 42%,var(--blue) 68%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hero p{color:var(--dim);font-size:14px;margin-top:8px}
-.grid{display:grid;grid-template-columns:320px minmax(320px,1fr);gap:16px;align-items:start;margin-top:18px}
-@media(max-width:1200px){.grid{grid-template-columns:300px 1fr}}
-@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin-top:18px}
+@media(max-width:1280px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
 .panel{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.3);margin-bottom:16px}
 .panel h2{font-size:14px;letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .panel h2::before{content:'';width:3px;height:15px;border-radius:3px;background:linear-gradient(var(--purple),var(--gold))}
@@ -292,8 +292,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
   </div>
 
   <div class="grid" id="studio">
-    <!-- 控制面板 -->
-    <div>
+    <!-- ① 说出你的需求 -->
       <section class="panel">
         <h2>① 说出你的需求</h2>
         <div class="ctl">
@@ -380,10 +379,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
   <!-- PAPER:HTML-END -->
 
-    </div>
-
     <!-- 诗歌 -->
-    <div>
     <section class="panel">
       <h2>③ 人工智能诗人 <span style="font-size:11px;color:var(--gold);font-weight:400" id="poemFormTag">— 生成的诗</span></h2>
       <div class="poem-box poem-paper" id="poemBox"><div class="poem-empty">点击左侧「生成诗」<br>这里会出现一首为你而作的诗</div></div>
@@ -398,11 +394,8 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
 
 
-    </div>
-
   </div>
 
-  
 
   
   
