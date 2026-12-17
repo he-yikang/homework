@@ -22,10 +22,9 @@ body{font-family:system-ui,'Microsoft YaHei',sans-serif;background:radial-gradie
 .hero .badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:1px;color:var(--gold);border:1px solid rgba(232,192,125,.35);background:rgba(232,192,125,.08);padding:5px 14px;border-radius:99px;margin-bottom:12px}
 .hero h1{font-size:clamp(26px,4vw,40px);letter-spacing:1px;background:linear-gradient(100deg,#fff 10%,var(--purple) 42%,var(--blue) 68%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hero p{color:var(--dim);font-size:14px;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin-top:18px}
-.grid>section:nth-child(1){min-height:560px}
-.grid>section:nth-child(2){max-height:420px;overflow-y:auto}
-@media(max-width:1280px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>section:nth-child(1){min-height:0}.grid>section:nth-child(2){max-height:none;overflow:visible}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;margin-top:18px}
+.grid>section{min-height:560px}
+@media(max-width:1280px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>section{min-height:0}}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 .panel{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.3);margin-bottom:16px}
 .panel h2{font-size:14px;letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
@@ -365,14 +364,13 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
           <option value="ai">AI · 按情境写作（需联网）</option>
         </select></div>
         <div class="row no-print" style="margin:0">
-          <button class="btn sm primary" id="partyGen">✦ 按情境写诗</button>
-          <button class="btn sm" id="partyToMain">↗ 送入第 ③ 区主诗台</button>
+          <button class="btn sm primary" id="partyGen">✦ 按情境写诗并送入主诗台</button>
         </div>
       </div>
       <div class="paper-card">
         <h3>② 情境解构与作品</h3>
         <div class="paper-ctx" id="partyCtx">选好人物、场景并写下背景后，这里会把它们拆成「人物 / 背景 / 场景」三张卡片，并显示实际参与选句的意象。</div>
-        <div class="paper-poem" id="partyOut"><em>先设定情境，再点「按情境写诗」。</em></div>
+        <div class="paper-poem" id="partyOut"><em>先设定情境，再点「按情境写诗」，作品会自动出现在主诗台。</em></div>
         <div class="paper-meta" id="partyMeta">离线模式使用本站 18.9 万首真实诗句提取的句库；AI 模式按论文的结构化情境提示调用模型。</div>
       </div>
     </div>
@@ -383,8 +381,8 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
     <!-- 诗歌 -->
     <section class="panel">
-      <h2>③ 人工智能诗人 <span style="font-size:11px;color:var(--gold);font-weight:400" id="poemFormTag">— 生成的诗</span></h2>
-      <div class="poem-box poem-paper" id="poemBox"><div class="poem-empty">点击左侧「生成诗」<br>这里会出现一首为你而作的诗</div></div>
+      <h2>③ 主诗台 <span style="font-size:11px;color:var(--gold);font-weight:400" id="poemFormTag">— 生成的诗</span></h2>
+      <div class="poem-box poem-paper" id="poemBox"><div class="poem-empty">点击「生成诗」或「按情境写诗」<br>这里会出现一首为你而作的诗</div></div>
       <div class="row no-print">
         <button class="btn sm" id="copyPoem">复制诗</button>
         <button class="btn sm" id="dlPoem">下载 .txt</button>
@@ -1494,7 +1492,11 @@ function partyRender(p,P,S,bg,keys,mode){
   PARTY_STATE.poem=p;PARTY_STATE.keys=keys.slice();PARTY_STATE.mood=p.mood;PARTY_STATE.seed=hash(p.lines.join('')+p.title);
   $('partyCtx').innerHTML='<b>人物</b>：'+esc(P.n)+'——'+esc(P.desc)+'<br><b>背景</b>：'+esc(bg||'（未填，按场景补全）')+'<br><b>场景</b>：'+esc(S.n)+'——'+esc(S.desc)+'<br><b>取景意象</b>：'+keys.map(function(k){return esc(IMG[k].n);}).join('、');
   $('partyOut').textContent='《'+p.title+'》\n'+p.lines.join('\n');
-  $('partyMeta').textContent=(mode==='ai'?'AI 结构化情境提示 · ':'离线真实语料重装 · ')+p.formName+' · '+p.moodName+' · 种子 '+PARTY_STATE.seed.toString(16).slice(0,6)+' · 已送入本区，可点「送入第 ③ 区主诗台」';
+  $('partyMeta').textContent=(mode==='ai'?'AI 结构化情境提示 · ':'离线真实语料重装 · ')+p.formName+' · '+p.moodName+' · 种子 '+PARTY_STATE.seed.toString(16).slice(0,6)+' · 已自动送入 ③ 主诗台';
+  /* ②生成后自动送入③主诗台，无需再点按钮 */
+  state.poem=p;state.keys=keys.slice();state.seed=PARTY_STATE.seed;state.mood=PARTY_STATE.mood;
+  renderPoem(p);
+  if(window.ENH)window.ENH.unlock('poet');
 }
 function partyGenerate(){
   var P=PARTY_PERSONAE[$('partyPersona').value],S=PARTY_SCENES[$('partyScene').value];
@@ -1525,13 +1527,6 @@ function partyGenerate(){
   }).then(function(){btn.disabled=false;});
 }
 $('partyGen').addEventListener('click',function(){state.nonce++;partyGenerate();});
-$('partyToMain').addEventListener('click',function(){
-  var p=PARTY_STATE.poem;if(!p){toast('请先在上方写一首情境诗');return;}
-  state.poem=p;state.keys=PARTY_STATE.keys.slice();state.seed=PARTY_STATE.seed;state.mood=PARTY_STATE.mood;
-  renderPoem(p);
-  if(window.ENH)window.ENH.unlock('poet');
-  toast('已送入第 ③ 区，可继续复制或收藏');
-});
 
 globalThis.__LAB3_PAPERS__={party:PARTY_STATE,partyGenerate:partyGenerate};
 /* PAPER:JS-END */
