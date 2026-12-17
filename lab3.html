@@ -295,8 +295,8 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 <div class="wrap" id="main-content">
   <div class="hero">
     <span class="badge">✦ 作业 3 · 人工智能应用 · 纯前端离线运行</span>
-    <h1>星算诗台 · 一句话写一首能改的诗</h1>
-    <p>输入主题、情感，或给一个具体情境：从 18.9 万首真实古诗词里重装一首贴题的诗。每句能查回原诗，不顺的句子可以当场换掉重来——机器给候选，最后拍板的是你。</p>
+    <h1>星算诗台 · 从一句话到一首可推敲的诗</h1>
+    <p>输入主题、情感，或描述一个具体情境：系统从 18.9 万首真实古诗词中重装一首贴题的诗。每句可查回原诗，不妥之处可当场替换——机器提供候选，最终由你定稿。</p>
   </div>
 
   <div class="grid" id="studio">
@@ -333,13 +333,13 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
         </div>
         <button class="btn primary" id="genBtn">✦ 生成诗</button>
         <button class="btn" id="regenBtn">↻ 换个写法重生成</button>
-        <p class="tip">主题写得越具体，诗越不空（如「秋夜江边」「苏州」「登高怀古」）。主题字会匹配意象并进入选句，情感基调决定挑哪些情绪句；留空则按情感取景。诗体见下拉分组，随时可换。</p>
+        <p class="tip">主题越具体，成诗越有依托（如「秋夜江边」「苏州」「登高怀古」）。主题字会匹配意象并参与选句，情感基调决定取材范围；主题留空时按情感取景。诗体按分组列出，可随时切换。</p>
       </section>
 
   <!-- PAPER:HTML-BEGIN -->
   <section class="panel paper-inline" id="party">
     <h2>② 叙事情境诗会 <span style="font-size:11px;color:var(--gold);font-weight:400">对照 EMNLP 2026 · Honglou-Poem</span></h2>
-    <p class="tip" style="margin:0 0 12px">只给一个关键词，很容易写成「泛泛山水」。EMNLP 2026 的 Honglou-Poem 把<b style="color:#c4a4f8">人物口吻 + 叙事背景 + 眼前场景</b>三层一起给模型；这里把它做成能直接用的写诗台——选人物、写两句真实背景，诗就落在具体的人、事、景上。写贺卡、配图、给故事补一首诗，都可以从这里开始。生成后自动进 ③ 主诗台，不用再点「送入」。</p>
+    <p class="tip" style="margin:0 0 12px">仅给关键词，容易流于泛泛山水。EMNLP 2026 的 Honglou-Poem 将<b style="color:#c4a4f8">人物口吻 + 叙事背景 + 眼前场景</b>三层上下文一并提供给模型；这里把它做成可直接使用的写作台——选定人物、写下两句真实背景，诗便落在具体的人、事、景上。可用于写贺卡、配图或为故事补诗。生成后自动进入 ③ 主诗台，无需再点击「送入」。</p>
     <div class="paper-grid">
       <div class="paper-card">
         <h3>① 设定诗会情境 <small>论文的三段式上下文</small></h3>
@@ -377,8 +377,8 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
       </div>
       <div class="paper-card">
         <h3>② 情境解构与作品</h3>
-        <div class="paper-ctx" id="partyCtx">选好人物、场景并写下背景后，这里会把它们拆成「人物 / 背景 / 场景」三张卡片，并显示实际参与选句的意象。</div>
-        <div class="paper-poem" id="partyOut"><em>先设定情境，再点「按情境写诗」，作品会自动出现在主诗台。</em></div>
+        <div class="paper-ctx" id="partyCtx">选定人物、场景并填写背景后，这里会将其拆成「人物 / 背景 / 场景」三张卡片，并显示实际参与选句的意象。</div>
+        <div class="paper-poem" id="partyOut"><em>先设定情境，再点击「按情境写诗」，作品会自动出现在主诗台。</em></div>
         <div class="paper-meta" id="partyMeta">离线模式使用本站 18.9 万首真实诗句提取的句库；AI 模式按论文的结构化情境提示调用模型。</div>
       </div>
     </div>
@@ -390,7 +390,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
     <!-- 诗歌 -->
     <section class="panel">
       <h2>③ 主诗台 <span style="font-size:11px;color:var(--gold);font-weight:400" id="poemFormTag">— 生成的诗</span></h2>
-      <div class="poem-box poem-paper" id="poemBox"><div class="poem-empty">点击「生成诗」或「按情境写诗」<br>这里会出现一首为你而作的诗</div></div>
+      <div class="poem-box poem-paper" id="poemBox"><div class="poem-empty">点击「生成诗」或「按情境写诗」<br>成诗会显示在这里</div></div>
       <div class="row no-print">
         <button class="btn sm" id="copyPoem">复制诗</button>
         <button class="btn sm" id="dlPoem">下载 .txt</button>
@@ -417,7 +417,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
   <!-- PROV:HTML-BEGIN -->
   <section class="panel" id="provenance" style="max-width:1440px">
     <h2>④ 来源与赏析 <span style="font-size:11px;color:var(--gold);font-weight:400">逐句出处 · 可解释赏析</span></h2>
-    <p class="tip" style="margin:0 0 12px">生成完后逐句查回原诗：逐字命中标「引用」，只改 1 字的标「化用」，规则生成或 AI 新写的标「无古典出处」。每首离线生成的诗都会保证至少两句引用或化用，且不会整首照搬。赏析不靠玄学打分，把<b style="color:#c4a4f8">题材、意象、情感词、章法、对举、句尾字</b>摊开给你看，好不好自己判断。</p>
+    <p class="tip" style="margin:0 0 12px">生成后逐句查回原诗：逐字命中标「引用」，只改 1 字标「化用」，规则生成或 AI 新写的标「无古典出处」。每首离线生成的诗都保证至少两句引用或化用，且不会整首照搬。赏析不依赖主观打分，而是将<b style="color:#c4a4f8">题材、意象、情感词、章法、对举、句尾字</b>逐项列出，优劣由读者判断。</p>
     <div class="row no-print" style="margin:0">
       <button class="btn sm primary" id="provRun">🔍 解析当前诗</button>
       <span class="eval-hint" id="provStatus">出处索引按需加载，首次点击会稍慢一点。</span>
@@ -430,7 +430,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
   <!-- CF:HTML-BEGIN -->
   <section class="panel" id="counterfactual" style="max-width:1440px">
     <h2>⑤ 诗境推演台 <span style="font-size:11px;color:var(--gold);font-weight:400">反事实决策树 · 开源诗歌系统尚未做到</span></h2>
-    <p class="tip" style="margin:0 0 12px">一般的写诗 AI 只给你<b style="color:#c4a4f8">一首定稿</b>，你不知道它当时放弃了什么。这里把生成过程<b style="color:#2dd4bf">摊成一棵能推演的树</b>：每句都留着 4 个当时的高分备选（同字数、仍贴题、不重复字），点一下就换；右侧六维雷达实时重算，改写路径自动记下能回放。懒得一句句试，就选「情感更浓 / 人事更多 / 主题更紧」让它自己找，或一键全局推敲。六维只是统计证据，不是审美打分。</p>
+    <p class="tip" style="margin:0 0 12px">多数写诗系统只交付<b style="color:#c4a4f8">一首定稿</b>，读者看不到生成时被放弃的选项。这里把生成过程<b style="color:#2dd4bf">展开为一棵可推演的决策树</b>：每句保留 4 个当时的高分备选（同字数、仍贴题、不重复字），点选即可替换；右侧六维雷达实时重算，改写路径自动记录并可回放。也可选定「情感更浓 / 人事更多 / 主题更紧」等目标，由系统逐句寻找更优替代，或执行全局推敲。六维只是统计证据，不是审美打分。</p>
     <div class="cf-bar no-print">
       <button class="btn sm primary" id="cfBuild">✦ 展开推演树</button>
       <button class="btn sm" id="cfReset" disabled>↺ 回到初稿</button>
@@ -438,7 +438,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
       <button class="btn sm" id="cfExport" disabled>⇩ 导出推演记录</button>
       <button class="btn sm" id="cfFav" disabled style="border-color:rgba(45,212,191,.5);color:var(--teal)">♡ 定稿收入诗集</button>
       <button class="btn sm" id="cfReport" disabled>📄 生成推演实验报告</button>
-      <span class="eval-hint" id="cfStatus">先在第 ③ 区生成一首诗，再点「展开推演树」。</span>
+      <span class="eval-hint" id="cfStatus">先在 ③ 主诗台生成一首诗，再点击「展开推演树」。</span>
     </div>
     <div class="cf-bar no-print" id="cfGoalBar" style="display:none">
       <span style="font-size:12px;color:#c4a4f8">目标导向推敲 →</span>
@@ -3652,17 +3652,17 @@ var TOUR={
   {t:'梯度显微镜与 3D 决策空间',d:'看懂「为什么学得动」：优化轨迹、逐层梯度、可旋转的置信度曲面。',s:'#grad'},
   {t:'实验报告与挑战链接',d:'把实验变成能交的报告，或打包成挑战链接发给同学。',s:'#report'}]},
  'homework3.html':{next:'lab3.html',steps:[
-  {t:'作业 3 · 写得贴题、有据、能改',d:'先看为什么把它做深：主题不贴、句句照搬、改不动——三个问题定了后面的取舍。',s:'#origin'},
-  {t:'四个问题，四种做法',d:'从 217.8 万句语料学主题、化用与出处、诗境推演台、情境诗会与四类词库。',s:'#principle'},
-  {t:'它到底能拿来做什么',d:'课堂演示、校园诗会/贺卡、个人配图、当教学样例——每一条都对应能现场演示的功能。',s:'#value'},
-  {t:'我的判断与没做好的事',d:'不给诗打总分、AI 给候选人来拍板；踩过的坑和没做好的边界也一起摆出来。',s:'#think'},
+  {t:'作业 3 · 主题贴合、有据可改',d:'从三个目标切入：贴题、可溯可改、可实际使用，并说明它们如何决定后续取舍。',s:'#origin'},
+  {t:'四个问题与对应做法',d:'从 217.8 万句语料学习主题、化用与出处判定、诗境推演台、情境诗会与四类词库。',s:'#principle'},
+  {t:'应用场景与价值',d:'课堂演示、校园诗会与贺卡、个人写作与配图、作为教学样例，逐一对应可现场验证的功能。',s:'#value'},
+  {t:'判断、走过的弯路与未解决的问题',d:'不给诗打总分、由人做最终选择；也如实说明走过的弯路与能力边界。',s:'#think'},
   {t:'前两篇知识对照',d:'逐章对照：表示、规则、学习、网络结构、多模态、大模型——应用站在基础上。',s:'#basis'}]},
  'lab3.html':{next:'atlas.html',steps:[
   {t:'星算诗台 · 创作台',d:'输入主题选诗体（28 种，含 22 种词牌曲牌），现场生成一首紧扣主题与情感的诗。',s:'#studio'},
   {t:'同一主题，五种情感',d:'静/愁/喜/壮/幽任意切换，看同一主题如何写出不同情绪；主题字与情感基准同时约束选句。',s:'#studio'},
   {t:'叙事情境诗会',d:'按 EMNLP 2026 的三段式上下文写诗：选人物口吻、眼前场景，再写下叙事背景，诗从情境里长出来。',s:'#party'},
-  {t:'来源与赏析',d:'逐句查回原诗：逐字引用、化用、无出处分开标注；每首离线诗至少两句引用或化用、不会整首照搬。',s:'#provenance'},
-  {t:'诗境推演台',d:'每句留着 4 个当时的高分备选，点一下就换；六维雷达实时重算，改写路径可回放——开源诗歌系统只给定稿，这里让你看到它放弃了什么。',s:'#counterfactual'}]},
+  {t:'来源与赏析',d:'逐句查回原诗：逐字引用、化用、无出处分别标注；每首离线诗至少两句引用或化用，且不会整首照搬。',s:'#provenance'},
+  {t:'诗境推演台',d:'每句保留 4 个当时的高分备选，点选即可替换；六维雷达实时重算，改写路径可回放——现有开源诗歌系统通常只交付定稿，这里展示生成时放弃的选项。',s:'#counterfactual'}]},
  'atlas.html':{next:null,steps:[
   {t:'课程知识地图',d:'把几次作业串成一条概念链，点节点可以直接跳到对应实验室的具体控件。',s:'#map'},
   {t:'📖 课程教材脉络',d:'《人工智能通识》36 章逐章对照（含第三篇人工智能应用）：哪几章在本站有实验、点一下就能回讲义原文。',s:'#course'},
