@@ -341,19 +341,12 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
         <div class="notice">API 调用直接在浏览器发起（OpenAI 兼容接口，CORS 开放），Key 公开写在本页源码中，<b>仅供课程作业演示</b>，请勿用于生产环境。若 AI 调用失败会自动降级回离线模式。</div>
       </section>
 
-      <!-- 情感基调：按 MOOD 真实词库 -->
-      <section class="panel" id="moodAtlas">
-        <h2>③ 情感基调 · 选词与取景</h2>
-        <p class="tip" style="margin:0 0 10px">情感不是一句「悲伤点」，而是三组具体选词：动词、形容词、句尾词，外加一层画面色调。下面是离线生成时真实使用的词库——点一种情感即可切换上方选项，再生成一首看看词怎么变。</p>
-        <div class="mood-atlas" id="moodAtlasGrid"></div>
-        <div class="notice" style="margin-top:12px">同一个「秋夜江边」，选「静」得到「明月照秋水」，选「愁」可能变成「寒月锁孤舟」——<b style="color:#c4a4f8">换的是表示，不只是标签</b>。这正是教材第 15/16 章「表示」的直观例子。</div>
-      </section>
     </div>
 
     <!-- 诗歌 -->
     <div>
     <section class="panel">
-      <h2>④ 人工智能诗人 <span style="font-size:11px;color:var(--gold);font-weight:400" id="poemFormTag">— 生成的诗</span></h2>
+      <h2>③ 人工智能诗人 <span style="font-size:11px;color:var(--gold);font-weight:400" id="poemFormTag">— 生成的诗</span></h2>
       <div class="poem-box poem-paper" id="poemBox"><div class="poem-empty">点击左侧「生成诗」<br>这里会出现一首为你而作的诗</div></div>
       <div class="row no-print">
         <button class="btn sm" id="copyPoem">复制诗</button>
@@ -364,50 +357,8 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
       <div class="stat" id="poemStat" aria-live="polite"></div>
     </section>
 
-    <!-- 意象速查：点击填入主题 -->
-    <section class="panel" id="imageryRef">
-      <h2>⑤ 意象速查 · 一键取材</h2>
-      <p class="tip" style="margin:0 0 10px">「意象」是需求与诗句之间的接口。点一个意象即可填入上方主题框，再生成就会围绕它选句。（对应教材<b style="color:#c4a4f8">第 15/16 章 · 表示</b>）</p>
-      <div class="img-ref-grid" id="imgRefGrid"></div>
-      <details style="margin-top:12px">
-        <summary>看看名诗句里藏着哪些意象</summary>
-        <div class="famous-list">
-          <div><span class="fm">空山新雨后，天气晚来秋</span><span class="fk">空山 · 秋</span></div>
-          <div><span class="fm">月落乌啼霜满天，江枫渔火对愁眠</span><span class="fk">月 · 江 · 舟</span></div>
-          <div><span class="fm">孤舟蓑笠翁，独钓寒江雪</span><span class="fk">舟 · 江 · 雪</span></div>
-          <div><span class="fm">采菊东篱下，悠然见南山</span><span class="fk">花 · 山</span></div>
-          <div><span class="fm">星垂平野阔，月涌大江流</span><span class="fk">星 · 月 · 江</span></div>
-        </div>
-      </details>
-    </section>
 
-    <!-- 格律速查：用真实 FORMS 数据列出各诗体句数字数 -->
-    <section class="panel" id="meterRef">
-      <h2>⑥ 格律速查 · 诗体对照</h2>
-      <p class="tip" style="margin:0 0 10px">诗体的「格律」就是每行字数与句数的约束——这是把一句话变成诗的规则（教材<b style="color:#c4a4f8">第 10 章 · 基于知识</b>）。下表由页面真实诗体库生成，点诗体可直接选用。</p>
-      <div class="meter-grid" id="meterGrid"></div>
-    </section>
 
-    <!-- 教材对照 -->
-    <section class="panel" id="textbookLink">
-      <h2>⑦ 对照教材</h2>
-      <p class="tip" style="margin:0 0 10px">实验室 3 不是单一知识点，而是把前两篇的「规则 + 表示 + 学习」按需拼起来。下面列出讲义中最相关的几章，点标题直达原文，看每个开关背后是哪一章在起作用。</p>
-      <div class="tb-ref">
-        <div class="tb-item">
-          <div class="tb-h">第 30 章 · 人工智能诗人</div>
-          <p>「押韵容易，写出意味难」：形式（字数/句数/押韵，可逐项核对）与意境（意象连贯、情感、新意）要分开看；看图作诗先从画面提取对象与氛围。</p>
-          <p style="color:#bbf7d0">↔ 本实验室：离线模式逐句精确对齐格律＝形式层；AI 模式按主题条件生成＝意境层；下面的「⑧ 叙事情境诗会」把人物/背景/场景作为生成条件。</p>
-          <a href="https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-30" target="_blank" rel="noopener">↗ 读讲义第 30 章</a>
-        </div>
-        <div class="tb-item">
-          <div class="tb-h">第 10 / 11 章 · 基于知识与基于学习</div>
-          <p>格律是<b style="color:#c4a4f8">人写死的规则</b>（第 10 章）：几句、每句几字，逐条可核对；意象搭配、情感选词却是从 18.9 万首真实诗词里<b style="color:#c4a4f8">统计出来的规律</b>（第 11 章）。两条路在本实验室是叠加的，不是二选一。</p>
-          <p style="color:#bbf7d0">↔ 本实验室：第 ⑥ 区「格律速查」由真实诗体库生成，点诗体即切换硬约束；离线生成则按语料统计做择优。第 ⑨ 区的「来源与赏析」把这两层拆开：形式可逐项核对，表达要看读者判断。</p>
-          <a href="https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-10" target="_blank" rel="noopener">↗ 读讲义第 10 章</a>
-        </div>
-      </div>
-      <div class="notice" style="margin-top:12px">讲义强调：这是<b style="color:#c4a4f8">可计算的风格表示</b>，并不等同于理解作品的审美意义；同理，格律达标也不等于写出好诗。完整对照见 <a href="homework3.html#principle" style="color:#2dd4bf">作业 3 · 工作原理</a>。</div>
-    </section>
     </div>
 
   </div>
@@ -415,7 +366,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
   
   <!-- PAPER:HTML-BEGIN -->
   <section class="panel" id="party" style="max-width:1440px">
-    <h2>⑧ 叙事情境诗会 <span style="font-size:11px;color:var(--gold);font-weight:400">对照 EMNLP 2026 · Honglou-Poem</span></h2>
+    <h2>④ 叙事情境诗会 <span style="font-size:11px;color:var(--gold);font-weight:400">对照 EMNLP 2026 · Honglou-Poem</span></h2>
     <p class="tip" style="margin:0 0 12px">只给一个关键词写诗，往往写成「泛泛山水」。EMNLP 2026 的 Honglou-Poem 把<b style="color:#c4a4f8">人物口吻 + 叙事背景 + 眼前场景</b>三层上下文同时交给模型；这里把这三层做成一个直接能用的写诗台——写贺卡、配图、给故事补一首诗，都从情境出发，而不是从一个词出发。</p>
     <div class="paper-grid">
       <div class="paper-card">
@@ -449,7 +400,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
         </select></div>
         <div class="row no-print" style="margin:0">
           <button class="btn sm primary" id="partyGen">✦ 按情境写诗</button>
-          <button class="btn sm" id="partyToMain">↗ 送入第 ④ 区主诗台</button>
+          <button class="btn sm" id="partyToMain">↗ 送入第 ③ 区主诗台</button>
         </div>
       </div>
       <div class="paper-card">
@@ -475,12 +426,12 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
   
   <!-- PROV:HTML-BEGIN -->
   <section class="panel" id="provenance" style="max-width:1440px">
-    <h2>⑨ 来源与赏析 <span style="font-size:11px;color:var(--gold);font-weight:400">逐句出处 · 可解释赏析</span></h2>
+    <h2>⑤ 来源与赏析 <span style="font-size:11px;color:var(--gold);font-weight:400">逐句出处 · 可解释赏析</span></h2>
     <p class="tip" style="margin:0 0 12px">生成完后，这里会逐句查回原诗：逐字命中标「引用」，只改一字的标「化用」，规则生成或 AI 新写的标「无古典出处」。赏析不靠玄学打分，而是把<b style="color:#c4a4f8">题材、意象、情感词、章法、对举、句尾字</b>逐项摊开，让你自己判断好不好。</p>
     <div class="row no-print" style="margin:0">
       <select id="provPick" class="enh-in" style="width:auto;min-width:190px">
-        <option value="main">第 ④ 区 · 主诗台的诗</option>
-        <option value="party">第 ⑧ 区 · 情境诗会的诗</option>
+        <option value="main">第 ③ 区 · 主诗台的诗</option>
+        <option value="party">第 ④ 区 · 情境诗会的诗</option>
       </select>
       <button class="btn sm primary" id="provRun">🔍 解析当前诗</button>
       <span class="eval-hint" id="provStatus">出处索引按需加载，首次点击会稍慢一点。</span>
@@ -492,7 +443,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
   <!-- CF:HTML-BEGIN -->
   <section class="panel" id="counterfactual" style="max-width:1440px">
-    <h2>⑩ 诗境推演台 <span style="font-size:11px;color:var(--gold);font-weight:400">反事实决策树 · 开源诗歌系统尚未做到</span></h2>
+    <h2>⑥ 诗境推演台 <span style="font-size:11px;color:var(--gold);font-weight:400">反事实决策树 · 开源诗歌系统尚未做到</span></h2>
     <p class="tip" style="margin:0 0 12px">一般的写诗 AI 只给你<b style="color:#c4a4f8">一首定稿</b>，你无从知道它放弃了什么。这里把生成过程<b style="color:#2dd4bf">摊开成一棵可推演的树</b>：每一句都保留当时的高分备选，点一下就能换，右侧六维雷达实时重算——你会亲眼看到，<b style="color:#e8e8f0">换一个字，整首诗的重心就挪了</b>。所有备选都是从 217.8 万句真实语料里现算的合法句，仍贴题、仍无重字。</p>
     <div class="cf-bar no-print">
       <button class="btn sm primary" id="cfBuild">✦ 展开推演树</button>
@@ -501,7 +452,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
       <button class="btn sm" id="cfExport" disabled>⇩ 导出推演记录</button>
       <button class="btn sm" id="cfFav" disabled style="border-color:rgba(45,212,191,.5);color:var(--teal)">♡ 定稿收入诗集</button>
       <button class="btn sm" id="cfReport" disabled>📄 生成推演实验报告</button>
-      <span class="eval-hint" id="cfStatus">先在第 ④ 区生成一首诗，再点「展开推演树」。</span>
+      <span class="eval-hint" id="cfStatus">先在第 ③ 区生成一首诗，再点「展开推演树」。</span>
     </div>
     <div class="cf-bar no-print" id="cfGoalBar" style="display:none">
       <span style="font-size:12px;color:#c4a4f8">目标导向推敲 →</span>
@@ -521,7 +472,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 
   <!-- 我的诗集 -->
   <section class="panel" id="collection" style="max-width:1440px">
-    <h2>⑪ 我的诗集 <span style="font-size:11px;color:var(--gold);font-weight:400" id="collCount">— 共 1 本 · 0 首</span></h2>
+    <h2>⑦ 我的诗集 <span style="font-size:11px;color:var(--gold);font-weight:400" id="collCount">— 共 1 本 · 0 首</span></h2>
     <p class="tip" style="margin:0 0 12px">可以创建<strong style="color:#e8e8f0">多本诗集</strong>（如「秋夜集」「七言集」），作品按当前选中的诗集收藏。数据保存在这台设备上。每本诗集可独立命名、写序言、导出打印或备份。</p>
     <div class="coll-toolbar no-print">
       <label style="font-size:12px;color:var(--dim);display:inline-flex;align-items:center;gap:6px;white-space:nowrap">当前诗集
@@ -1297,6 +1248,7 @@ $('reportBtn').onclick=function(){
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 /* ================= 意象速查 ================= */
 function renderImgRef(){
+  if(!$('imgRefGrid'))return;
   $('imgRefGrid').innerHTML=Object.keys(IMG).map(function(k){
     var im=IMG[k];return '<button class="img-ref-btn" data-im="'+k+'" title="把「'+esc(im.n)+'」填入主题"><b>'+esc(im.n)+'</b><small>'+esc(im.w[0])+'</small></button>';
   }).join('');
@@ -1312,6 +1264,7 @@ function renderMeterRef(){
     }).join('');
     return '<div class="meter-grp"><div class="mg-t">'+esc(g)+'</div><div class="meter-list">'+chips+'</div></div>';
   }).join('');
+  if(!$('meterGrid'))return;
   $('meterGrid').innerHTML=html;
 }
 function applyForm(id){
@@ -1319,13 +1272,14 @@ function applyForm(id){
   state.form=id;$('formSel').value=id;renderMeterRef();
   toast('诗体已切换为'+FORMS[id].n);
 }
-$('meterGrid').addEventListener('click',function(e){
+(function(){var g=$('meterGrid');if(!g)return;g.addEventListener('click',function(e){
   var c=e.target.closest('[data-fid]');if(c)applyForm(c.getAttribute('data-fid'));
-});
-$('meterGrid').addEventListener('keydown',function(e){
+});})();
+(function(){var g=$('meterGrid');if(!g)return;g.addEventListener('keydown',function(e){
   if(e.key==='Enter'||e.key===' '){var c=e.target.closest('[data-fid]');if(c){e.preventDefault();applyForm(c.getAttribute('data-fid'));}}
-});
+});})();
 function renderMoodAtlas(){
+  if(!$('moodAtlasGrid'))return;
   $('moodAtlasGrid').innerHTML=Object.keys(MOOD).map(function(k){
     var M=MOOD[k];
     return '<details'+(k===state.mood?' class="on" open':'')+'><summary><span class="m-dot" style="background:'+M.tint.replace(/[\d.]+\)$/,'1)')+'"></span><b>'+esc(M.n)+'</b><small>情感色调 · 用词 '+M.v.length+' 组</small></summary>'
@@ -1343,17 +1297,17 @@ function applyMood(k){
   renderMoodAtlas();
   toast('情感已切换为「'+MOOD[k].n+'」，点生成即可换一组词');
 }
-$('moodAtlasGrid').addEventListener('click',function(e){
+(function(){var g=$('moodAtlasGrid');if(!g)return;g.addEventListener('click',function(e){
   var b=e.target.closest('[data-mood]');if(b)applyMood(b.getAttribute('data-mood'));
-});
+});})();
 function fillImagery(k){
   var word=IMG[k]&&IMG[k].w[0];if(!word)return;
   $('theme').value=word;$('theme').focus();
   toast('已填入「'+word+'」，点生成即可围绕它取景');
 }
-$('imgRefGrid').addEventListener('click',function(e){
+(function(){var g=$('imgRefGrid');if(!g)return;g.addEventListener('click',function(e){
   var b=e.target.closest('[data-im]');if(b)fillImagery(b.getAttribute('data-im'));
-});
+});})();
 renderImgRef();renderMeterRef();renderMoodAtlas();
 /* ================= 我的诗集 ================= */
 var COLL_KEY='hw_lab3_libs_v1', OLD_KEY='hw_lab3_collection_v1', COLL_MAX=80;
@@ -1556,7 +1510,7 @@ function partyRender(p,P,S,bg,keys,mode){
   PARTY_STATE.poem=p;PARTY_STATE.keys=keys.slice();PARTY_STATE.mood=p.mood;PARTY_STATE.seed=hash(p.lines.join('')+p.title);
   $('partyCtx').innerHTML='<b>人物</b>：'+esc(P.n)+'——'+esc(P.desc)+'<br><b>背景</b>：'+esc(bg||'（未填，按场景补全）')+'<br><b>场景</b>：'+esc(S.n)+'——'+esc(S.desc)+'<br><b>取景意象</b>：'+keys.map(function(k){return esc(IMG[k].n);}).join('、');
   $('partyOut').textContent='《'+p.title+'》\n'+p.lines.join('\n');
-  $('partyMeta').textContent=(mode==='ai'?'AI 结构化情境提示 · ':'离线真实语料重装 · ')+p.formName+' · '+p.moodName+' · 种子 '+PARTY_STATE.seed.toString(16).slice(0,6)+' · 已送入本区，可点「送入第 ④ 区主诗台」';
+  $('partyMeta').textContent=(mode==='ai'?'AI 结构化情境提示 · ':'离线真实语料重装 · ')+p.formName+' · '+p.moodName+' · 种子 '+PARTY_STATE.seed.toString(16).slice(0,6)+' · 已送入本区，可点「送入第 ③ 区主诗台」';
 }
 function partyGenerate(){
   var P=PARTY_PERSONAE[$('partyPersona').value],S=PARTY_SCENES[$('partyScene').value];
@@ -1592,7 +1546,7 @@ $('partyToMain').addEventListener('click',function(){
   state.poem=p;state.keys=PARTY_STATE.keys.slice();state.seed=PARTY_STATE.seed;state.mood=PARTY_STATE.mood;
   renderPoem(p);
   if(window.ENH)window.ENH.unlock('poet');
-  toast('已送入第 ④ 区，可继续复制或收藏');
+  toast('已送入第 ③ 区，可继续复制或收藏');
 });
 
 globalThis.__LAB3_PAPERS__={party:PARTY_STATE,partyGenerate:partyGenerate};
@@ -2934,7 +2888,7 @@ function cfOptions(i){
 }
 function cfBuild(){
   var p=state.poem;
-  if(!p||!p.lines){cfStatus('请先在第 ④ 区生成一首诗。');return false;}
+  if(!p||!p.lines){cfStatus('请先在第 ③ 区生成一首诗。');return false;}
   if(p.curated||p.crafted){cfStatus('当前是精选/规则诗，没有可推演的语料候选；请换用「真实诗句重装」生成。');return false;}
   var el=(typeof document!=='undefined')?document.getElementById('theme'):null;
   var theme=el?el.value:'';
