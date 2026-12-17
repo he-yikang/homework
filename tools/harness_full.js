@@ -9,6 +9,8 @@ function bootFull(file){
   const ctx=vm.createContext(sandbox);
   vm.runInContext(fs.readFileSync(path.join(REPO,'poem_lib.js'),'utf8'),ctx);
   if(fs.existsSync(path.join(REPO,'theme_library.js'))) vm.runInContext(fs.readFileSync(path.join(REPO,'theme_library.js'),'utf8'),ctx);
+  if(fs.existsSync(path.join(REPO,'dims_library.js'))) vm.runInContext(fs.readFileSync(path.join(REPO,'dims_library.js'),'utf8'),ctx);
+  if(fs.existsSync(path.join(REPO,'honglou_lib.js'))) vm.runInContext(fs.readFileSync(path.join(REPO,'honglou_lib.js'),'utf8'),ctx);
   sandbox.PL=sandbox.PL;
   for(const f of fs.readdirSync('poem_full')) vm.runInContext(fs.readFileSync(path.join(REPO,'poem_full/')+f,'utf8'),ctx);
   const api="window.__L3={state:state,generateOffline:generateOffline,factoryPoem:factoryPoem,plKeys:plKeys,IMG:IMG,THEME:THEME,PL:PL,MOOD:MOOD,FORMS:FORMS};\n"

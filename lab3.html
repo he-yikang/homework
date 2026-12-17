@@ -23,8 +23,8 @@ body{font-family:system-ui,'Microsoft YaHei',sans-serif;background:radial-gradie
 .hero h1{font-size:clamp(26px,4vw,40px);letter-spacing:1px;background:linear-gradient(100deg,#fff 10%,var(--purple) 42%,var(--blue) 68%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hero p{color:var(--dim);font-size:14px;margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;margin-top:18px}
-.grid>section{min-height:560px}
-@media(max-width:1280px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>section{min-height:0}}
+.grid>section{height:560px;overflow-y:auto}
+@media(max-width:1280px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>section{height:auto;overflow-y:visible}}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 .panel{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.3);margin-bottom:16px}
 .panel h2{font-size:14px;letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
@@ -269,6 +269,8 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
 <meta name="twitter:card" content="summary">
 <script src="poem_lib.js"></script>
 <script src="theme_library.js"></script>
+<script src="dims_library.js"></script>
+<script src="honglou_lib.js"></script>
 </head><body>
 <a class="skip-link" href="#main-content">跳到正文</a>
 <nav class="topnav" aria-label="主导航">
@@ -341,6 +343,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
           <option value="baoyu">贾宝玉 · 温软多情，多用春风、柳岸、旧梦</option>
           <option value="baochai">薛宝钗 · 端稳含蓄，多用清荷、微雨、闲庭</option>
           <option value="tanchun">探春 · 开阔明决，多用远帆、云天、疏星</option>
+          <option value="xiangyun">史湘云 · 豪爽阔大，多用秋光、霜月、菊篱</option>
           <option value="li">李白 · 豪放飘逸，多用明月、长风、江海</option>
           <option value="su">苏轼 · 旷达清健，多用孤舟、秋水、晚照</option>
           <option value="self">自定口吻（在背景里写明身份与语气）</option>
@@ -374,7 +377,7 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06
         <div class="paper-meta" id="partyMeta">离线模式使用本站 18.9 万首真实诗句提取的句库；AI 模式按论文的结构化情境提示调用模型。</div>
       </div>
     </div>
-    <div class="notice" style="margin-top:12px">诚实边界：本站<b style="color:#c4a4f8">没有《红楼梦》160 首原诗及专家评点语料</b>，人物口吻是关键词化的风格设定，不等于论文的人物角色条件；论文评测的 12 个模型、1920 首输出与 160 条情境均为原文数据，不代表本站实测。</div>
+    <div class="notice" style="margin-top:12px">已学习《红楼梦》诗词：本站从公开来源（人民日报客户端《〈红楼梦〉诗词合集》）逐字录入并学习了 <b style="color:#c4a4f8">76 首 / 674 句</b>，人物口吻的意象与用词由这些原文统计得出（见 honglou_lib.js）。诚实边界：仍未获得论文 Honglou-Poem 的 160 首标注集与蔡义江专家评点语料，人物口吻不等于论文的人物角色条件；论文评测的 12 个模型、1920 首输出与 160 条情境均为原文数据，不代表本站实测。</div>
   </section>
 
   <!-- PAPER:HTML-END -->
@@ -1616,10 +1619,10 @@ function provAnalyze(p){
       for(var j=0;j<IMG[k].w.length;j++)if(line.indexOf(IMG[k].w[j])>=0){hit=IMG[k].w[j];break;}
       if(hit){img[k]=(img[k]||0)+1;imgHit.push(hit);}
     }
-    M.v.concat(M.a,M.t).forEach(function(w){if(line.indexOf(w)>=0)moodWords[w]=(moodWords[w]||0)+1;});
-    V2.forEach(function(w){if(line.indexOf(w)>=0)verbs[w]=(verbs[w]||0)+1;});
-    SPACE.forEach(function(w){if(line.indexOf(w)>=0)space.push(w);});
-    TIME.forEach(function(w){if(line.indexOf(w)>=0)time.push(w);});
+    (window.__DIM4__?window.__DIM4__.emo(mood):[]).concat(M.v,M.a,M.t).forEach(function(w){if(line.indexOf(w)>=0)moodWords[w]=(moodWords[w]||0)+1;});
+    (window.__DIM4__?window.__DIM4__.verbs():V2).forEach(function(w){if(line.indexOf(w)>=0)verbs[w]=(verbs[w]||0)+1;});
+    (window.__DIM4__?window.__DIM4__.space():SPACE).forEach(function(w){if(line.indexOf(w)>=0)space.push(w);});
+    (window.__DIM4__?window.__DIM4__.time():TIME).forEach(function(w){if(line.indexOf(w)>=0)time.push(w);});
     tails.push(line.slice(-1));
   });
   var antithesis=[];
@@ -1667,8 +1670,8 @@ function provInsight(a){
   /* ① 起句：它定了什么调 */
   var first=lines[0], fk=plKeys(first), fhit=[];
   for(var k in fk) if(IMG[fk[k]]) fhit.push(IMG[fk[k]].n);
-  var fSpace=SPACE.filter(function(w){return first.indexOf(w)>=0;});
-  var fTime=TIME.filter(function(w){return first.indexOf(w)>=0;});
+  var fSpace=(window.__DIM4__?window.__DIM4__.space():SPACE).filter(function(w){return first.indexOf(w)>=0;});
+  var fTime=(window.__DIM4__?window.__DIM4__.time():TIME).filter(function(w){return first.indexOf(w)>=0;});
   var s1='开篇「'+first+'」';
   var fReal=[];
   for(var q=0;q+1<first.length;q++){var fw=first.slice(q,q+2);
@@ -2786,7 +2789,7 @@ window.__THEME_LEARN__={words:themeWords,lib:TL_LIB,dynamic:tlDynamic,get:functi
 /* 诗境推演台：反事实决策树。
    零侵入——不改 factoryPoem / plScore / 任何守卫；用户主动开启时，
    为每句从全量句池现算合法备选，六维打分，替换后记录可回放路径。 */
-var CF={on:false,poem:null,base:null,slots:[],path:[],sel:0,want:[],tw:[],tc:{},mood:'jing',lens:[],strict:true};
+var CF={on:false,poem:null,base:null,slots:[],path:[],sel:0,want:[],tw:[],tc:{},mood:'jing',lens:[],strict:true,place:null};
 var CF_DIMS=['主题贴合','情感一致','意象密度','人事温度','章法位置','诗性语感'];
 function cfRng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
 function cfKeys(s){try{return plKeys(s)||{};}catch(e){return {};}}
@@ -2817,7 +2820,7 @@ function cfDims(s,prev,isFirst,isLast){
   for(var p2=0;p2<per.length;p2++)if(s.indexOf(per[p2])>=0){hu+=8;break;}
   v[3]=Math.min(100,hu);
   /* ⑤ 章法位置：起句看时空/实景，承转看虚字第 3 字，合句看收束语气 */
-  var st=0,SP=(typeof SPACE!=='undefined'?SPACE:[]),TM=(typeof TIME!=='undefined'?TIME:[]);
+  var st=0,SP=((window.__DIM4__&&window.__DIM4__.space)||function(){return (typeof SPACE!=='undefined'?SPACE:[]);})(),TM=((window.__DIM4__&&window.__DIM4__.time)||function(){return (typeof TIME!=='undefined'?TIME:[]);})();
   if(isFirst){for(var z=0;z<SP.length;z++)if(s.indexOf(SP[z])>=0){st+=22;break;}
              for(var z=0;z<TM.length;z++)if(s.indexOf(TM[z])>=0){st+=14;break;}
              if(Object.keys(ks).length)st+=16;}
@@ -2853,6 +2856,11 @@ function cfOptions(i){
     if(CF.strict&&typeof dupBad==='function'&&dupBad(s,others).length)continue;
     seen[s]=1;found.push(s);
   }
+  /* 地名主题：含地名原字/古称的句子，只换给同样含地名的候选 */
+  if(CF.place&&window.__PLACE__){
+    var phc=window.__PLACE__;
+    if(phc.hit(CF.place,cur)) found=found.filter(function(s){return phc.hit(CF.place,s);});
+  }
   /* 用原 plScore 排序，取最高分若干 */
   var prev=i>0?CF.poem.lines[i-1]:null;
   var over=false,dominant=CF.want[0];
@@ -2872,7 +2880,7 @@ function cfBuild(){
   var el=(typeof document!=='undefined')?document.getElementById('theme'):null;
   var theme=el?el.value:'';
   var PH=window.__PLACE__;
-  if(PH&&typeof PH.placeOf==='function'&&PH.placeOf(theme)){cfStatus('地名主题由专用守卫处理，推演台暂不介入；换个非地名主题试试。');return false;}
+  CF.place=(PH&&typeof PH.placeOf==='function')?PH.placeOf(theme):null;
   CF.poem=p;CF.base=p.lines.slice();CF.path=[];
   CF.mood=p.mood||state.mood||'jing';
   CF.want=(state.wantCore&&state.wantCore.length)?state.wantCore.slice():themeImgs(theme);
@@ -2957,6 +2965,11 @@ function cfApply(i,s){
   var others={};
   for(var j=0;j<CF.poem.lines.length;j++)if(j!==i){var sj=CF.poem.lines[j];for(var z=0;z<sj.length;z++)others[sj.charAt(z)]=1;}
   if(CF.strict&&typeof dupBad==='function'&&dupBad(s,others).length){cfStatus('该备选会引入重字，未替换。');return;}
+  if(CF.place&&window.__PLACE__){
+    var pha=window.__PLACE__,okp=pha.hit(CF.place,s);
+    for(var pj=0;pj<CF.poem.lines.length&&!okp;pj++)if(pj!==i&&pha.hit(CF.place,CF.poem.lines[pj]))okp=true;
+    if(!okp){cfStatus('地名主题下全诗须保留地名句，该备选不含地名，未替换。');return;}
+  }
   var before=cfCurDims(i),from=CF.poem.lines[i];
   CF.poem.lines[i]=s;
   CF.path.push({idx:i,from:from,to:s,before:before,after:cfCurDims(i)});
@@ -3019,6 +3032,11 @@ function cfRefine(goal){
       var others={};
       for(var j=0;j<CF.poem.lines.length;j++)if(j!==i){var sj=CF.poem.lines[j];for(var z=0;z<sj.length;z++)others[sj.charAt(z)]=1;}
       if(CF.strict&&typeof dupBad==='function'&&dupBad(s,others).length)continue;
+      if(CF.place&&window.__PLACE__){
+        var phr=window.__PLACE__,okr=phr.hit(CF.place,s);
+        for(var pj2=0;pj2<CF.poem.lines.length&&!okr;pj2++)if(pj2!==i&&phr.hit(CF.place,CF.poem.lines[pj2]))okr=true;
+        if(!okr)continue;
+      }
       var d=cfDims(s,prevOf(i),i===0,i===CF.lens.length-1);
       var score=dim>=0?d[dim]:cfMean(d);
       if(score>bestScore){bestScore=score;bestS=s;}
@@ -3116,9 +3134,41 @@ cfInstall();
 window.__CF__={build:cfBuild,dims:cfDims,apply:cfApply,undo:cfUndo,reset:cfReset,state:CF,mean:cfMean,
                refine:cfRefine,fav:cfFav,report:cfReport};
 /* ENH:CF-END */
-
-
-
+/* ENH:DIM4-BEGIN */
+/* 四类词库（情感/动态/空间/时间）访问器：数据来自 tools/learn_dims.js 从 217.8 万句语料学出的 dims_library.js */
+window.__DIM4__={
+  emo:function(m){return (window.DIM4&&window.DIM4.emo&&window.DIM4.emo[m])||[];},
+  space:function(){var s=(typeof SPACE!=='undefined'?SPACE.slice():[]);((window.DIM4&&window.DIM4.space)||[]).forEach(function(w){if(s.indexOf(w)<0)s.push(w);});return s;},
+  time:function(){var s=(typeof TIME!=='undefined'?TIME.slice():[]);((window.DIM4&&window.DIM4.time)||[]).forEach(function(w){if(s.indexOf(w)<0)s.push(w);});return s;},
+  verbs:function(){var D=window.DIM4||{};var s=(D.verbsWord||[]).concat((D.verbsChar||[]).map(function(c){return c;}));return s.length?s:((typeof V2!=='undefined')?V2:[]);}
+};
+if(window.DIM4&&window.DIM4.emoAll&&typeof PROV_DIM!=='undefined'&&PROV_DIM.emo){
+  for(var __di=0;__di<window.DIM4.emoAll.length;__di++){
+    var __dw=window.DIM4.emoAll[__di];
+    if(PROV_DIM.emo.indexOf(__dw)<0)PROV_DIM.emo.push(__dw);
+  }
+}
+/* ENH:DIM4-END */
+/* ENH:HONGLOU-BEGIN */
+/* 从公开来源录入并学习的《红楼梦》诗词（honglou_lib.js -> window.HONGLOU）：
+   用其统计出的意象与高频词覆盖叙事情境诗会的人物口吻（数据驱动，非手写关键词） */
+(function(){
+  var HL=window.HONGLOU;if(!HL||!HL.personas||typeof PARTY_PERSONAE==='undefined')return;
+  var moodMap={daiyu:'bei',baoyu:'xi',baochai:'you',tanchun:'zhuang',xiangyun:'xi'};
+  var label={daiyu:'林黛玉',baoyu:'贾宝玉',baochai:'薛宝钗',tanchun:'探春',xiangyun:'史湘云'};
+  for(var k in HL.personas){
+    var s=HL.personas[k];if(!s||!s.imgs||!s.imgs.length)continue;
+    var keys=s.imgs.slice(0,5);
+    var extra='';if(s.words&&s.words.length)extra='（据红楼梦 '+s.poems+' 首诗词：'+s.words.slice(0,5).join('、')+'）';
+    if(PARTY_PERSONAE[k]){
+      PARTY_PERSONAE[k].keys=keys;
+      PARTY_PERSONAE[k].desc=label[k]+' · 依《红楼梦》'+s.poems+' 首诗词统计的意象与用词'+extra;
+    }else{
+      PARTY_PERSONAE[k]={n:label[k],keys:keys,v:'',mood:moodMap[k]||'jing',desc:label[k]+' · 依《红楼梦》'+s.poems+' 首诗词统计的意象与用词'+extra};
+    }
+  }
+})();
+/* ENH:HONGLOU-END */
 
 buildSelects();
 })();
