@@ -83,7 +83,7 @@
 - [🧪 实验室 1 · 幻方与质数互动实验室](#lab1)
 - [🧪 实验室 2 · 实时神经网络训练台](#lab2)
 - [🧭 扩展模块 · 创新交互](#enhance)
-- [📖 课程教材与 36 章对照](#course)
+- [📖 课程教材与 51 章对照](#course)
 - [🧪 实验室 3 · 星算诗台](#lab3)
 
 ---
@@ -345,7 +345,7 @@ AI 把整套流程快速搭了出来，但缺库、API 变动、dtype 这类“�
 
 | 能力 | 落在哪里 | 你能做什么 |
 |:--|:--|:--|
-| 课程坐标系 · 教材 36 章 | [知识地图 · #course](https://he-yikang.github.io/homework/atlas.html#course) | 《人工智能通识》36 章逐章对照本站实践（含第三篇「人工智能应用」），可搜索、按篇筛选、标记已读，并直达讲义原文 |
+| 课程坐标系 · 教材 51 章 | [知识地图 · #course](https://he-yikang.github.io/homework/atlas.html#course) | 《人工智能通识》51 章逐章对照本站实践（含第三篇「人工智能应用」、第四篇「人工智能前沿」），可搜索、按篇筛选、标记已读，并直达讲义原文 |
 | 梯度与优化显微镜 | [实验室 2 · #grad](https://he-yikang.github.io/homework/lab2.html#grad) | 在 loss 等高线上拖动初始点，并排看 SGD / Momentum / Adam 三条优化轨迹；采样逐层梯度范数；一键演示学习率过小停滞、合适收敛、过大发散 |
 | 课程知识地图 | [知识地图 · #map](https://he-yikang.github.io/homework/atlas.html#map) | 把「确定性算法 → 复杂度 → 数据 → 模型容量 → 梯度下降 → 泛化」串成可点击概念图，节点直接跳到对应实验室的具体控件 |
 | 跨页成就进度 | [首页 · #enh-achv](https://he-yikang.github.io/homework/#enh-achv) | 14 枚徽章与进度环，做实验自动解锁，进度存本机；把各页绑成一个可探索的整体 |
@@ -368,13 +368,13 @@ AI 把整套流程快速搭了出来，但缺库、API 变动、dtype 这类“�
 
 <a id="course"></a>
 
-## 📖 课程教材与 36 章对照 · 课程坐标系
+## 📖 课程教材与 51 章对照 · 课程坐标系
 
-[在 GitHub Pages 上打开交互式章节地图 →](https://he-yikang.github.io/homework/atlas.html#course) · [↗ 打开课程讲义原站（Lecture V9）](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/)
+[在 GitHub Pages 上打开交互式章节地图 →](https://he-yikang.github.io/homework/atlas.html#course) · [↗ 打开课程讲义原站（人工智能概论 V12）](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/)
 
-**课程**：人工智能概论　|　**教材**：《人工智能通识》 王东、马少平 著，清华大学出版社，2025 年 1 月，ISBN 9787302680147　|　**课程讲义**：Lecture V9 · 视觉理解与生成扩展版（授课教师 朱梦尧 教授）
+**课程**：人工智能概论　|　**教材**：《人工智能通识》 王东、马少平 著，清华大学出版社，2025 年 1 月，ISBN 9787302680147　|　**课程讲义**：人工智能概论 V12 · 概述、基础、应用与前沿（授课教师 朱梦尧 教授）
 
-本站此前是四件并列的作业作品；这一节把课程教材的章节体系接进来，给每一章标出「本站哪里能动手」，让作业从孤立作品变成挂在课程脉络上的实践。灰色章表示属于课程概述 / 历史部分，本站没有对应实验，只提供讲义原文入口——不做牵强附会。讲义升级到 V9 后新增第 21—36 章（视觉理解与生成扩展篇），其中第 30 章「人工智能诗人」对应本站作业 3，其余章节（含第 24 章「AI 绘画大师」）本站暂无对应实验，同样只提供讲义原文入口。
+本站此前是四件并列的作业作品；这一节把课程教材的章节体系接进来，给每一章标出「本站哪里能动手」，让作业从孤立作品变成挂在课程脉络上的实践。灰色章表示属于课程概述 / 历史部分，本站没有对应实验，只提供讲义原文入口——不做牵强附会。讲义从 V8 的 20 章扩到 V9 的 36 章（新增第三篇「人工智能应用」21—36 章），V12 再新增第四篇「人工智能前沿」37—51 章（AI 与科学研究的交叉）。其中第 30 章「人工智能诗人」对应本站作业 3，其余章节（含第 24 章「AI 绘画大师」）本站暂无对应实验，同样只提供讲义原文入口。注意第四篇的讲义锚点为 `#v11-chapter-N`（前缀 `v11-`），与前三篇的 `#chapter-N` 不同，双链已按各自真实锚点拼接。
 
 | 章 | 章节 | 本站对应实践 | 讲义原文 |
 |:--|:--|:--|:--|
@@ -414,9 +414,24 @@ AI 把整套流程快速搭了出来，但缺库、API 变动、dtype 这类“�
 | 34 | 扫地机器人 | 第三篇 · 人工智能应用，本站暂无对应实验 | [↗ 第 34 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-34) |
 | 35 | 搜索引擎 | 第三篇 · 人工智能应用，本站暂无对应实验 | [↗ 第 35 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-35) |
 | 36 | 商品推荐 | 第三篇 · 人工智能应用，本站暂无对应实验 | [↗ 第 36 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-36) |
+| 37 | 破解蛋白质结构之谜 | 第四篇 · 人工智能前沿，本站暂无对应实验 | [↗ 第 37 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#v11-chapter-37) |
+| 38 | 重构材料微观三维结构 | 第四篇 · 人工智能前沿，本站暂无对应实验 | [↗ 第 38 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#v11-chapter-38) |
+| 39 | 预测化学反应类别 | 第四篇 · 人工智能前沿，本站暂无对应实验 | [↗ 第 39 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#v11-chapter-39) |
+| 40 | 生物拟态证据 | 第四篇 · 人工智能前沿，本站暂无对应实验 | [↗ 第 40 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#v11-chapter-40) |
+| 41 | 听声辨位 | 第四篇 · 人工智能前沿，本站暂无对应实验 | [↗ 第 41 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#v11-chapter-41) |
+| 42 | 公共卫生中的图像初筛 | 第四篇 · 人工智能前沿，本站暂无对应实验 | [↗ 第 42 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#v11-chapter-42) |
+| 43 | 太空探索 | 第四篇 · 人工智能前沿，本站暂无对应实验 | [↗ 第 43 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#v11-chapter-43) |
+| 44 | AI 谱曲 | 第四篇 · 人工智能前沿，本站暂无对应实验 | [↗ 第 44 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#v11-chapter-44) |
+| 45 | 和数学家做朋友 | 第四篇 · 人工智能前沿，本站暂无对应实验 | [↗ 第 45 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#v11-chapter-45) |
+| 46 | 机器做梦 | 第四篇 · 人工智能前沿，本站暂无对应实验 | [↗ 第 46 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#v11-chapter-46) |
+| 47 | 天文学家的助手 | 第四篇 · 人工智能前沿，本站暂无对应实验 | [↗ 第 47 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#v11-chapter-47) |
+| 48 | 人工智能与疫情数据解读 | 第四篇 · 人工智能前沿，本站暂无对应实验 | [↗ 第 48 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#v11-chapter-48) |
+| 49 | 开发癌症疫苗 | 第四篇 · 人工智能前沿，本站暂无对应实验 | [↗ 第 49 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#v11-chapter-49) |
+| 50 | AI 增强显微镜 | 第四篇 · 人工智能前沿，本站暂无对应实验 | [↗ 第 50 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#v11-chapter-50) |
+| 51 | 走向未来 | 第四篇 · 人工智能前沿，本站暂无对应实验 | [↗ 第 51 章](https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#v11-chapter-51) |
 
-> 第 18 章那一行是**本站的可视化延伸**，不是教材内容，因此「讲义原文」列指向课程讲义第 18 章，站内链接指向 3D 决策空间；第 21—36 章属第三篇「人工智能应用 · 视觉理解与生成扩展篇」，章节名取自讲义原站，第 30 章对应作业 3；第 24 章及其余章节本站暂无对应实验。
+> 第 18 章那一行是**本站的可视化延伸**，不是教材内容，因此「讲义原文」列指向课程讲义第 18 章，站内链接指向 3D 决策空间；第 21—36 章属第三篇「人工智能应用 · 视觉理解与生成扩展篇」，章节名取自讲义原站，第 30 章对应作业 3；第 37—51 章属第四篇「人工智能前沿」，观察人工智能与科学研究的交叉，章节名取自讲义原站真实文本，双链使用第四篇专用锚点 `#v11-chapter-N`（与前三篇的 `#chapter-N` 不同，已按各自真实锚点拼接）；第 24 章及其余章节本站暂无对应实验。
 
 **README ↔ 网站双向关联**：[交互式章节地图](https://he-yikang.github.io/homework/atlas.html#course) 支持搜索、按篇章筛选、只看有实验的章节、展开查看双链、勾选「已读」记录进度（存本机），并把教材章节标注在[知识地图](https://he-yikang.github.io/homework/atlas.html#map)的概念节点上；五页 `Ctrl/⌘ + K` 站内搜索、左下角 **✦ 扩展能力** 面板与自动导览也都收录了课程坐标系入口。课程讲义原文全部留在原站，本站只做链接与对照，不搬运教材内容。
 
-**🕸 知识依赖图谱**：[图谱](https://he-yikang.github.io/homework/atlas.html#graph) 不按章号把 36 章串成一条线，而是按课程讲义 Lecture V9 里真实的知识依赖连线。第二篇从「基于知识 / 基于学习」两条路线，经机器学习基本流程、学习方法与学习策略，走到人工神经元网络、典型网络结构、深度学习与大模型；第三篇依讲义导语「沿着视觉、声音、语言、博弈、机器人与信息服务，观察人工智能怎样把前两篇介绍的模型与方法用于具体任务」分成五组，每章挂在它实际用到的技术上。例如第 27 章讲义原文「与人脸识别相似，只是输入信号模式不同」，故由第 21 章人脸识别与第 18 章对象嵌入连入；第 33 章「从下棋到在动态世界中行动」承接第 32 章；第 34 章「Reality Gap：虚拟博弈与现实物理世界的鸿沟」承接第 33 章。紫色实线＝先修依赖，金色虚线＝主题引导或章间并列 / 对照，灰色点线＝第一篇概述的叙述顺序（非技术先修）；每条连线悬停显示讲义依据，悬停节点高亮其先修与后续，青色节点表示本站有对应实验。
+**🕸 知识依赖图谱**：[图谱](https://he-yikang.github.io/homework/atlas.html#graph) 不按章号把 51 章串成一条线，而是按课程讲义 V12 里真实的知识依赖连线。第二篇从「基于知识 / 基于学习」两条路线，经机器学习基本流程、学习方法与学习策略，走到人工神经元网络、典型网络结构、深度学习与大模型；第三篇依讲义导语「沿着视觉、声音、语言、博弈、机器人与信息服务，观察人工智能怎样把前两篇介绍的模型与方法用于具体任务」分成五组；第四篇「人工智能前沿」依讲义原文里明确写出的交叉引用接到前三篇的技术上——如第 38 章原文「第 18 节的生成对抗网络中，生成器负责造样本」，第 39 章「第 29 节介绍过用上下文理解词语」接 BERT，第 47 章「第 22 节找车牌时，模型要把目标框出来」接目标检测、「回想第 41 节的时频图」接声音频谱，第 49 章「第 37 节谈到抗体能识别特定的分子部位」，第 51 章「第 19 节的对抗样本」与「第 45 节则给出一种互补思路」。每章挂在它实际用到的技术上，不臆造讲义未写的依赖。例如第 27 章讲义原文「与人脸识别相似，只是输入信号模式不同」，故由第 21 章人脸识别与第 18 章对象嵌入连入；第 33 章「从下棋到在动态世界中行动」承接第 32 章；第 34 章「Reality Gap：虚拟博弈与现实物理世界的鸿沟」承接第 33 章。紫色实线＝先修依赖，金色虚线＝主题引导或章间并列 / 对照，灰色点线＝第一篇概述的叙述顺序（非技术先修）；每条连线悬停显示讲义依据，悬停节点高亮其先修与后续，青色节点表示本站有对应实验。

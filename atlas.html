@@ -160,6 +160,8 @@ body{font-family:system-ui,'Microsoft YaHei',sans-serif;background:radial-gradie
 .gclu.app{fill:rgba(232,192,125,.035);stroke:rgba(232,192,125,.24)}
 .gclu-t{font-size:11px;fill:#9a9ab8}
 .gclu-t.app{fill:#c9a86a}
+.gclu.front{fill:rgba(94,234,212,.03);stroke:rgba(94,234,212,.26)}
+.gclu-t.front{fill:#5eead4}
 .edge{fill:none;stroke-width:1.6;transition:stroke-opacity .15s,stroke-width .15s}
 .edge.dep{stroke:#a855f7;stroke-opacity:.34}
 .edge.theme{stroke:#e8c07d;stroke-opacity:.3;stroke-dasharray:5 5}
@@ -169,21 +171,22 @@ body{font-family:system-ui,'Microsoft YaHei',sans-serif;background:radial-gradie
 @media print{.graph-wrap{break-inside:avoid}}
 </style>
 <div class="sec" id="course">
-  <h2>📖 课程教材脉络 · 36 章 ↔ 本站实践 <span class="tg">课程坐标系</span></h2>
-  <p class="lead">把课程教材的章节体系接进作业站点：每一章都标出「本站哪里能动手」，也能一键回到讲义原文。点章卡展开说明与双链，勾选「已读」记录自己的课程进度；青色左边框表示这一章在本站有对应实验，灰色章属于课程概述 / 历史部分，本站不做牵强附会。讲义第三篇「人工智能应用」（第 21–36 章）中，第 30 章「人工智能诗人」正是本站作业 3「星算诗台」的案例原型；该篇其余章节（含第 24 章「AI 绘画大师」）本站暂无对应实验。</p>
+  <h2>📖 课程教材脉络 · 51 章 ↔ 本站实践 <span class="tg">课程坐标系</span></h2>
+  <p class="lead">把课程教材的章节体系接进作业站点：每一章都标出「本站哪里能动手」，也能一键回到讲义原文。点章卡展开说明与双链，勾选「已读」记录自己的课程进度；青色左边框表示这一章在本站有对应实验，灰色章属于课程概述 / 历史部分，本站不做牵强附会。讲义第三篇「人工智能应用」（第 21–36 章）中，第 30 章「人工智能诗人」正是本站作业 3「星算诗台」的案例原型；第四篇「人工智能前沿」（第 37–51 章）观察 AI 与科学研究的交叉，本篇及第三篇其余章节（含第 24 章「AI 绘画大师」）本站暂无对应实验。</p>
   <div class="cinfo">
     <div style="flex:1;min-width:220px">
       <div class="bk">《人工智能通识》· 人工智能概论课程教材</div>
-      <div class="mt">王东、马少平 著 · 清华大学出版社 · 2025 年 1 月 · ISBN 9787302680147<br>课程讲义 Lecture V9 · 视觉理解与生成扩展版（含第三篇 人工智能应用）· 授课教师 朱梦尧 教授</div>
+      <div class="mt">王东、马少平 著 · 清华大学出版社 · 2025 年 1 月 · ISBN 9787302680147<br>课程讲义 人工智能概论 V12 · 概述、基础、应用与前沿（含第三篇 人工智能应用、第四篇 人工智能前沿）· 授课教师 朱梦尧 教授</div>
     </div>
     <a href="https://zhumy.github.io/Introduction_to_Artificial_Intelligence/" target="_blank" rel="noopener">↗ 打开课程讲义原站</a>
   </div>
   <div class="ctools">
     <input type="text" id="cSearch" placeholder="搜索章节 / 概念 / 本站实验…">
-    <button id="cPartAll" class="on">全部 36 章</button>
+    <button id="cPartAll" class="on">全部 51 章</button>
     <button id="cPart1">第一篇 · 概述</button>
     <button id="cPart2">第二篇 · 基础</button>
     <button id="cPart3" style="border-color:rgba(232,192,125,.5);color:#e8c07d">第三篇 · 应用</button>
+    <button id="cPart4" style="border-color:rgba(94,234,212,.5);color:#5eead4">第四篇 · 前沿</button>
     <label><input type="checkbox" id="cOnly"> 只看有实验</label>
     <button id="cExpand">展开全部</button>
     <span class="cstat" id="cStat"></span>
@@ -195,26 +198,29 @@ body{font-family:system-ui,'Microsoft YaHei',sans-serif;background:radial-gradie
   <!-- ===== 知识地图拓展能力 M ===== -->
   <div class="sec" id="graph">
     <h2>🕸 知识依赖图谱 <span class="tg">扩展能力</span></h2>
-    <p class="lead">按讲义里真实的知识联系重画：第二篇从「基于知识 / 基于学习」两条路线走到网络、深度学习与大模型；第三篇依讲义导语分成视觉、声音、语言、博弈与机器人、信息服务五条脉络，每一章挂在它实际用到的技术与方法上，而不是按章号串成一条线。悬停节点高亮它的先修与后续，悬停连线可看依据；点节点直达讲义原文与对应实验。</p>
+    <p class="lead">按讲义里真实的知识联系重画：第二篇从「基于知识 / 基于学习」两条路线走到网络、深度学习与大模型；第三篇依讲义导语分成视觉、声音、语言、博弈与机器人、信息服务五条脉络；第四篇「人工智能前沿」按讲义原文写出的交叉引用（如第 38 章接第 18 节 GAN、第 47 章接第 22 节目标检测与第 41 节时频图），挂回前三篇的技术上。每一章都挂在它实际用到的技术与方法上，而不是按章号串成一条线。悬停节点高亮它的先修与后续，悬停连线可看依据；点节点直达讲义原文与对应实验。</p>
     <div class="xbar">
       <label>聚焦
         <select id="graphPart">
-          <option value="0">全部三篇</option>
+          <option value="0">全部四篇</option>
           <option value="1">第一篇 · 概述</option>
           <option value="2">第二篇 · 基础</option>
           <option value="3">第三篇 · 应用</option>
+          <option value="4">第四篇 · 前沿</option>
         </select>
       </label>
       <span class="xstat" id="graphStat"></span>
     </div>
-    <div class="graph-wrap"><svg id="graphSvg" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid meet"></svg></div>
-    <div class="xnote">连线均取自课程讲义 Lecture V9：<b style="color:#c4a4f8">紫色实线</b>＝先修 → 后续（真实知识依赖，悬停可见讲义依据）；<b style="color:#e8c07d">金色虚线</b>＝第 8 章列举的应用方向，或章间并列 / 对照；<b style="color:#7a7a9a">灰色点线</b>＝第一篇概述的叙述顺序，不是技术先修。第三篇分组依据讲义导语「沿着视觉、声音、语言、博弈、机器人与信息服务，观察人工智能怎样把前两篇介绍的模型与方法用于具体任务」。青色节点＝本站有对应实验；聚焦单篇时只显示篇内连线，切回「全部三篇」可看跨篇先修。</div>
+    <div class="graph-wrap"><svg id="graphSvg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="xnote">连线均取自课程讲义 V12：<b style="color:#c4a4f8">紫色实线</b>＝先修 → 后续（真实知识依赖，悬停可见讲义依据）；<b style="color:#e8c07d">金色虚线</b>＝第 8 章列举的应用方向，或章间并列 / 对照；<b style="color:#7a7a9a">灰色点线</b>＝第一篇概述的叙述顺序，不是技术先修。第三篇分组依据讲义导语「沿着视觉、声音、语言、博弈、机器人与信息服务，观察人工智能怎样把前两篇介绍的模型与方法用于具体任务」；第四篇的连线依据讲义正文中明确写出的「第 N 节」交叉引用，不臆造。青色节点＝本站有对应实验；聚焦单篇时只显示篇内连线，切回「全部四篇」可看跨篇先修。</div>
   </div>
 
 <script>
 (function(){
 'use strict';
-var SITE='https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-';
+var SITE='https://zhumy.github.io/Introduction_to_Artificial_Intelligence/';
+/* 讲义锚点分两段：前三篇 1-36 用 #chapter-N；第四篇 37-51 用 #v11-chapter-N */
+function lectureUrl(n){return SITE+(n>=37?'#v11-chapter-':'#chapter-')+n;}
 var CH=[
  {n:1,p:1,t:'什么是人工智能',tag:'Agent 实践',note:'作业 1 记录了用 TRAE / DeepSeek Codex / WorkBuddy 完成作品的分工与踩坑，是「让机器协助完成智能任务」最贴近课程的一次亲身实践。',links:[['作业 1 · AI 编程工具实践','homework1.html']]},
  {n:2,p:1,t:'人类智能',tag:'课程概述',note:'教材从解决问题的能力、多维智力与 IQ / EQ 讲起。本站没有对应实验；知识地图把「人写规则」与「机器从数据学规则」并列，可作为这一章的延伸阅读。',links:[]},
@@ -251,7 +257,22 @@ var CH=[
  {n:33,p:3,t:'AI游戏',tag:'第三篇 · 应用',note:'从下棋到在动态世界中行动。本站暂无对应实验，见讲义原文。',links:[]},
  {n:34,p:3,t:'扫地机器人',tag:'第三篇 · 应用',note:'从「会决策」到「能在现实中行动」，是感知—决策—执行的完整闭环。本站暂无对应实验，见讲义原文。',links:[]},
  {n:35,p:3,t:'搜索引擎',tag:'第三篇 · 应用',note:'海量网页里怎样立刻找到答案（信息检索）。本站暂无对应实验，见讲义原文。',links:[]},
- {n:36,p:3,t:'商品推荐',tag:'第三篇 · 应用',note:'根据用户过去行为主动推荐（个性化推荐）。本站暂无对应实验，见讲义原文。',links:[]}
+ {n:36,p:3,t:'商品推荐',tag:'第三篇 · 应用',note:'根据用户过去行为主动推荐（个性化推荐）。本站暂无对应实验，见讲义原文。',links:[]},
+ {n:37,p:4,t:'破解蛋白质结构之谜',tag:'第四篇 · 前沿',note:'从血红蛋白怎样运氧出发，看 AI 如何由氨基酸序列推断蛋白质三维结构（AlphaFold）。本站暂无对应实验，见讲义原文。',links:[]},
+ {n:38,p:4,t:'重构材料微观三维结构',tag:'第四篇 · 前沿',note:'从显微切面生成三维材料，讲义原文点名第 18 节的生成对抗网络（生成器造样本、判别器判真伪）与 SliceGAN。本站暂无对应实验，见讲义原文。',links:[]},
+ {n:39,p:4,t:'预测化学反应类别',tag:'第四篇 · 前沿',note:'让 BERT 阅读反应符号判断类别；讲义原文「第 29 节介绍过用上下文理解词语」。本站暂无对应实验，见讲义原文。',links:[]},
+ {n:40,p:4,t:'生物拟态证据',tag:'第四篇 · 前沿',note:'用拟态昆虫的例子看生物怎样迷惑捕食者、又如何为分类模型提供证据。本站暂无对应实验，见讲义原文。',links:[]},
+ {n:41,p:4,t:'听声辨位',tag:'第四篇 · 前沿',note:'从双耳线索判断声源方位，讲义用声音的时频图串起后续（第 47 章天文学家的助手「回想第 41 节的时频图」）。本站暂无对应实验，见讲义原文。',links:[]},
+ {n:42,p:4,t:'公共卫生中的图像初筛',tag:'第四篇 · 前沿',note:'机器先圈出可疑图像、再由人复核；第 47 章原文「回看第 42 节，想想为什么只看被圈出的对象不够」。本站暂无对应实验，见讲义原文。',links:[]},
+ {n:43,p:4,t:'太空探索',tag:'第四篇 · 前沿',note:'从嫦娥五号取样到探测器自主选择落点，看感知与决策在深空任务中的应用。本站暂无对应实验，见讲义原文。',links:[]},
+ {n:44,p:4,t:'AI 谱曲',tag:'第四篇 · 前沿',note:'把音符按先后排成序列来生成舞曲；讲义原文「像第 29 节的文字一样，这些事件能按先后排成序列」。本站暂无对应实验，见讲义原文。',links:[]},
+ {n:45,p:4,t:'和数学家做朋友',tag:'第四篇 · 前沿',note:'用四色定理等例子看模型提出猜想、严格规则负责核验；第 51 章原文「第 45 节则给出一种互补思路」。本站暂无对应实验，见讲义原文。',links:[]},
+ {n:46,p:4,t:'机器做梦',tag:'第四篇 · 前沿',note:'从云图里看见「鱼」，讲深度梦境式生成；讲义原文「回想第 12 节的梯度下降：固定照片，调整网络权重」。本站暂无对应实验，见讲义原文。',links:[]},
+ {n:47,p:4,t:'天文学家的助手',tag:'第四篇 · 前沿',note:'在深空照片里找星系并判形态；讲义原文「第 22 节找车牌时，模型要把目标框出来」「回想第 41 节的时频图」。本站暂无对应实验，见讲义原文。',links:[]},
+ {n:48,p:4,t:'人工智能与疫情数据解读',tag:'第四篇 · 前沿',note:'从疫情曲线里读出病例结构与趋势，讨论数据解读的边界。本站暂无对应实验，见讲义原文。',links:[]},
+ {n:49,p:4,t:'开发癌症疫苗',tag:'第四篇 · 前沿',note:'从蛋白质片段到个体化癌症疫苗，讲义原文两处「第 37 节谈到抗体能识别特定的分子部位」「回到第 37 节」。本站暂无对应实验，见讲义原文。',links:[]},
+ {n:50,p:4,t:'AI 增强显微镜',tag:'第四篇 · 前沿',note:'从弱光下的模糊亮点里分辨对象，看 AI 如何突破成像极限。本站暂无对应实验，见讲义原文。',links:[]},
+ {n:51,p:4,t:'走向未来',tag:'第四篇 · 前沿',note:'第四篇收束：从血红蛋白到深空星系，再看自行车如何把感知与约束结合；讲义原文「第 19 节的对抗样本」「第 45 节则给出一种互补思路」。本站暂无对应实验，见讲义原文。',links:[]}
 ];
 var KEY='hw_course_v1',read={},open={},part=0,only=false,q='',allOpen=false;
 try{var r=JSON.parse(localStorage.getItem(KEY)||'{}');if(r&&typeof r==='object')read=r;}catch(e){}
@@ -278,7 +299,7 @@ function render(){
     if(op){
       html+='<div class="cbody"><p>'+esc(c.note)+'</p><div class="clinks">';
       c.links.forEach(function(l){html+='<a href="'+l[1]+'">→ '+esc(l[0])+'</a>';});
-      html+='<a class="out" href="'+SITE+c.n+'" target="_blank" rel="noopener" data-read-n="'+c.n+'" title="打开讲义即自动标记本章已读">↗ 读讲义第 '+c.n+' 章</a></div></div>';
+      html+='<a class="out" href="'+lectureUrl(c.n)+'" target="_blank" rel="noopener" data-read-n="'+c.n+'" title="打开讲义即自动标记本章已读">↗ 读讲义第 '+c.n+' 章</a></div></div>';
     }
     html+='</div>';
   });
@@ -297,7 +318,7 @@ function render(){
   document.getElementById('cProg').innerHTML='📖 我的课程进度：<b style="color:#2dd4bf">'+n+' / '+CH.length+' 章</b> 已读 · '+pct+'% '
     +(n>=5?'· 🏅 课程坐标系徽章已解锁':'· 标记 5 章即可解锁「课程坐标系」徽章')
     +'<div class="cbar"><i style="width:'+pct+'%"></i></div>';
-  var bs=['cPartAll','cPart1','cPart2','cPart3'];
+  var bs=['cPartAll','cPart1','cPart2','cPart3','cPart4'];
   for(var i=0;i<bs.length;i++){var b=document.getElementById(bs[i]);if(b)b.className=(part===(i===0?0:i))?'on':'';}
   globalThis.__COURSE__={CH:CH,render:render,visible:visible,toggleRead:toggleRead,markRead:markRead,countRead:countRead,state:function(){return {part:part,only:only,q:q,read:read};}};
 }
@@ -330,6 +351,7 @@ document.getElementById('cPartAll').onclick=function(){setPart(0);};
 document.getElementById('cPart1').onclick=function(){setPart(1);};
 document.getElementById('cPart2').onclick=function(){setPart(2);};
 document.getElementById('cPart3').onclick=function(){setPart(3);};
+document.getElementById('cPart4').onclick=function(){setPart(4);};
 document.getElementById('cOnly').onclick=function(){only=!!this.checked;render();};
 document.getElementById('cExpand').onclick=function(){allOpen=!allOpen;open={};this.textContent=allOpen?'收起全部':'展开全部';render();};
 render();
@@ -337,12 +359,13 @@ render();
 /* ===== 拓展能力 M：全部基于真实 CH 数据 ===== */
 function $(id){return document.getElementById(id);}
 function xesc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function partName(p){return p===1?'第一篇 · 概述':(p===2?'第二篇 · 基础':'第三篇 · 应用');}
+function partName(p){return p===1?'第一篇 · 概述':(p===2?'第二篇 · 基础':(p===3?'第三篇 · 应用':'第四篇 · 前沿'));}
 function hasExp(c){return c.links&&c.links.length>0;}
 
-/* ---- M 知识依赖图谱 · 按课程讲义 Lecture V9 的真实知识依赖 ---- */
-/* 分簇依据：教材三篇 + 第三篇导语「沿着视觉、声音、语言、博弈、机器人与信息服务，
-   观察人工智能怎样把前两篇介绍的模型与方法用于具体任务」 */
+/* ---- M 知识依赖图谱 · 按课程讲义 V12 的真实知识依赖（四篇） ---- */
+/* 分簇依据：教材四篇 + 第三篇导语「沿着视觉、声音、语言、博弈、机器人与信息服务，
+   观察人工智能怎样把前两篇介绍的模型与方法用于具体任务」；
+   第四篇「人工智能前沿」按讲义章节顺序分三簇，app:true 用青色系区别于第三篇金色 */
 var CLUSTERS=[
  {t:'第一篇 · 概述与历史',x:16,y:44,w:356,h:250,cols:3,ch:[1,2,3,4,5,6,7,8,9],app:false},
  {t:'第二篇 · 两条路线与学习流程',x:384,y:44,w:392,h:250,cols:3,ch:[10,11,12,13,14],app:false},
@@ -351,7 +374,10 @@ var CLUSTERS=[
  {t:'第三篇 · 声音',x:300,y:318,w:196,h:260,cols:1,ch:[26,27,28],app:true},
  {t:'第三篇 · 语言',x:508,y:318,w:196,h:260,cols:1,ch:[29,30,31],app:true},
  {t:'第三篇 · 博弈与机器人',x:716,y:318,w:224,h:260,cols:1,ch:[32,33,34],app:true},
- {t:'第三篇 · 信息服务',x:952,y:318,w:232,h:260,cols:1,ch:[35,36],app:true}
+ {t:'第三篇 · 信息服务',x:952,y:318,w:232,h:260,cols:1,ch:[35,36],app:true},
+ {t:'第四篇 · 生命与物质（37–41）',x:16,y:596,w:380,h:260,cols:2,ch:[37,38,39,40,41],app:false,front:true},
+ {t:'第四篇 · 感知与信息（42–46）',x:408,y:596,w:380,h:260,cols:2,ch:[42,43,44,45,46],app:false,front:true},
+ {t:'第四篇 · 科学与未来（47–51）',x:800,y:596,w:384,h:260,cols:2,ch:[47,48,49,50,51],app:false,front:true}
 ];
 /* 节点短标签：均为讲义章节标题的缩写，避免按字数硬截断出现半截词 */
 var SHORT={
@@ -360,7 +386,10 @@ var SHORT={
  13:'学习方法',14:'学习策略',15:'神经元网络',16:'网络结构',17:'深度学习',18:'深度前沿',
  19:'深度挑战',20:'大模型',21:'人脸识别',22:'车牌识别',23:'AI 美颜',24:'AI 绘画',
  25:'AI 鉴伪',26:'语音识别',27:'声纹识别',28:'语音合成',29:'机器作家',30:'AI 诗人',
- 31:'机器翻译',32:'围棋国手',33:'AI 游戏',34:'扫地机器人',35:'搜索引擎',36:'商品推荐'
+ 31:'机器翻译',32:'围棋国手',33:'AI 游戏',34:'扫地机器人',35:'搜索引擎',36:'商品推荐',
+ 37:'蛋白质结构',38:'材料结构',39:'反应分类',40:'生物拟态',41:'听声辨位',
+ 42:'图像初筛',43:'太空探索',44:'AI 谱曲',45:'数学猜想',46:'机器做梦',
+ 47:'天文助手',48:'疫情数据',49:'癌症疫苗',50:'增强显微',51:'走向未来'
 };
 /* [先修章, 后续章, 类型, 讲义依据]
    dep=真实先修依赖 / theme=主题引导或章间并列对照 / order=第一篇叙述顺序（非技术先修） */
@@ -419,7 +448,31 @@ var DEPS=[
  [10,35,'theme','归类：第 35 章倒排索引是人工设计的确定性索引结构，与第 10 章「规则由人写」同属知识型路线（讲义未直述此依赖）'],
  [35,36,'theme','第 36 章原文「搜索要用户先提问题；推荐则根据用户过去的行为」——并列对照'],
  [18,36,'dep','第 18 章对象嵌入 → 第 36 章「把商品与用户表示为可学习的向量」'],
- [11,36,'theme','归类：第 36 章协同过滤「利用群体行为」从历史数据中学规律，与第 11 章「从经验中改进」同源（讲义未直述此依赖）']
+ [11,36,'theme','归类：第 36 章协同过滤「利用群体行为」从历史数据中学规律，与第 11 章「从经验中改进」同源（讲义未直述此依赖）'],
+ /* ---- 第四篇「人工智能前沿」：以下 dep 均为讲义正文里明确写出的「第 N 节」交叉引用，未写出者只以 order 叙述顺序相连 ---- */
+ [37,38,'dep','第 38 章原文「上一节从血红蛋白的形状读懂了它的功能」，承接第 37 章蛋白质结构'],
+ [18,38,'dep','第 38 章原文「第 18 节的生成对抗网络中，生成器负责造样本，判别器分辨样本来自实测还是生成」，SliceGAN 用 GAN 从切片生成三维材料'],
+ [29,39,'dep','第 39 章原文「第 29 节介绍过用上下文理解词语」，让 BERT 阅读反应符号判断类别'],
+ [38,39,'dep','第 39 章原文「第 38 节中，研究者用计算先找可能稳定的原子排列」，从计算预测再走到实验实物'],
+ [39,40,'order','第四篇按讲义章节顺序展开（非技术先修）：39 反应分类 → 40 生物拟态'],
+ [40,41,'order','第四篇叙述顺序：40 生物拟态 → 41 听声辨位'],
+ [29,44,'dep','第 44 章原文「像第 29 节的文字一样，这些事件能按先后排成序列」，音符按时间排成序列'],
+ [42,43,'order','第四篇叙述顺序：42 图像初筛 → 43 太空探索'],
+ [43,44,'order','第四篇叙述顺序：43 太空探索 → 44 AI 谱曲'],
+ [12,46,'dep','第 46 章原文「回想第 12 节的梯度下降：固定照片，调整网络权重，让错误变小」，云图生成同样靠微调'],
+ [44,45,'order','第四篇叙述顺序：44 AI 谱曲 → 45 和数学家做朋友'],
+ [45,46,'order','第四篇叙述顺序：45 和数学家做朋友 → 46 机器做梦'],
+ [41,47,'dep','第 47 章原文「回想第 41 节的时频图：一条轴时间，另一条轴频率」，射电阵列同样读时频图'],
+ [22,47,'dep','第 47 章原文「第 22 节找车牌时，模型要把目标框出来」，天文学家借用同样思路框出星系'],
+ [42,47,'dep','第 47 章原文「回看第 42 节，想想为什么只看被圈出的对象不够」'],
+ [46,47,'order','第四篇叙述顺序：46 机器做梦 → 47 天文学家的助手'],
+ [47,48,'order','第四篇叙述顺序：47 天文学家的助手 → 48 疫情数据解读'],
+ [37,49,'dep','第 49 章原文「第 37 节谈到抗体能识别特定的分子部位」「回到第 37 节」，从蛋白质序列走向个体化癌症疫苗'],
+ [48,49,'order','第四篇叙述顺序：48 疫情数据解读 → 49 开发癌症疫苗'],
+ [49,50,'order','第四篇叙述顺序：49 开发癌症疫苗 → 50 AI 增强显微镜'],
+ [19,51,'dep','第 51 章原文「第 19 节的对抗样本还说明，人很难察觉的特定变化也可能改变模型输出」'],
+ [45,51,'dep','第 51 章原文「第 45 节则给出一种互补思路，模型从数据中提出猜想，严格的规则负责核验」'],
+ [50,51,'order','第四篇叙述顺序：50 AI 增强显微镜 → 51 走向未来']
 ];
 function chByNo(n){
   for(var i=0;i<CH.length;i++) if(CH[i].n===n) return CH[i];
@@ -448,8 +501,8 @@ function renderGraph(){
    +'</defs>';
   CLUSTERS.forEach(function(g){
     if(!g.ch.some(function(n){return vis[n];}))return;
-    s+='<rect x="'+g.x+'" y="'+g.y+'" width="'+g.w+'" height="'+g.h+'" rx="14" class="gclu'+(g.app?' app':'')+'"/>';
-    s+='<text x="'+(g.x+14)+'" y="'+(g.y+22)+'" class="gclu-t'+(g.app?' app':'')+'">'+xesc(g.t)+'</text>';
+    s+='<rect x="'+g.x+'" y="'+g.y+'" width="'+g.w+'" height="'+g.h+'" rx="14" class="gclu'+(g.front?' front':(g.app?' app':''))+'"/>';
+    s+='<text x="'+(g.x+14)+'" y="'+(g.y+22)+'" class="gclu-t'+(g.front?' front':(g.app?' app':''))+'">'+xesc(g.t)+'</text>';
   });
   edges.forEach(function(e){
     var a=gpos(e[0]),b=gpos(e[1]);
@@ -469,7 +522,7 @@ function renderGraph(){
       +(pre.length?'\n先修：第 '+pre.join('、')+' 章':'')
       +(nxt.length?'\n后续：第 '+nxt.join('、')+' 章':'');
     s+='<g class="gn" data-n="'+c.n+'">'
-      +'<circle cx="'+q.x+'" cy="'+q.y+'" r="16" fill="'+(exp?'rgba(45,212,191,.14)':(c.p===3?'rgba(232,192,125,.12)':'rgba(168,85,247,.12)'))+'" stroke="'+(exp?'#2dd4bf':(c.p===3?'#e8c07d':'#a855f7'))+'" stroke-width="1.6"/>'
+      +'<circle cx="'+q.x+'" cy="'+q.y+'" r="16" fill="'+(exp?'rgba(45,212,191,.14)':(c.p===3?'rgba(232,192,125,.12)':(c.p===4?'rgba(94,234,212,.10)':'rgba(168,85,247,.12)')))+'" stroke="'+(exp?'#2dd4bf':(c.p===3?'#e8c07d':(c.p===4?'#5eead4':'#a855f7')))+'" stroke-width="1.6"/>'
       +'<text x="'+q.x+'" y="'+(q.y+4)+'" text-anchor="middle" font-size="11" fill="#e8e8f0">'+c.n+'</text>'
       +'<text x="'+q.x+'" y="'+(q.y+30)+'" text-anchor="middle" font-size="10" fill="#9a9ab8">'+xesc(SHORT[c.n]||c.t.slice(0,5))+'</text>'
       +'<title>'+xesc(tip)+'</title></g>';
@@ -507,7 +560,7 @@ $('graphSvg').addEventListener('mouseleave',gClear);
 $('graphSvg').addEventListener('click',function(e){
   var g=e.target.closest('[data-n]');if(!g)return;
   var c=CH.filter(function(x){return x.n===+g.getAttribute('data-n');})[0];if(!c)return;
-  var u=SITE+c.n;
+  var u=lectureUrl(c.n);
   if(window.confirm('第 '+c.n+' 章「'+c.t+'」\n\n打开讲义原文？\n（取消则跳到课程坐标系的该章卡片）'))window.open(u,'_blank','noopener');
   else{location.href='#course';var card=document.getElementById('cCard'+c.n);if(card)card.scrollIntoView({behavior:'smooth',block:'center'});}
 });
