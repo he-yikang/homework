@@ -70,13 +70,13 @@ body{font-family:system-ui,'Microsoft YaHei',sans-serif;background:radial-gradie
 </nav>
 <div class="wrap">
   <div class="hero">
-    <div class="badge">✦ 扩展能力 B + 课程坐标系 + M + H · 把概念、章节与实践连成一张图</div>
+    <div class="badge">✦ 扩展能力 + 课程坐标系 · 把概念、章节与实践连成一张图</div>
     <h1>课程知识地图 · 确定性 · 学习 · 生成</h1>
     <p>六个栏目的结构与顺序保持不变：点概念节点直达对应实验室控件，按教材 36 章看本站实践落在哪里，沿知识依赖图谱追章节之间的先修关系，再拖时间轴并排看两次作业的算法过程。</p>
   </div>
 
   <div class="sec" id="map">
-    <h2>🧭 课程知识地图 <span class="tg">扩展能力 B</span></h2>
+    <h2>🧭 课程知识地图 <span class="tg">扩展能力</span></h2>
     <p class="lead">从「规则由人写」走到「规则从数据学」。每个节点都可以点：会打开对应实验室，并自动把相关控件设成能 illustrate 这个概念的状态。悬停看概念卡（已标注《人工智能通识》对应章节，完整对照见下方 📖 课程教材脉络），拖动画布平移。</p>
     <div class="maptools">
       <button class="mbtn" id="mapZoomIn">＋ 放大</button>
@@ -194,7 +194,7 @@ body{font-family:system-ui,'Microsoft YaHei',sans-serif;background:radial-gradie
 
   <!-- ===== 知识地图拓展能力 M ===== -->
   <div class="sec" id="graph">
-    <h2>🕸 知识依赖图谱 <span class="tg">扩展能力 M</span></h2>
+    <h2>🕸 知识依赖图谱 <span class="tg">扩展能力</span></h2>
     <p class="lead">按讲义里真实的知识联系重画：第二篇从「基于知识 / 基于学习」两条路线走到网络、深度学习与大模型；第三篇依讲义导语分成视觉、声音、语言、博弈与机器人、信息服务五条脉络，每一章挂在它实际用到的技术与方法上，而不是按章号串成一条线。悬停节点高亮它的先修与后续，悬停连线可看依据；点节点直达讲义原文与对应实验。</p>
     <div class="xbar">
       <label>聚焦
@@ -518,7 +518,7 @@ renderGraph();
 
 
   <div class="sec" id="timeline">
-    <h2>⏳ 确定性 vs 学习 · 对照时间轴 <span class="tg">扩展能力 H</span></h2>
+    <h2>⏳ 确定性 vs 学习 · 对照时间轴 <span class="tg">扩展能力</span></h2>
     <p class="lead">拖动滑块或点播放：左边是确定性算法（7 阶幻方逐格构造 → 50 以内质数筛法），右边是学习算法（决策边界从近乎随机逐渐长出清晰分界）。同一条时间轴，看两种「收敛」到底差在哪。</p>
     <div class="two">
       <div class="pane"><h3>🔢 确定性 · 规则由人写</h3><canvas id="tlLeft" width="420" height="330"></canvas></div>
@@ -791,16 +791,16 @@ window.addEventListener('scroll',function(){
   <div class="sub">原有栏目结构保持不变，以下能力作为扩展层挂在各页；点任意一项直达。</div>
   <div id="enh-grid">
     <a href="atlas.html#course"><b>📖 课程坐标系 · 教材 36 章</b><small>《人工智能通识》36 章逐章对照本站实践（含第三篇「人工智能应用」），可搜索、按篇筛选、标记已读，并直达讲义原文</small></a>
-    <a href="lab2.html#grad"><b>A · 梯度与优化显微镜</b><small>可拖动初始点的 loss 等高线、SGD / Momentum / Adam 轨迹对比、逐层梯度、学习率三态</small></a>
-    <a href="atlas.html#map"><b>B · 课程知识地图</b><small>确定性算法 → 梯度下降 → 泛化，节点直达对应实验室控件</small></a>
-    <a href="index.html#enh-achv"><b>C · 跨页成就进度</b><small>14 枚徽章、进度环，记录你探索过的每一个实验</small></a>
-    <a href="#" id="enh-tour-link"><b>D · 自动导览</b><small>自动滚动、高亮、旁白字幕，按全站顺序逐页导览</small></a>
-    <a href="lab2.html#report"><b>E · 一键实验报告</b><small>参数 + 曲线 + 决策边界 + 自动结论，可打印或复制 Markdown</small></a>
-    <a href="lab2.html#challenge"><b>F · 挑战链接</b><small>把数据集与目标打包成链接发给同学，达标解锁徽章</small></a>
-    <a href="lab2.html#space3d"><b>G · 3D 决策空间</b><small>可拖动旋转的置信度曲面，看网络如何把平面折起来</small></a>
-    <a href="atlas.html#timeline"><b>H · 确定性 vs 学习</b><small>几次作业算法过程并排播放，标出共同点与分界</small></a>
-    <a href="lab3.html"><b>I · 星算诗台</b><small>输入需求写诗，紧扣主题与情感，第三篇「人工智能应用」交互项目</small></a>
-    <a href="atlas.html#graph"><b>M · 知识依赖图谱</b><small>按讲义真实知识依赖连线，第三篇分视觉、声音、语言、博弈与机器人、信息服务五条脉络，悬停看依据</small></a>
+    <a href="lab2.html#grad"><b>梯度与优化显微镜</b><small>可拖动初始点的 loss 等高线、SGD / Momentum / Adam 轨迹对比、逐层梯度、学习率三态</small></a>
+    <a href="atlas.html#map"><b>课程知识地图</b><small>确定性算法 → 梯度下降 → 泛化，节点直达对应实验室控件</small></a>
+    <a href="index.html#enh-achv"><b>跨页成就进度</b><small>14 枚徽章、进度环，记录你探索过的每一个实验</small></a>
+    <a href="#" id="enh-tour-link"><b>自动导览</b><small>自动滚动、高亮、旁白字幕，按全站顺序逐页导览</small></a>
+    <a href="lab2.html#report"><b>一键实验报告</b><small>参数 + 曲线 + 决策边界 + 自动结论，可打印或复制 Markdown</small></a>
+    <a href="lab2.html#challenge"><b>挑战链接</b><small>把数据集与目标打包成链接发给同学，达标解锁徽章</small></a>
+    <a href="lab2.html#space3d"><b>3D 决策空间</b><small>可拖动旋转的置信度曲面，看网络如何把平面折起来</small></a>
+    <a href="atlas.html#timeline"><b>确定性 vs 学习</b><small>几次作业算法过程并排播放，标出共同点与分界</small></a>
+    <a href="lab3.html"><b>星算诗台</b><small>输入需求写诗，紧扣主题与情感，第三篇「人工智能应用」交互项目</small></a>
+    <a href="atlas.html#graph"><b>知识依赖图谱</b><small>按讲义真实知识依赖连线，第三篇分视觉、声音、语言、博弈与机器人、信息服务五条脉络，悬停看依据</small></a>
   </div>
   <a class="readme" href="https://github.com/he-yikang/homework#enhance" target="_blank" rel="noopener">↗ 这些能力在 README 里也有完整说明与直达链接</a>
 </div></div>

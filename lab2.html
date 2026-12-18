@@ -253,7 +253,7 @@ tr:hover td{background:rgba(168,85,247,.07);cursor:pointer}
 </style>
 
 <div class="enh-sec" id="grad">
-  <h2>🔬 梯度与优化显微镜 <span class="tag">扩展能力 A · 看懂「为什么学得动」</span></h2>
+  <h2>🔬 梯度与优化显微镜 <span class="tag">扩展能力 · 看懂「为什么学得动」</span></h2>
   <p>左边是一个非凸 loss 曲面（<code>f(x,y)=½x²+6y²+0.6·sin3x·sin3y</code>）——<b style="color:#e8e8f0">在图上按住拖动可以挪动初始点</b>。三条曲线是同一个起点、同一个学习率下 SGD / Momentum / Adam 的下降轨迹。右边是从<b>当前真实网络</b>采样出来的逐层梯度 L2 范数，梯度消失会直接体现为靠输入侧的短条。</p>
   <div class="enh-flex">
     <div class="enh-col">
@@ -279,7 +279,7 @@ tr:hover td{background:rgba(168,85,247,.07);cursor:pointer}
 </div>
 
 <div class="enh-sec" id="space3d">
-  <h2>🧊 3D 决策空间 <span class="tag">扩展能力 G · 动态收敛回放</span></h2>
+  <h2>🧊 3D 决策空间 <span class="tag">扩展能力 · 动态收敛回放</span></h2>
   <p>把二维决策边界立起来：曲面高度 = 网络对输入 <code>(x,y)</code> 的最大分类置信度，颜色 = 预测的类别。<b style="color:#e8e8f0">默认自动跟随训练</b>，每训练若干轮留下一次曲面快照；点「回放收敛」即可从初始曲面一路看到分界长出、变锐的过程。按住拖动旋转，滚轮缩放。</p>
   <canvas id="enh3dC" width="460" height="340"></canvas>
   <div style="margin-top:10px">
@@ -295,7 +295,7 @@ tr:hover td{background:rgba(168,85,247,.07);cursor:pointer}
 </div>
 
 <div class="enh-sec" id="report">
-  <h2>📄 实验报告与挑战链接 <span class="tag">扩展能力 E + F</span></h2>
+  <h2>📄 实验报告与挑战链接 <span class="tag">扩展能力</span></h2>
   <p>把此刻的实验状态整理成一份可以交的记录：配置、训练曲线、决策边界截图与自动判读的结论。也可以把数据集与目标打包成挑战链接发给同学，看谁能用更少参数、更少轮数达标。</p>
   <div id="enh-ch-banner"></div>
   <div>
@@ -305,7 +305,7 @@ tr:hover td{background:rgba(168,85,247,.07);cursor:pointer}
   </div>
   <div class="enh-out" id="enhL2Out">点击「生成实验报告」即可预览并弹出可打印页面。</div>
   <div id="challenge" style="margin-top:18px;padding-top:16px;border-top:1px solid #2c2c42;scroll-margin-top:88px">
-    <h2 style="font-size:16px;margin-bottom:6px">🎯 挑战链接 <span class="tag">扩展能力 F</span></h2>
+    <h2 style="font-size:16px;margin-bottom:6px">🎯 挑战链接 <span class="tag">扩展能力</span></h2>
     <p style="margin-bottom:8px">目标准确率 <input class="enh-in" id="enhChT" type="number" value="95" min="50" max="100"> % ／ 参数上限 <input class="enh-in" id="enhChCap" type="number" value="2000" min="20"> 个</p>
     <button class="enh-btn" id="enhChGen">生成并复制挑战链接</button>
     <button class="enh-btn" id="enhChClear">清除当前挑战</button>
@@ -1341,16 +1341,16 @@ setInterval(function(){
   <div class="sub">原有栏目结构保持不变，以下能力作为扩展层挂在各页；点任意一项直达。</div>
   <div id="enh-grid">
     <a href="atlas.html#course"><b>📖 课程坐标系 · 教材 36 章</b><small>《人工智能通识》36 章逐章对照本站实践（含第三篇「人工智能应用」），可搜索、按篇筛选、标记已读，并直达讲义原文</small></a>
-    <a href="lab2.html#grad"><b>A · 梯度与优化显微镜</b><small>可拖动初始点的 loss 等高线、SGD / Momentum / Adam 轨迹对比、逐层梯度、学习率三态</small></a>
-    <a href="atlas.html#map"><b>B · 课程知识地图</b><small>确定性算法 → 梯度下降 → 泛化，节点直达对应实验室控件</small></a>
-    <a href="index.html#enh-achv"><b>C · 跨页成就进度</b><small>14 枚徽章、进度环，记录你探索过的每一个实验</small></a>
-    <a href="#" id="enh-tour-link"><b>D · 自动导览</b><small>自动滚动、高亮、旁白字幕，按全站顺序逐页导览</small></a>
-    <a href="lab2.html#report"><b>E · 一键实验报告</b><small>参数 + 曲线 + 决策边界 + 自动结论，可打印或复制 Markdown</small></a>
-    <a href="lab2.html#challenge"><b>F · 挑战链接</b><small>把数据集与目标打包成链接发给同学，达标解锁徽章</small></a>
-    <a href="lab2.html#space3d"><b>G · 3D 决策空间</b><small>可拖动旋转的置信度曲面，看网络如何把平面折起来</small></a>
-    <a href="atlas.html#timeline"><b>H · 确定性 vs 学习</b><small>几次作业算法过程并排播放，标出共同点与分界</small></a>
-    <a href="lab3.html"><b>I · 星算诗台</b><small>输入需求写诗，紧扣主题与情感，第三篇「人工智能应用」交互项目</small></a>
-    <a href="atlas.html#graph"><b>M · 知识依赖图谱</b><small>按讲义真实知识依赖连线，第三篇分视觉、声音、语言、博弈与机器人、信息服务五条脉络，悬停看依据</small></a>
+    <a href="lab2.html#grad"><b>梯度与优化显微镜</b><small>可拖动初始点的 loss 等高线、SGD / Momentum / Adam 轨迹对比、逐层梯度、学习率三态</small></a>
+    <a href="atlas.html#map"><b>课程知识地图</b><small>确定性算法 → 梯度下降 → 泛化，节点直达对应实验室控件</small></a>
+    <a href="index.html#enh-achv"><b>跨页成就进度</b><small>14 枚徽章、进度环，记录你探索过的每一个实验</small></a>
+    <a href="#" id="enh-tour-link"><b>自动导览</b><small>自动滚动、高亮、旁白字幕，按全站顺序逐页导览</small></a>
+    <a href="lab2.html#report"><b>一键实验报告</b><small>参数 + 曲线 + 决策边界 + 自动结论，可打印或复制 Markdown</small></a>
+    <a href="lab2.html#challenge"><b>挑战链接</b><small>把数据集与目标打包成链接发给同学，达标解锁徽章</small></a>
+    <a href="lab2.html#space3d"><b>3D 决策空间</b><small>可拖动旋转的置信度曲面，看网络如何把平面折起来</small></a>
+    <a href="atlas.html#timeline"><b>确定性 vs 学习</b><small>几次作业算法过程并排播放，标出共同点与分界</small></a>
+    <a href="lab3.html"><b>星算诗台</b><small>输入需求写诗，紧扣主题与情感，第三篇「人工智能应用」交互项目</small></a>
+    <a href="atlas.html#graph"><b>知识依赖图谱</b><small>按讲义真实知识依赖连线，第三篇分视觉、声音、语言、博弈与机器人、信息服务五条脉络，悬停看依据</small></a>
   </div>
   <a class="readme" href="https://github.com/he-yikang/homework#enhance" target="_blank" rel="noopener">↗ 这些能力在 README 里也有完整说明与直达链接</a>
 </div></div>

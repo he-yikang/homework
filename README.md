@@ -341,24 +341,24 @@ AI 把整套流程快速搭了出来，但缺库、API 变动、dtype 这类“�
 
 [在 GitHub Pages 上打开知识地图 →](https://he-yikang.github.io/homework/atlas.html)
 
-六个栏目（作业 1 → 实验室 1 → 作业 2 → 实验室 2 → 作业 3 → 实验室 3）的结构、顺序与正文**保持不变**；**🧭 知识地图** 已加入最顶部导航，位于「首页」与「作业 1」之间，作为全站总览入口。以下十二项能力（课程坐标系 + A–J、M；编号沿用站点面板，K / L 留空）作为「扩展层」挂在各页；左下角的 **✦ 扩展能力** 在任何一页都能打开总览，**▶ 带我看一遍** 会按全站顺序自动导览。
+六个栏目（作业 1 → 实验室 1 → 作业 2 → 实验室 2 → 作业 3 → 实验室 3）的结构、顺序与正文**保持不变**；**🧭 知识地图** 已加入最顶部导航，位于「首页」与「作业 1」之间，作为全站总览入口。以下各项能力（课程坐标系 + 其余十项交互）作为「扩展层」挂在各页；左下角的 **✦ 扩展能力** 在任何一页都能打开总览，**▶ 带我看一遍** 会按全站顺序自动导览。
 
-| # | 能力 | 落在哪里 | 你能做什么 |
-|:--|:--|:--|:--|
-| 📖 | 课程坐标系 · 教材 36 章 | [知识地图 · #course](https://he-yikang.github.io/homework/atlas.html#course) | 《人工智能通识》36 章逐章对照本站实践（含第三篇「人工智能应用」），可搜索、按篇筛选、标记已读，并直达讲义原文 |
-| A | 梯度与优化显微镜 | [实验室 2 · #grad](https://he-yikang.github.io/homework/lab2.html#grad) | 在 loss 等高线上拖动初始点，并排看 SGD / Momentum / Adam 三条优化轨迹；采样逐层梯度范数；一键演示学习率过小停滞、合适收敛、过大发散 |
-| B | 课程知识地图 | [知识地图 · #map](https://he-yikang.github.io/homework/atlas.html#map) | 把「确定性算法 → 复杂度 → 数据 → 模型容量 → 梯度下降 → 泛化」串成可点击概念图，节点直接跳到对应实验室的具体控件 |
-| C | 跨页成就进度 | [首页 · #enh-achv](https://he-yikang.github.io/homework/#enh-achv) | 14 枚徽章与进度环，做实验自动解锁，进度存本机；把各页绑成一个可探索的整体 |
-| D | 自动导览 | 任一页左下角 **▶ 带我看一遍** | 自动滚动、高亮当前模块、同步旁白字幕，按全站顺序讲完并跨页续播，可随时跳过 |
-| E | 一键实验报告 | [实验室 2 · #report](https://he-yikang.github.io/homework/lab2.html#report) / [实验室 1 · #report](https://he-yikang.github.io/homework/lab1.html#report) | 把当前参数、曲线、决策边界与自动判读的结论排版成可打印的页面，或复制成 Markdown 贴进作业文档 |
-| F | 挑战链接 | [实验室 2 · #challenge](https://he-yikang.github.io/homework/lab2.html#challenge) | 把自画数据集、目标准确率与参数上限打包成一个链接发给同学，达标解锁徽章并记录最少参数 / 最少轮数 |
-| G | 3D 决策空间 | [实验室 2 · #space3d](https://he-yikang.github.io/homework/lab2.html#space3d) | 纯 Canvas 伪 3D：默认自动跟随训练并留下曲面快照，可回放收敛过程，也可拖动旋转、滚轮缩放，直观看到网络如何把输入平面「折」开 |
-| H | 确定性 vs 学习 | [知识地图 · #timeline](https://he-yikang.github.io/homework/atlas.html#timeline) | 同一条可拖动时间轴并排播放幻方 / 筛法与神经网络收敛，标出共同点（迭代、收敛、误差）与分界（规则由人写 vs 规则从数据学） |
-| I | 星算诗台 | [实验室 3](https://he-yikang.github.io/homework/lab3.html) | 输入一句话写诗，紧扣主题、关键词与情感基调；28 种诗体 / 5 大类、真实语料重装、离线可复现 |
-| J | 叙事情境诗会 | [实验室 3 · #party](https://he-yikang.github.io/homework/lab3.html#party) | 按 EMNLP 2026 Honglou-Poem 的三段式上下文写诗：人物口吻 + 叙事背景 + 眼前场景，离线真实语料重装或 AI 情境写作 |
-| L | 来源与赏析 | [实验室 3 · #provenance](https://he-yikang.github.io/homework/lab3.html#provenance) | 逐句查回原诗（逐字引用 / 改一字化用 / 无出处），并从题材、意象、情感词、章法、对举与句尾字逐项赏析 |
-| K | **诗境推演台**（创新点） | [实验室 3 · #counterfactual](https://he-yikang.github.io/homework/lab3.html#counterfactual) | 开源诗歌系统只给定稿，这里摊开反事实决策树：逐句备选一键替换、六维雷达实时重算、目标导向/全局推敲、路径回放、定稿进诗集与一键实验报告 |
-| M | 知识依赖图谱 | [知识地图 · #graph](https://he-yikang.github.io/homework/atlas.html#graph) | 按讲义真实知识依赖连线，第三篇分视觉、声音、语言、博弈与机器人、信息服务五条脉络，悬停看讲义依据 |
+| 能力 | 落在哪里 | 你能做什么 |
+|:--|:--|:--|
+| 课程坐标系 · 教材 36 章 | [知识地图 · #course](https://he-yikang.github.io/homework/atlas.html#course) | 《人工智能通识》36 章逐章对照本站实践（含第三篇「人工智能应用」），可搜索、按篇筛选、标记已读，并直达讲义原文 |
+| 梯度与优化显微镜 | [实验室 2 · #grad](https://he-yikang.github.io/homework/lab2.html#grad) | 在 loss 等高线上拖动初始点，并排看 SGD / Momentum / Adam 三条优化轨迹；采样逐层梯度范数；一键演示学习率过小停滞、合适收敛、过大发散 |
+| 课程知识地图 | [知识地图 · #map](https://he-yikang.github.io/homework/atlas.html#map) | 把「确定性算法 → 复杂度 → 数据 → 模型容量 → 梯度下降 → 泛化」串成可点击概念图，节点直接跳到对应实验室的具体控件 |
+| 跨页成就进度 | [首页 · #enh-achv](https://he-yikang.github.io/homework/#enh-achv) | 14 枚徽章与进度环，做实验自动解锁，进度存本机；把各页绑成一个可探索的整体 |
+| 自动导览 | 任一页左下角 **▶ 带我看一遍** | 自动滚动、高亮当前模块、同步旁白字幕，按全站顺序讲完并跨页续播，可随时跳过 |
+| 一键实验报告 | [实验室 2 · #report](https://he-yikang.github.io/homework/lab2.html#report) / [实验室 1 · #report](https://he-yikang.github.io/homework/lab1.html#report) | 把当前参数、曲线、决策边界与自动判读的结论排版成可打印的页面，或复制成 Markdown 贴进作业文档 |
+| 挑战链接 | [实验室 2 · #challenge](https://he-yikang.github.io/homework/lab2.html#challenge) | 把自画数据集、目标准确率与参数上限打包成一个链接发给同学，达标解锁徽章并记录最少参数 / 最少轮数 |
+| 3D 决策空间 | [实验室 2 · #space3d](https://he-yikang.github.io/homework/lab2.html#space3d) | 纯 Canvas 伪 3D：默认自动跟随训练并留下曲面快照，可回放收敛过程，也可拖动旋转、滚轮缩放，直观看到网络如何把输入平面「折」开 |
+| 确定性 vs 学习 | [知识地图 · #timeline](https://he-yikang.github.io/homework/atlas.html#timeline) | 同一条可拖动时间轴并排播放幻方 / 筛法与神经网络收敛，标出共同点（迭代、收敛、误差）与分界（规则由人写 vs 规则从数据学） |
+| 星算诗台 | [实验室 3](https://he-yikang.github.io/homework/lab3.html) | 输入一句话写诗，紧扣主题、关键词与情感基调；28 种诗体 / 5 大类、真实语料重装、离线可复现 |
+| 叙事情境诗会 | [实验室 3 · #party](https://he-yikang.github.io/homework/lab3.html#party) | 按 EMNLP 2026 Honglou-Poem 的三段式上下文写诗：人物口吻 + 叙事背景 + 眼前场景，离线真实语料重装或 AI 情境写作 |
+| 来源与赏析 | [实验室 3 · #provenance](https://he-yikang.github.io/homework/lab3.html#provenance) | 逐句查回原诗（逐字引用 / 改一字化用 / 无出处），并从题材、意象、情感词、章法、对举与句尾字逐项赏析 |
+| **诗境推演台**（创新点） | [实验室 3 · #counterfactual](https://he-yikang.github.io/homework/lab3.html#counterfactual) | 开源诗歌系统只给定稿，这里摊开反事实决策树：逐句备选一键替换、六维雷达实时重算、目标导向/全局推敲、路径回放、定稿进诗集与一键实验报告 |
+| 知识依赖图谱 | [知识地图 · #graph](https://he-yikang.github.io/homework/atlas.html#graph) | 按讲义真实知识依赖连线，第三篇分视觉、声音、语言、博弈与机器人、信息服务五条脉络，悬停看讲义依据 |
 
 **网站 ↔ README 双向关联**：每个页面的「✦ 扩展能力」面板都列出与上表相同的 14 项，底部有「↗ 这些能力在 README 里也有完整说明与直达链接」直达本节；本表的每个链接都指向线上具体锚点；各页 `Ctrl/⌘ + K` 站内搜索也收录了全部扩展条目。全部能力由单文件内的原生 JavaScript / Canvas 实现，**不依赖任何框架、外部库或服务器**，断网可用。
 
